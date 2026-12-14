@@ -1,0 +1,12 @@
+# TurboClean 9000
+
+This repo is the update channel and source for TurboClean 9000, a harmless prank program Anton made for
+his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The root `manifest.json` and
+`resources.neu` are what installed copies fetch when they are opened. Don't edit them by hand: `lahde/release.sh --push` writes them.
+
+- Talk to the user in Finnish.
+- Keep the prank harmless. It doesn't touch the user's files, install anything, use the camera, or block the OS force quit.
+  Ctrl/Cmd+Shift+X always ends it. LUEMINUT must not spoil the prank. Flashing stays under 3 Hz, and reduced motion is respected.
+- The app only gets the native permissions in `nativeAllowList`. Don't add os.execCommand or broad filesystem access.
+- Every release needs a higher `version` in `lahde/app/neutralino.config.json`.
+- Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.

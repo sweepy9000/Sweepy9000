@@ -1,0 +1,10 @@
+node_modules/
+app/bin/
+app/dist/
+app/.storage/
+downloads/
+pkg/win/
+pkg/linux/
+pkg/macapp/LUEMINUT.txt
+pkg/macapp/TurboClean9000.app/Contents/MacOS/
+*.log
