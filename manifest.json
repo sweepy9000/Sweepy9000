@@ -1,8 +1,8 @@
 {
   "applicationId": "fun.turboclean.prank",
-  "version": "9000.3.0",
+  "version": "9000.4.0",
   "resourcesURL": "https://raw.githubusercontent.com/sweepy9000/Sweepy9000/main/resources.neu",
   "data": {
-    "sha256": "17342c49dff77fb9989ec0dc28034f53c5b960e6cfad7dc6921dc5b2c6479089"
+    "sha256": "e82add05d562c80ad41757e8806a51c8a83d6fe8953f07522600dedd86cfd41d"
   }
 }

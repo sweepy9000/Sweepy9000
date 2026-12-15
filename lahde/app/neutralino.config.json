@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
   "applicationId": "fun.turboclean.prank",
-  "version": "9000.3.0",
+  "version": "9000.4.0",
   "defaultMode": "window",
   "port": 0,
   "documentRoot": "/resources/",
@@ -19,7 +19,9 @@
     "os.showNotification",
     "window.*",
     "computer.getDisplays",
-    "filesystem.writeBinaryFile"
+    "filesystem.writeBinaryFile",
+    "storage.getData",
+    "storage.setData"
   ],
   "modes": {
     "window": {

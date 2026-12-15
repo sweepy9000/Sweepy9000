@@ -21,3 +21,13 @@ jonka asennetut ohjelmat hakevat avautuessaan.
    päivityksen sekä tämän lähdekoodin GitHubiin.
 
 Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sitä sitä seuraavalla.
+
+## Muisti ja Antonin kosto (versio 4)
+- Kun versio pelataan loppuun, se merkitään pelatuksi. Työpöytäohjelma tallentaa tiedon
+  `Neutralino.storage`-muistiin (avain `turboclean-progress`, tiedosto `.storage/` ohjelman kansiossa),
+  ja selainversio `localStorage`en. Päivitys ei koske `.storage`-kansioon.
+- Kirjautumisruudun kuusi sinettiä: tavallinen versio + viisi salaista. Kun kaikki on kerätty,
+  ”Salaisin versio” avautuu: **Antonin kosto** (koodi `k`).
+- Testi: `node testit/pelaa.js /tmp/t nat kosto kosto:Toivo` (skripti avaa sinetit itse).
+  `PLAYED=std,sail` täyttää valmiiksi tallennetun edistymisen.
+- Antonin kuvat ovat `index.html`:ssä base64-muodossa (`KA` ja `KB`), metatiedot poistettuna.

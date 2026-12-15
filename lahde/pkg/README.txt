@@ -1,4 +1,4 @@
-TURBOCLEAN 9000 · versio 3
+TURBOCLEAN 9000 · versio 4
 ==========================
 
 Avaaminen
@@ -33,6 +33,11 @@ Päivitykset
   (resources.neu), ja uusi versio on käytössä seuraavalla kerralla.
   Ilman nettiä ohjelma toimii ennallaan.
 
+Muisti
+  Ohjelma muistaa tällä koneella, mitkä versiot on jo pelattu loppuun.
+  Muisti on samassa kansiossa (.storage) ja säilyy, vaikka ohjelma
+  suljetaan tai päivittyy. Pidä siis ohjelma aina samassa kansiossa.
+
 Ohjelma ei koske sinun tiedostoihisi, ei asenna mitään eikä käytä
-kameraa. Ainoa asia, jonka se kirjoittaa, on oma päivityksensä
-omaan kansioonsa.
+kameraa. Ainoat asiat, jotka se kirjoittaa, ovat oma päivityksensä
+ja pieni muistitiedosto, molemmat omaan kansioonsa.
