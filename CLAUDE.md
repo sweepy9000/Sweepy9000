@@ -12,3 +12,7 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
   Antonin kosto easter egg. Keep that key and its format so friends' saved progress survives updates.
 - Every release needs a higher `version` in `lahde/app/neutralino.config.json`.
 - Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.
+- `puhelin/` is the phone spin-off Sweepy Pocket: a single-file web app served by GitHub Pages, no service worker,
+  so a push is live at once. It uses no real camera, contacts or messages; everything there is fake. Its saved
+  progress is in localStorage under `sweepy-pocket-progress`. Leaving it is always possible (browser back, Esc,
+  three taps on the status-bar clock). Test it with `node lahde/testit/pelaa-puhelin.js URL TAPA`.
