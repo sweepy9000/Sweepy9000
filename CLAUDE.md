@@ -13,6 +13,8 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
   Trophies (version 5) use the key `turboclean-pokaalit` the same way; keep it too. The trophy ids in `TRO` are stored, so don't rename them.
   `app.killProcess` is there because `app.exit` can leave the program running on Windows; `quit()` uses it
   only on Windows and only after an update file has been fully written. It ends this program's own process, nothing else.
+- Photos or videos of other people (like the party footage `GG` in Antonin vastaisku) go in only pixelated so
+  bystanders can't be recognised, without their sound track and with metadata stripped.
 - The root `ilmoitustaulu.json` is the notice board shown on the login screen (`{"viestit":[{"pvm","teksti"}]}`).
   It is read as plain text, never as HTML. Messages must not spoil the prank.
 - Every release needs a higher `version` in `lahde/app/neutralino.config.json`.

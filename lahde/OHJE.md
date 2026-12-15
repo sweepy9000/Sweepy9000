@@ -39,7 +39,11 @@ Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sit�
   Tallennus kuten sineteillä, avaimella `turboclean-pokaalit` (koneen oma muisti).
 - **Joulukuusi.** Kirjautumisruudun kuusi sytyttää joulukuussa yhden pallon päivässä. Jouluversio
   (koodi `j`) aukeaa jouluaattona 24.12.2026 ja pysyy sen jälkeen auki ympäri vuoden.
-- **Antonin vastaisku** (koodi `a`) aukeaa, kun kaikki 21 pakollista pokaalia on kerätty. Siinä on kaksi bonuspokaalia.
+- **Antonin vastaisku** (koodi `a`) aukeaa, kun kaikki 21 pakollista pokaalia on kerätty. Siinä on kolme bonuspokaalia.
+  Pullojuhla-video (`GG`) on pikselöity 54×96-kuvasarja ilman ääntä ja metatietoja, jotta videolla näkyviä
+  sivullisia ei tunnista.
+- **Itsetuholaskuri** on täysi (10 s) vain ensimmäisellä kerralla. Kun koneella on jo pelattu jokin versio loppuun,
+  laskuri on 3 s ja kaatumisruutu nopeampi.
 - **Ilmoitustaulu.** Ohjelma lukee repon juuren tiedoston `ilmoitustaulu.json` ja näyttää kolme ensimmäistä
   viestiä keltaisella lapulla kirjautumisruudulla. Muokkaa sitä suoraan GitHubissa (kynäkuvake → Commit changes):
   ```json
