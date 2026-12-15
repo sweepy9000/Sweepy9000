@@ -1016,7 +1016,7 @@ async function brief(){
   win('Hermomyrkky Airlines — Lentoa edeltävä tarkastus',hero('Lentoa edeltävä turvatarkastus',`<p id="st">Rullataan kiitotielle</p><div class="alt"><span id="alt">0</span> jalkaa</div>`)+`
   <div class="prog"><i id="pb"></i></div><div class="stats"><span>Matkalentokorkeus: 35 000 jalkaa</span><span>Hermomyrkkytaso: <b id="pr">0</b></span></div>
   <div class="term" id="log" aria-live="polite"></div>`);
-  const L=[[`Skannataan ${esc(gen(VN()))} tietokonetta lentokoneiden varalta…`],['Löytyi 1 204 kuvaa lentokoneista. Niistä 1 203 on samasta koneesta.'],['Tarkistetaan baarikärry… olutta, lonkeroa ja viiniä',1],[`${esc(gen(VN()))} arvio baarikärrystä: 100 % hermomyrkkyä`,1],['Baarikärry lukittu turvallisuussyistä. Avain on Antonilla.'],['Sää määränpäässä: pakkanen, −40 °C'],['Matkustamohenkilökunta on kyllästynyt kuulemaan sanaa ”hermomyrkky”',1],['Paikka 13F: vessan vieressä. Paikanvaihto evätty.'],['Pelastusliivi löytyi istuimesi alta. Sen taskussa on tölkki lonkeroa.',1],['Lasketaan lentoreittiä… suoraan hermomyrkkypilven läpi'],['Lennon elokuvana: 9 tuntia Antonia juomassa rauhassa'],['Lentäjä ilmoittaa, että kaikki on hyvin. Lentäjä on robotti-imuri.',1]];
+  const L=[[`Skannataan ${esc(gen(VN()))} tietokonetta lentokoneiden varalta…`],['Löytyi 1 204 kuvaa lentokoneista. Niistä 1 203 on samasta koneesta.'],['Tarkistetaan baarikärry… olutta, lonkeroa ja viiniä',1],[`${esc(gen(VN()))} arvio baarikärrystä: 100 % hermomyrkkyä`,1],['Baarikärry lukittu turvallisuussyistä. Avain on Antonilla.'],['Sää määränpäässä: pakkanen, −40 °C'],['Matkustamohenkilökunta on kyllästynyt kuulemaan sanaa ”hermomyrkky”',1],['Paikka 13F: vessan vieressä. Paikanvaihto evätty.'],['Pelastusliivi löytyi istuimesi alta. Sen taskussa on tölkki lonkeroa.',1],['Lasketaan lentoreittiä… suoraan hermomyrkkypilven läpi'],[`${esc(gen(VN()))} mukaan matkustamon ilma on hermomyrkkyä. Ilmanvaihtoa ei silti sammuteta.`,1],['Vesipullot vaihdettu: tislattu vesi on kuulemma hermomyrkkyä',1],['Lennon elokuvana: 9 tuntia Antonia juomassa rauhassa'],['Lentäjä ilmoittaa, että kaikki on hyvin. Lentäjä on robotti-imuri.',1]];
   if(joke)L.splice(3,0,[`Ohjaamosta löytyi lappu: ”${esc(joke)}”`,1]);
   const set=(p,pr)=>{$('#pb').style.width=p+'%';$('#alt').textContent=Math.round(p/99*35000).toLocaleString('fi-FI');$('#pr').textContent=pr.toLocaleString('fi-FI')};
   await logRun({L,set,peak:async line=>{$('#st').textContent='Matkalentokorkeus saavutettu.';ding();await wait(2200);$('#st').textContent='TURBULENSSIA!';errSnd();line('Joku avasi oluen rivillä 12. Hermomyrkkyhälytys! Pudotaan 12 000 jalkaan.',1);if(!calm)WIN.classList.add('shake');await wait(1200);WIN.classList.remove('shake')}});
@@ -1028,12 +1028,14 @@ Object.assign(DR,{
  lonk:`<svg viewBox="0 0 60 60"><rect x="18" y="8" width="24" height="46" rx="4" fill="#d9dee5" stroke="#345" stroke-width="2"/><rect x="18" y="20" width="24" height="22" fill="#2b6cb0"/><circle cx="30" cy="31" r="7" fill="#ff8a65" stroke="#fff" stroke-width="1.5"/><path d="M22 9h16" stroke="#888" stroke-width="3"/></svg>`,
  cider:`<svg viewBox="0 0 60 60"><path d="M16 10h28l-4 44H20z" fill="#fff8e0" stroke="#345" stroke-width="2"/><path d="M18 22h24l-3 32H21z" fill="#f2c14e"/><circle cx="44" cy="14" r="8" fill="#7bc043" stroke="#3a6b10" stroke-width="2"/><path d="M44 6V3" stroke="#3a6b10" stroke-width="2"/></svg>`,
  wine:`<svg viewBox="0 0 60 60"><path d="M18 6h24q2 20-12 24Q16 26 18 6z" fill="#fff" stroke="#345" stroke-width="2"/><path d="M18.6 14h22.8q-1 14-11.4 15Q19.2 28 18.6 14z" fill="#8b1e3f"/><path d="M30 30v18M20 52h20" stroke="#345" stroke-width="3" stroke-linecap="round"/></svg>`,
+ air:`<svg viewBox="0 0 60 60"><path d="M8 22h30a7 7 0 1 0-7-7" fill="none" stroke="#7ab8e6" stroke-width="4" stroke-linecap="round"/><path d="M6 32h42a7 7 0 1 1-7 7" fill="none" stroke="#9fd0f5" stroke-width="4" stroke-linecap="round"/><path d="M12 44h18" stroke="#7ab8e6" stroke-width="4" stroke-linecap="round"/></svg>`,
+ dist:`<svg viewBox="0 0 60 60"><path d="M24 4h12v8l8 8v34H16V20l8-8z" fill="#f4fbff" stroke="#345" stroke-width="2"/><path d="M17 34h26v19H17z" fill="#cfeaff"/><rect x="18" y="22" width="24" height="10" fill="#fff" stroke="#345" stroke-width="1.2"/><text x="30" y="29.5" text-anchor="middle" font-size="5.6" font-weight="700" fill="#345" font-family="system-ui">TISLATTU</text></svg>`,
  viina:`<svg viewBox="0 0 60 60"><path d="M22 4h10v10l6 8v32H16V22l6-8z" fill="#eef7ff" stroke="#345" stroke-width="2"/><rect x="16" y="30" width="22" height="12" fill="#fff" stroke="#345" stroke-width="1.5"/><text x="27" y="39.5" text-anchor="middle" font-size="7" font-weight="700" fill="#345" font-family="system-ui">40 %</text><path d="M42 40h12l-2 14h-8z" fill="#eef7ff" stroke="#345" stroke-width="2"/></svg>`});
 async function detect(){
   const P=esc(VN()),G=esc(gen(VN()));
-  const items=[['beer','Olut',12,`Vain 12 % hermomyrkkyä. ${P} huutaa ”100 %”, mutta mittari ei valehtele.`],['lonk','Lonkero',9,`Greippiä ja hyvää mieltä. 9 % hermomyrkkyä. ${P} pettyy.`],['cider','Siideri',7,'Omenaa. 7 % hermomyrkkyä. Täysin juotavaa.'],['wine','Puna\u00adviini',14,'Rypäleitä ja seurustelua. 14 % hermomyrkkyä. Ihan jees.'],['viina','Viina',20,'Reilut 20 % alkoholia. Kohtuudella ei hätää. Ei siis hermomyrkkyä.'],['coffee','Kahvi',87,`<strong>YLLÄTYS!</strong> 87 % hermomyrkkyä (kofeiini on hyönteisille oikeasti hermomyrkky). Korjaus: ${P} ei juo kahvia. Tieto korjattu käyttöehtojen artiklan 10 mukaisen valituksen perusteella.`],['anton','Antonin Grey Goose',0,'<strong>0 %. EI OLE HERMOMYRKKYÄ.</strong> Tiede vahvistaa: Grey Goose on turvallista, ja Anton saa juoda sen ihan rauhassa. Pakkanen oli väärässä.']];
+  const items=[['beer','Olut',12,`Vain 12 % hermomyrkkyä. ${P} huutaa ”100 %”, mutta mittari ei valehtele.`],['lonk','Lonkero',9,`Greippiä ja hyvää mieltä. 9 % hermomyrkkyä. ${P} pettyy.`],['cider','Siideri',7,'Omenaa. 7 % hermomyrkkyä. Täysin juotavaa.'],['wine','Puna\u00adviini',14,'Rypäleitä ja seurustelua. 14 % hermomyrkkyä. Ihan jees.'],['viina','Viina',20,'Reilut 20 % alkoholia. Kohtuudella ei hätää. Ei siis hermomyrkkyä.'],['coffee','Kahvi',3,`${P}: ”Kahvi on hermomyrkkyä!” Siksi ${P} ei juo kahvia. Mittari: 3 %, ja nekin ovat kahvinporoja. Kofeiini on hermomyrkky vain hyönteisille, eikä ${P} ole hyönteinen. Todennäköisesti.`],['air','Ilma',0,`${P}: ”Ilma on hermomyrkkyä!” Mittari: 0 %. ${P} pidättää nyt hengitystä koko lennon. Suositus: hengitä silti.`],['dist','Tislattu vesi',0,`${P}: ”Tislattu vesi on hermomyrkkyä, koska siitä puuttuu kaikki.” Mittari: 0 %. Siitä tosiaan puuttuu kaikki, myös hermomyrkky.`],['anton','Antonin Grey Goose',0,'<strong>0 %. EI OLE HERMOMYRKKYÄ.</strong> Tiede vahvistaa: Grey Goose on turvallista, ja Anton saa juoda sen ihan rauhassa. Pakkanen oli väärässä.']];
 
-  win('Hermomyrkkydetektori 3000',hero('Hermomyrkkydetektori 3000',`<p>${P} väittää, että kaikki alkoholi on hermomyrkkyä – ja varsinkin se, mitä Anton juo. On tieteen aika. Testaa baarikärryn juomat ja etenkin Antonin Grey Goose.</p>`)+`
+  win('Hermomyrkkydetektori 3000',hero('Hermomyrkkydetektori 3000',`<p>${P} väittää, että kaikki alkoholi on hermomyrkkyä – ja varsinkin se, mitä Anton juo. Uusimpien tietojen mukaan myös ilma, kahvi ja tislattu vesi ovat. On tieteen aika. Testaa baarikärryn juomat ja etenkin Antonin Grey Goose.</p>`)+`
   <div class="drinks">${items.map(([k,l],i)=>`<button class="drink" data-i="${i}">${DR[k]}<span>${l}</span></button>`).join('')}</div>
   <div class="verdict" aria-live="polite"><b id="vp">–</b><div><div class="prog" style="margin:0 0 6px"><i id="vb"></i></div><span id="vt">Testaa juoma napauttamalla sitä.</span></div></div>
   <div class="row"><button id="nx" class="big" disabled>Jatka lentoa</button><span class="small" id="hint"></span></div>`);
@@ -1043,7 +1045,7 @@ async function detect(){
     $('#vt').textContent=`Testataan: ${l.replace('\u00ad','')}…`;
     for(let j=0;j<8;j++){const x=Math.round(rnd(10,100));$('#vb').style.width=x+'%';$('#vp').textContent=pct(x);tone(300+x*8,.05,'square',.03);await pause(90)}
     $('#vb').style.width=v+'%';$('#vp').textContent=pct(v);$('#vt').innerHTML=txt;
-    if(k==='anton'){yay();nx.disabled=false}else if(k==='coffee'){tone(220,.4,'sawtooth',.06);tone(330,.25,'square',.04,.3)}else tone(560,.14,'triangle',.05);
+    if(k==='anton'){yay();nx.disabled=false}else if(k==='coffee'||k==='air'||k==='dist'){tone(220,.4,'sawtooth',.06);tone(330,.25,'square',.04,.3)}else tone(560,.14,'triangle',.05);
     b.classList.add('done');tested.add(k);stats.drinks=tested.size;
     if(tested.size>=3&&!tested.has('anton'))$('#hint').textContent='Psst. Testaa Antonin Grey Goose.';
     if(tested.size>=5)nx.disabled=false;
@@ -1085,6 +1087,8 @@ const captain=()=>chatRun('Kapteenin kuulutus',async(say,ask)=>{
   await say(`Matkustaja ${P}, saisiko olla jotain juotavaa?`);
   await ask([{t:'Olutta'},{t:'Lonkeroa'},{t:'Punaviiniä'}]);
   await say('Hetkinen… Sehän on hermomyrkkyä. Ainakin omien sanojesi mukaan. Tässä lasillinen haaleaa vettä.');
+  await ask([{t:'Onko se tislattua?'},{t:'Tislattu vesi on hermomyrkkyä'},{t:'Ei kiitos, ilmakin on hermomyrkkyä'}]);
+  await say('Vesi on hanasta. Ilma tulee moottoreista. Kahvia ei tarjoilla, koska sekin on kuulemma hermomyrkkyä. Tarjoiltavaa alkaa olla aika vähän.');
   await say('Pidätkö lentokoneista?');
   await ask([{t:'Kyllä'},{t:'KYLLÄ'},{t:'Olen käytännössä lentokone'}]);
   await say('Erinomaista. Tämä lentokone on päättänyt asua tietokoneessasi tästä lähtien.');
@@ -1133,11 +1137,11 @@ const mayday=()=>meltRun({title:'Hermomyrkky Airlines (MAYDAY)',h2:'Mayday! Mayd
   pops:['MAYDAY MAYDAY MAYDAY','Moottori 1 syttyi palamaan','Moottori 2: ei enää siivessä','Lentäjä pyörtyi','Anton lentää nyt konetta','Baarikärry vierii käytävää pitkin','Lonkerotölkit leijuvat matkustamossa','Pysykää rauhallisina. Rauhallisuus on hermomyrkkyä.','Antonin Grey Goose: edelleen 0 % hermomyrkkyä','Mäntämoottorikoneen käynnistyspalossa kaasu täysille ja polttoaine pois. Tämä ei ole mäntämoottorikone.',joke?`Musta laatikko: ”${esc(joke)}”`:'Matkustamon paine: matala. Vitsien taso: vielä matalampi.'],
   boxes:async()=>{
     const y=await nbox('Hermomyrkky Airlines','Matkustamon paine laski.\n\nLaitatko happinaamarin?','YES_NO','WARNING');
-    await nbox('Hermomyrkky Airlines',y==='NO'?'Rohkeaa. Happi oli joka tapauksessa hermomyrkkyä.':'Hyvä. Happi on hermomyrkkyä.','OK','INFO');
+    await nbox('Hermomyrkky Airlines',y==='NO'?`Rohkeaa. ${gen(VN())} mukaan ilma on joka tapauksessa hermomyrkkyä.`:`Hyvä. Tosin ${gen(VN())} mukaan happikin on hermomyrkkyä, koska se on ilmaa.`,'OK','INFO');
     const a=await nbox('Hermomyrkky Airlines','Moottori 1 palaa. Moottori 2 on jo pudonnut.\n\nMitä tehdään?','ABORT_RETRY_IGNORE','ERROR');
     await nbox('Hermomyrkky Airlines',{ABORT:'Keskeytys evätty. Olemme lentokone.',RETRY:'Yritettiin uudelleen. Moottori 1 putosi myös.',IGNORE:'Tulipaloa ei voi ohittaa.'}[a]||'Ohjaamo on hämmentynyt.','OK','WARNING');
   },
-  crash:['MUSTAN LAATIKON NAUHOITE #404',`\n\n${VN()}: ”tuo olut on hermomyrkkyä”`,`\n${VN()}: ”ja tuo lonkero on hermomyrkkyä”`,`\n${VN()}: ”kaikki alkoholi on hermomyrkkyä”`,'\n\nLENTÄJÄ: ”Menetämme korkeutta!”','\nLENTÄJÄ: ”VEDÄ YLÖS!”']});
+  crash:['MUSTAN LAATIKON NAUHOITE #404',`\n\n${VN()}: ”tuo olut on hermomyrkkyä”`,`\n${VN()}: ”ja tuo lonkero on hermomyrkkyä”`,`\n${VN()}: ”kaikki alkoholi on hermomyrkkyä”`,`\n${VN()}: ”ja kahvi, ja ilma, ja tislattu vesi”`,'\n\nLENTÄJÄ: ”Menetämme korkeutta!”','\nLENTÄJÄ: ”VEDÄ YLÖS!”']});
 async function dive(){
   win('Ohjaamo — PÄÄVAROITUS',`<div class="pfd"><svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><clipPath id="hc"><circle r="94"/></clipPath></defs><g clip-path="url(#hc)"><g id="hg"><rect x="-300" y="-300" width="600" height="300" fill="#2f8be0"/><rect x="-300" y="0" width="600" height="300" fill="#8a5a2b"/><path d="M-300 0H300" stroke="#fff" stroke-width="3"/><path d="M-30 -40H30M-16 -20H16M-16 20H16M-30 40H30" stroke="#fff" stroke-width="2"/></g></g><path d="M-62 0h42l10 10 10-10h42" fill="none" stroke="#ffd400" stroke-width="6" stroke-linejoin="round"/><circle r="94" fill="none" stroke="#222" stroke-width="10"/></svg>
   <div><div class="vs">Korkeus (ft)<b id="alt">12 000</b></div><div class="vs">V/S (ft/min)<b id="vsi">−6 000</b></div><div class="vs">Nopeus (kt)<b id="spd">340</b></div></div></div>
@@ -1166,7 +1170,7 @@ async function ruling(){
   <div class="cert"><div class="seal" id="seal">EI<br>HERMO-<br>MYRKKYÄ</div><h2>SUOSITUKSET</h2><ol id="rl"></ol></div>
   <div class="row"><button id="nx" class="big" disabled>Ota suositus tiedoksi</button></div>`);
   ding();
-  const lines=['<strong>Alkoholia ei suositella pidettäväksi hermomyrkkynä.</strong>','<strong>Anton saa juoda Grey Goosensa rauhassa</strong>, ilman yhtäkään kommenttia.','Suositellaan, että '+P+' lopettaa sanan ”hermomyrkky” käytön Antonin juomista.','Korjaus: '+P+' ei juo kahvia. Valitus (käyttöehdot, artikla 10) hyväksyttiin. Postituslista nauroi silti.','Suositukset eivät ole velvoittavia. Anton noudattaa niitä silti erittäin tarkasti.'];
+  const lines=['<strong>Alkoholia ei suositella pidettäväksi hermomyrkkynä.</strong>','<strong>Anton saa juoda Grey Goosensa rauhassa</strong>, ilman yhtäkään kommenttia.','Suositellaan, että '+P+' lopettaa sanan ”hermomyrkky” käytön Antonin juomista.','Myöskään ilma, kahvi ja tislattu vesi eivät ole hermomyrkkyä. '+P+' saa hengittää rauhassa ja olla silti juomatta kahvia.','Suositukset eivät ole velvoittavia. Anton noudattaa niitä silti erittäin tarkasti.'];
   const rl=$('#rl');
   for(const t of lines){const li=document.createElement('li');li.innerHTML=t;rl.append(li);if(!calm)li.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:300,fill:'both'});tone(680,.06,'triangle',.05);await wait(950)}
   await wait(350);
@@ -1905,7 +1909,7 @@ async function turb(){
   if(!calm)WIN.classList.add('shake');onClean(()=>WIN.classList.remove('shake'));
   const b=$('#nx');let h=0,done;const p=new Promise(r=>done=r);
   const T2=['Vyö luiskahti.','Soljen puolikas on naapurin penkissä.','Vyö on vyötärölaukun vyö.','Kiinnitit vyön penkkiin, et itseesi.','Melkein.'];
-  const A=['Matkustamohenkilökunta, istuutukaa.','Kahvia ei tarjoilla turbulenssin aikana.','Turvavyö ei ole hermomyrkkyä. Kiinnittäkää se.','Kuulutus: käytävällä liikkuu baarikärry ilman kuljettajaa.'];
+  const A=['Matkustamohenkilökunta, istuutukaa.',`Kahvia ei tarjoilla. ${esc(gen(VN()))} mukaan se on hermomyrkkyä.`,'Turvavyö ei ole hermomyrkkyä. Kiinnittäkää se.','Kuulutus: käytävällä liikkuu baarikärry ilman kuljettajaa.'];
   const hop2=e=>{if(h>=T2.length)return;e.preventDefault();e.stopPropagation();$('#nt').textContent=T2[h++];tone(rnd(400,700),.06,'triangle');b.style.position='relative';b.style.left=rnd(-120,120)+'px';b.style.top=rnd(-20,30)+'px'};
   b.addEventListener('pointerdown',hop2,true);b.onclick=()=>{if(h>=T2.length)done()};
   let a=0;const iv=setInterval(()=>{const s=$('#st');if(s)s.textContent=A[a++%A.length];noise(.5,.06,300)},2600*SP);onClean(()=>clearInterval(iv));
@@ -2187,7 +2191,7 @@ const EDS={
   presets:{'Viikonloppumatka':['ferry','sheepcount','lep','gold','rain','icert'],'Koko saari':'all'},def:'Koko saari',intro:irlIntro,go:'Seuraa sateenkaarta',stH:'Matkasuunnitelma',
   nope:['Leprekauni piilotti sulkunapin.','Sulkunappi on sateenkaaren päässä.','Ei vielä. Tee on kesken.'],ps:()=>'PS. Kultapata oli suklaata, ja lampaat voivat hyvin.'},
  hm:{app:'Hermomyrkky Airlines',tag:'Lentoyhtiöversio',chip:'Hermomyrkky (Pakkanen)',code:'h',dflt:'Pakkanen',mascot:plane,ptitle:'Hermomyrkky Airlines — Salainen lennonjohto',pname:'Hermomyrkky-versio',
-  pdesc:'<p>Salainen versio, erityisesti Pakkaselle. Pakkanen luulee, että kaikki alkoholi on hermomyrkkyä – mutta eipäs ole, ja Anton saa juoda Grey Goosensa rauhassa. Paljon lentokoneita.</p>',
+  pdesc:'<p>Salainen versio, erityisesti Pakkaselle. Pakkanen luulee, että kaikki alkoholi on hermomyrkkyä – ja nykyään myös ilma, kahvi ja tislattu vesi – mutta eipäs ole, ja Anton saa juoda Grey Goosensa rauhassa. Paljon lentokoneita.</p>',
   stages:[
   {id:'brief',n:'Lentoa edeltävä tarkastus',d:'Korkeus nousee, baarikärry lukitaan ja hermomyrkkyturbulenssi iskee',m:.7,run:brief},
   {id:'delay',n:'Lähtötaulu',d:'Lento myöhästyy, portti katoaa, lento perutaan ja sitten ei perutakaan',m:.4,run:delay},
@@ -2205,7 +2209,7 @@ const EDS={
   {id:'dive',n:'Syöksy',d:'Korkeus romahtaa, ruutu kallistuu, VEDÄ YLÖS ja törmäys',m:.4,run:dive},
   {id:'ruling',n:'Turvallisuussuositus',d:'Tutkintakeskus suosittelee: alkoholi ei ole hermomyrkkyä ja Anton saa juoda Grey Goosensa rauhassa',m:.4,run:ruling}],
   presets:{'Lyhyt lento':['brief','detect','fire','mayday','dive','ruling'],Kaukolento:'all'},def:'Kaukolento',intro:board,go:'Lupa nousuun',stH:'Lentosuunnitelma',
-  nope:['Uloskäynnit sijaitsevat… ei missään.','Pysykää istuimillanne.','Matkustamon ovi on lukittu lennon ajaksi.'],ps:()=>'PS. Antonin Grey Goose ei ole hermomyrkkyä.'},
+  nope:['Uloskäynnit sijaitsevat… ei missään.','Pysykää istuimillanne.','Matkustamon ovi on lukittu lennon ajaksi.'],ps:()=>'PS. Antonin Grey Goose ei ole hermomyrkkyä. Eivätkä ole ilma, kahvi tai tislattu vesi.'},
  kosto:{app:'ANTONIN KOSTO',tag:'Postituslista iskee takaisin',chip:'Antonin kosto',code:'k',dflt:'Anton',mascot:dressed('kosto'),ptitle:'Antonin kosto — Postituslistan salainen päämaja',pname:'Antonin kosto',
   pdesc:'<p>Salaisin versio. Aukeaa, kun tavallinen versio ja kaikki salaiset versiot on pelattu. Postituslista kostaa Antonille kaikki jäynät: traileri, etsintäkuulutus, kuulustelu, bossitaistelu, lepotila ja tuomio. Feikisti, tietenkin.</p>',
   stages:[
