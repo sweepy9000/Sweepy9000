@@ -1,6 +1,7 @@
 // Plays one edition through automatically and logs every stage, the ending and any page errors.
 // Usage: node testit/pelaa.js OUTDIR web|nat TAG WHO   (WHO: a login name such as Vilho, "hm" for the plane gate, sec:sail|sec:tieto|sec:vpk|sec:irl,
 //   or kosto:NAME for the easter egg, which the script unlocks first). PLAYED=std,sail,... pre-fills the saved progress.
+// HANG=window.setFullScreen makes that native call never answer, to check the prank still goes on.
 // Needs playwright (preinstalled in Claude cloud sessions). "nat" fakes the desktop API and also prints the ending sequence.
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
 const [,,OUT,MODE,ED,VIC]=process.argv; // MODE web|nat, ED tag, VIC name or hm
@@ -9,7 +10,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
 const PLAYED=VIC.startsWith('kosto:')?'std,sail,tieto,vpk,irl,hm':(process.env.PLAYED||'');
 const pre=JSON.stringify(Object.fromEntries(PLAYED.split(',').filter(Boolean).map(e=>[e,1])));
 const stub=`window.NL_OS='Windows';window.__calls=[];window.__store={'turboclean-progress':'${pre}'};const L=(n,a)=>{__calls.push(n+' '+JSON.stringify(a||[]));};
-let fsOn=false;const mk=n=>(...a)=>{L(n,a);if(n==='window.setFullScreen')fsOn=true;if(n==='window.exitFullScreen')fsOn=false;return Promise.resolve(n==='window.isFullScreen'?fsOn:n==='window.getPosition'?{x:200,y:100}:n==='window.getSize'?{width:680,height:620}:n==='os.showMessageBox'?(a[2]==='YES_NO'?'NO':a[2]==='ABORT_RETRY_IGNORE'?'RETRY':'OK'):undefined)};
+let fsOn=false;const HANG='${process.env.HANG||''}';const mk=n=>(...a)=>{L(n,a);if(n===HANG)return new Promise(()=>{});if(n==='window.setFullScreen')fsOn=true;if(n==='window.exitFullScreen')fsOn=false;return Promise.resolve(n==='window.isFullScreen'?fsOn:n==='window.getPosition'?{x:200,y:100}:n==='window.getSize'?{width:680,height:620}:n==='os.showMessageBox'?(a[2]==='YES_NO'?'NO':a[2]==='ABORT_RETRY_IGNORE'?'RETRY':'OK'):undefined)};
 const ns=(p,names)=>Object.fromEntries(names.map(x=>[x,mk(p+'.'+x)]));
 window.Neutralino={init:()=>L('init'),events:{on:(e,f)=>{L('events.on',[e]);if(e==='ready')setTimeout(f,10);return Promise.resolve()}},
  window:ns('window',['show','hide','focus','move','center','setSize','getSize','getPosition','setAlwaysOnTop','setFullScreen','exitFullScreen','isFullScreen','setDraggableRegion']),

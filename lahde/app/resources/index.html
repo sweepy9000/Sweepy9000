@@ -513,7 +513,8 @@ const NW=NAT?Neutralino.window:null;
 const OSK=NAT?NL_OS:(/Mac|iPhone|iPad|iPod/.test(navigator.platform||'')||/Mac OS X/.test(navigator.userAgent)?'Darwin':/Win/.test(navigator.platform||navigator.userAgent)?'Windows':'Linux');
 const OSCLS={Windows:'oswin',Darwin:'osmac',Linux:'oslinux'}[OSK]||'';
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-const nat=async f=>{if(!NAT)return;try{await f()}catch(e){console.warn(e)}};
+/* a native call that never answers (seen once on Windows) must not stall the prank: give up waiting after 2.5 s */
+const nat=async f=>{if(!NAT)return;try{await Promise.race([f(),pause(2500)])}catch(e){console.warn(e)}};
 /* the desktop app runs fullscreen from start to finish */
 async function mode(){if(!NAT)return;await nat(async()=>{await NW.show();if(!(await NW.isFullScreen()))await NW.setFullScreen();await NW.focus()})}
 const nbox=async(t,c,ch='OK',ic='ERROR')=>{if(!NAT)return'OK';try{return await Neutralino.os.showMessageBox(t,c,ch,ic)}catch(e){return'OK'}};
