@@ -1,4 +1,4 @@
-TURBOCLEAN 9000 · versio 4
+TURBOCLEAN 9000 · versio 5
 ==========================
 
 Avaaminen
@@ -32,9 +32,12 @@ Päivitykset
   versiota. Jos on, se lataa sen ja tallentaa omaan kansioonsa
   (resources.neu), ja uusi versio on käytössä seuraavalla kerralla.
   Ilman nettiä ohjelma toimii ennallaan.
+  Samalla se hakee GitHubista postituslistan ilmoitustaulun viestit
+  (pelkkää tekstiä), jotka näkyvät kirjautumisruudulla.
 
 Muisti
-  Ohjelma muistaa tällä koneella, mitkä versiot on jo pelattu loppuun.
+  Ohjelma muistaa tällä koneella, mitkä versiot on jo pelattu loppuun
+  ja mitkä pokaalit on ansaittu.
   Muisti on samassa kansiossa (.storage) ja säilyy, vaikka ohjelma
   suljetaan tai päivittyy. Pidä siis ohjelma aina samassa kansiossa.
 

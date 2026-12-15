@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TurboClean 9000</title>
-<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 4.0): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
+<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 5.0): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
 <style>
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify.woff2) format("woff2");font-weight:400 700}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2")}
@@ -346,6 +346,47 @@ button.big:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.0
 html.kosto{--desk:light-dark(#4a0f78,#14001f);--desk2:light-dark(#ff4fd8,#6a0a8a);--acc:#ffd23f;--sel:#a21fe0;--t1:#3a0a5e;--t2:#ff2bd6;--b1:#ffd23f;--b2:#ffb300;--bink:#2a0040}
 html.kosto .msg.s{background:light-dark(#fbe3ff,#3a1450)}
 html.kosto .warn{color:#e0118f}
+/* v5: Christmas, trophies, notice board, vastaisku */
+html.joulu{--desk:light-dark(#0f5a2e,#062312);--desk2:light-dark(#3fb36a,#14502a);--acc:#d62828;--sel:#b51d1d;--t1:#b51d1d;--t2:#1f8a3e;--b1:#ffe9a8;--b2:#ffd23f;--bink:#3a1a00}
+html.joulu .msg.s{background:light-dark(#e3f6e8,#173a22)}html.joulu .warn{color:#c0261b}
+html.vasta{--desk:light-dark(#2a1a5e,#0a0616);--desk2:light-dark(#2ec4b6,#123d4a);--acc:#2ec4b6;--sel:#1a8f85;--t1:#2a1a5e;--t2:#2ec4b6;--b1:#7ff5e9;--b2:#2ec4b6;--bink:#00221f}
+html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:#1a8f85}
+#rise.snow{background:linear-gradient(#ffffffc8,#e3f1ffee);border-top:4px solid #fff}
+.gl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.gl td{padding:6px 8px;border-bottom:1px solid #0002}.gl td:first-child{font-weight:700;width:38%}
+.gl tr.me td{background:#ffd23f40}.gl tfoot td{font-weight:700;border-top:2px solid currentColor;border-bottom:0}
+.gl.bill td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.chim{display:grid;place-items:center;height:170px;background:linear-gradient(#0d1b3a,#27406e);border-radius:10px;margin:8px 0;overflow:hidden}
+.chim svg{height:160px;width:auto}#pkl{transition:transform .25s}
+.gift{display:grid;place-items:center;height:150px}.gift svg{height:130px;width:auto;transition:transform .25s}
+.sea.night{background:radial-gradient(circle at 50% 40%,#3a1a6e,#0a0616)}
+.sea.night #bob{width:84px;height:84px}.sea.night #bob img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #2ec4b6;box-shadow:0 0 14px #2ec4b6}
+.xrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:700px){.xrow{grid-template-columns:1fr}}
+.xrow>button{display:grid;justify-items:center;align-content:start;gap:6px;padding:12px 10px;min-height:0;background:#00000030;color:#fff;box-shadow:none;border:2px dashed #ffffff60;border-radius:14px;font-size:13px;line-height:1.3;font-weight:400;transition:background .15s,transform .15s}
+.xrow>button:hover,.xrow>button:focus-visible{background:#ffffff2a;transform:translateY(-3px)}
+.xrow>button b{font-family:"Pixelify Sans",sans-serif;font-size:19px;font-weight:400}
+.xrow svg,.xrow img{height:78px;width:auto;max-width:100%}.xrow img{width:78px;object-fit:cover;border-radius:12px}
+.xrow>button.open{border-style:solid;border-color:#ffd23f;box-shadow:0 0 18px #ffd23f80}
+#vbt.open{background:linear-gradient(135deg,#2a1a5ed0,#2ec4b6b0)}
+#jbt.open{background:linear-gradient(135deg,#0f5a2ed0,#d62828b0)}
+#ilmo{max-width:560px;margin:14px auto 0;background:#fff8c4;color:#3a2a00;border-radius:4px;padding:12px 18px;text-align:left;box-shadow:0 6px 16px #0005;transform:rotate(-1deg);position:relative}
+#ilmo[hidden]{display:none}
+#ilmo h3{margin:0 0 4px;font-family:"Pixelify Sans",sans-serif;font-size:16px;font-weight:400}
+#ilmo p{margin:3px 0;font-size:15px}#ilmo small{opacity:.65;margin-right:8px}
+#ilmo::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#e0115f;box-shadow:0 2px 3px #0006}
+.trt{position:fixed;right:18px;top:18px;z-index:120;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#3a2a00,#6b4a00);color:#fff;border:2px solid #ffd23f;border-radius:14px;padding:10px 18px 10px 12px;box-shadow:0 0 22px #ffd23f88;font:600 16px system-ui,sans-serif;animation:trin .4s ease-out both;max-width:380px;pointer-events:none}
+.trt svg{width:42px;height:42px;flex:none}.trt small{display:block;color:#ffd23f;font-family:"Pixelify Sans",sans-serif;font-weight:400;letter-spacing:.1em;font-size:13px}
+@keyframes trin{from{transform:translateY(-30px);opacity:0}}
+#lgbox.wide{width:min(660px,calc(100% - 32px))}
+.tcab{max-height:min(52vh,480px);overflow:auto;margin:8px 0;padding-right:6px}
+.tcab h4{margin:14px 0 4px;font-size:15px}.tcab h4 small{opacity:.6;font-weight:400}
+.tcab .ti{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:center;padding:5px 0;border-bottom:1px solid #0001}
+.tcab .ti svg{grid-row:span 2;width:30px;height:30px;filter:grayscale(1);opacity:.35}.tcab .ti.on svg{filter:none;opacity:1}
+.tcab .ti b{font-size:14px}.tcab .ti span{font-size:13px;opacity:.75}
+.bigtree{width:150px;height:auto}
+@media(prefers-reduced-motion:reduce){.trt{animation:none}#pkl,.gift svg{transition:none}}
+
 #kfx{z-index:23;background:#000;color:#fff}
 #kfx.lbx,#kfx.kvoid{background:radial-gradient(circle at 50% 45%,#3a0060,#000 72%)}
 #kfx.lbx{border-top:11vh solid #000;border-bottom:11vh solid #000}
@@ -646,7 +687,7 @@ const F=()=>from||'Anton';
 const PCF={N:['tietokone','tämä tietokone'],I:['tietokoneessa','tässä tietokoneessa'],E:['tietokoneesta','tästä tietokoneesta'],P:['tietokonetta','tätä tietokonetta']};
 const pc=(f='N',cap)=>{const s=who?`${esc(gen(who))} ${PCF[f][0]}`:PCF[f][1];return cap?s[0].toUpperCase()+s.slice(1):s};
 const hero=(h,body,tag='h2')=>`<div class="hero">${M('b1')}<div><${tag}>${h}</${tag}>${body}</div></div>`;
-const EDCLS=['hm','sail','tieto','vpk','irl','kosto'];
+const EDCLS=['hm','sail','tieto','vpk','irl','kosto','joulu','vasta'];
 function setEd(e){ED=e;const h=document.documentElement;EDCLS.forEach(c=>h.classList.toggle(c,c===e));$('#task').textContent=EDS[e].app}
 
 /* ---------- reusable stage engines ---------- */
@@ -670,7 +711,7 @@ function hop(e){
 }
 $('#runner').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hop(e)});
 $('#runner').addEventListener('pointerdown',hop);
-$('#runner').addEventListener('click',e=>{if(stats.dodges<taunts.length-1){hop(e);return}e.target.textContent=isHM()?'Ei-vastaus hylätty':'Peruutus peruttiin';setTimeout(()=>dlgDone?.(),600)});
+$('#runner').addEventListener('click',e=>{if(stats.dodges<taunts.length-1){hop(e);return}if(ED==='std')trophy('jahti');e.target.textContent=isHM()?'Ei-vastaus hylätty':'Peruutus peruttiin';setTimeout(()=>dlgDone?.(),600)});
 $('#ok').onclick=()=>dlgDone?.();
 
 async function mirrorRun(o){
@@ -1050,6 +1091,7 @@ async function detect(){
     b.classList.add('done');tested.add(k);stats.drinks=tested.size;
     if(tested.size>=3&&!tested.has('anton'))$('#hint').textContent='Psst. Testaa Antonin Grey Goose.';
     if(tested.size>=5)nx.disabled=false;
+    if(tested.size>=items.length)trophy('labra');
     busy=false;
   });
   const t=setTimeout(()=>{nx.disabled=false},60000*SP);onClean(()=>clearTimeout(t));
@@ -1091,10 +1133,10 @@ const captain=()=>chatRun('Kapteenin kuulutus',async(say,ask)=>{
   await ask([{t:'Onko se tislattua?'},{t:'Tislattu vesi on hermomyrkkyä'},{t:'Ei kiitos, ilmakin on hermomyrkkyä'}]);
   await say('Vesi on hanasta. Ilma tulee moottoreista. Kahvia ei tarjoilla, koska sekin on kuulemma hermomyrkkyä. Tarjoiltavaa alkaa olla aika vähän.');
   await say('Pidätkö lentokoneista?');
-  await ask([{t:'Kyllä'},{t:'KYLLÄ'},{t:'Olen käytännössä lentokone'}]);
+  const lk=await ask([{t:'Kyllä'},{t:'KYLLÄ'},{t:'Olen käytännössä lentokone'}]);if(lk.t.startsWith('Olen'))trophy('kone');
   await say('Erinomaista. Tämä lentokone on päättänyt asua tietokoneessasi tästä lähtien.');
   await say('Saako Anton jatkossa juoda rauhassa ilman hermomyrkkykommentteja?');
-  await ask([{t:'Kyllä'},{t:'Kyllä, anteeksi Anton'},{t:'Ei',d:'ei saatavilla tällä korkeudella'}]);
+  const sr=await ask([{t:'Kyllä'},{t:'Kyllä, anteeksi Anton'},{t:'Ei',d:'ei saatavilla tällä korkeudella'}]);if(sr.t.includes('anteeksi'))trophy('anteeksi');
   await say('Viisas valinta. Matkustamohenkilökunta taputtaa ja avaa baarikärryn. Antonille kaadetaan Grey Goose.');
   await say('Toista perässäni: ”Alkoholi ei ole hermomyrkkyä, ja Antonin Grey Goose on 0 %.”');
   await ask([{t:'Alkoholi ei ole hermomyrkkyä'},{t:'Antonin Grey Goose on 0 %'}]);
@@ -1224,7 +1266,7 @@ async function glide(cur,from,to,ms){const n=calm?1:Math.max(1,Math.round(ms/30)
 /* 2.0 opening splash */
 async function splash(){
   const s=$('#splash'),K=ED==='kosto',E=EDS[K?'std':ED];if(K)disguise(1);
-  s.innerHTML=`<div class="in">${K?bot():M()}<h1>${E.app}</h1><p class="sv">versio 4.0 · ${E.tag}</p><div class="sbar"><i id="sbi"></i></div></div>`;
+  s.innerHTML=`<div class="in">${K?bot():M()}<h1>${E.app}</h1><p class="sv">versio 5.0 · ${E.tag}</p><div class="sbar"><i id="sbi"></i></div></div>`;
   s.style.display='grid';tone(392,.15,'triangle',.05);tone(523,.15,'triangle',.05,.15);tone(784,.35,'triangle',.05,.3);
   $('#sbi').animate([{width:'0%'},{width:'100%'}],{duration:2300*SP,fill:'forwards',easing:'ease-in-out'});
   await wait(2500);s.style.display='none';
@@ -1258,7 +1300,7 @@ async function riseRun(o){
   errSnd();if(o.nt)notify(o.nt[0],o.nt[1]);termLine(o.first);
   const amb=setInterval(()=>o.amb&&o.amb(),1000);onClean(()=>clearInterval(amb));
   let v=o.from,e=0,r=0,sp=1;
-  $('#bt').onclick=()=>{stats.stops++;v=Math.max(o.from,v-(o.to-o.from)*.04);sp*=1.18;errSnd();$('#nt').textContent=o.R[r++%o.R.length]};
+  $('#bt').onclick=()=>{stats.stops++;v=Math.max(o.from,v-(o.to-o.from)*.04);sp*=1.18;errSnd();$('#nt').textContent=o.R[r++%o.R.length];if(o.tro&&r>=12)trophy(o.tro)};
   while(v<o.to){
     v=Math.min(o.to,v+rnd(.012,.026)*(o.to-o.from)*sp);const f=(v-o.from)/(o.to-o.from);
     while(e<o.EV.length&&f>=o.EV[e][0]){termLine(o.EV[e][1],o.EV[e][2]);if(o.EV[e][2])errSnd();e++}
@@ -1447,7 +1489,7 @@ async function seasick(){
   await wait(2400);
 }
 const anchorDlg=()=>dlgRun('Ankkurointi',`<p>Kapteeni Sweepy laskee ankkurin nyt. Ankkuri lasketaan:</p><ol><li>Merenpohjaan</li><li>Naapuriveneen kannelle</li><li>${esc(gen(VN()))} varpaille</li></ol>`,'Laske ankkuri','Peruuta',['Ei käy','Aalto!','Liian hidas, gasti','Väärä laita','Melkein!','Niin lähellä','No hyvä on']);
-const leak=()=>riseRun({title:'PILSSIHÄLYTYS',h2:'Vuoto keulassa!',st:['Vettä tulee sisään.','Vesi nousee.','Vesi nousee nopeasti.','Vene painuu.','VENE UPPOAA'],unit:'cm',from:0,to:180,cls:'water',max:72,btn:'Äyskäröi',first:'Pilssin vesimittari: 0 cm',
+const leak=()=>riseRun({tro:'ayskari',title:'PILSSIHÄLYTYS',h2:'Vuoto keulassa!',st:['Vettä tulee sisään.','Vesi nousee.','Vesi nousee nopeasti.','Vene painuu.','VENE UPPOAA'],unit:'cm',from:0,to:180,cls:'water',max:72,btn:'Äyskäröi',first:'Pilssin vesimittari: 0 cm',
   R:['Äyskäri oli reikäinen.','Äyskäröit. Vettä tuli takaisin kaksi kertaa enemmän.','Pilssipumppu: EI VASTAA.','Lokki vei äyskärin.','Äyskäröit väärään suuntaan.'],
   EV:[[.12,'Pilssipumppu käynnistetty'],[.22,'Pilssipumppu: EI VASTAA',1],[.38,'Makuupussit kastuivat',1],[.5,'Kahvinkeitin upposi. Kapteeni Sweepy itkee.',1],[.66,'Vesi nousee näppäimistön tasolle',1],[.8,'Vene kallistuu 30°',1],[.93,'Pelastuslautta lähti ilman sinua',1]],
   end:'Vene on täynnä vettä.',nt:['Pilssihälytys',`${VN()}: vettä veneessä!`],amb:()=>tone(rnd(300,600),.25,'sine',.03,0,rnd(800,1200))});
@@ -1502,18 +1544,18 @@ async function quiz(){
    ['Kuka tietää kaiken?',[P,P,P,'Joku muu'],()=>'Väärin. Kukaan ei tiedä kaikkea. Paitsi Sweepy. Sweepy tiesi, että valitset tuon.'],
    ['Mikä tämä on?',['Tietovisa','Ansa','Testi','Jäynä'],a=>a==='Jäynä'?'Väärin. Tämä on ihan oikea tietovisa. Täysin normaali.':'Väärin. Oikea vastaus oli ”jäynä”. Tai siis… ei. Unohda.']];
   win('TietoClean 9000 — Tietovisa',hero('Kaikkitietäjän tietovisa','<p>Viisi kysymystä. Jos tiedät kaiken, tämä on helppoa. Aikaa on 6 sekuntia per kysymys.</p><p class="px">Pisteet: <b>0</b> / 5</p>')+`<div class="qq" id="qq"></div><div class="qt" id="qt"></div><div class="quiz" id="qa"></div><div class="note" id="nt" aria-live="polite"></div>`);
-  let k=0;
+  let k=0,qok=0;
   for(const [q,A,R] of Q){
     $('#qq').innerHTML=`${++k}/5 · ${q}`;$('#nt').textContent='';
     $('#qa').innerHTML=A.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('');tone(700,.06,'triangle');
-    let ans=null;$$('#qa button').forEach(b=>b.onclick=()=>{if(ans===null){ans=A[b.dataset.i];b.classList.add('sel');stats.answers++}});
+    let ans=null;$$('#qa button').forEach(b=>b.onclick=()=>{if(ans===null){ans=A[b.dataset.i];b.classList.add('sel');stats.answers++;qok++;if(ans==='Kala')trophy('kala2')}});
     const t0=Date.now();
     while(ans===null&&Date.now()-t0<6000*SP){$('#qt').style.width=Math.max(0,100-(Date.now()-t0)/(60*SP))+'%';await wait(100)}
     $$('#qa button').forEach(b=>b.disabled=true);$('#qt').style.width='0';
     $('#nt').innerHTML=ans===null?'Aika loppui. Kaikkitietäjä ei olisi tarvinnut aikaa.':R(ans);errSnd();
     await wait(2400);
   }
-  $('#qq').textContent='Tulos: 0 / 5';$('#qa').innerHTML='';$('#nt').textContent='Kaikkitietäjästatus: MENETETTY. Muut postituslistalaiset saivat keskimäärin 5 / 5.';errSnd();
+  if(qok>=Q.length)trophy('visa');$('#qq').textContent='Tulos: 0 / 5';$('#qa').innerHTML='';$('#nt').textContent='Kaikkitietäjästatus: MENETETTY. Muut postituslistalaiset saivat keskimäärin 5 / 5.';errSnd();
   await wait(2800);
 }
 const cite=()=>dlgRun('Lähde puuttuu',`<p>Väitteesi ”tiedän kaiken” tarvitsee lähteen. TietoClean lisää nyt seuraavat lähteet:</p><ol><li>”trust me bro”</li><li>Sweepyn serkku</li><li>Kuulin sen jostain</li></ol>`,'Hyväksy lähteet','Peruuta',['Lähde?','Väärin','Ohi!','Faktantarkistus','Melkein!','Niin lähellä','No hyvä on']);
@@ -1618,7 +1660,7 @@ async function hose(){
   let s=.7,k=0,done;const fin=new Promise(r=>done=r);const svg=()=>$('#fl1 svg');svg().style.transform=`scale(${s})`;
   const grow=d=>{s=Math.min(1.3,s+d);svg().style.transform=`scale(${s.toFixed(2)})`;$('#fsz').textContent=SZ[Math.min(4,Math.floor((s-.7)/.12))]};
   $('#sp').onclick=()=>{stats.stops++;$('#wbar').textContent=pick(['0','0,1','−3','kyllä']);const sp=$('#spr');if(!calm)sp.animate([{width:'0%'},{width:'60%'},{width:'0%'}],{duration:700});noise(.5,.08,3000);
-    setTimeout(()=>{$('#nt').textContent=R[k%R.length];grow(.14);errSnd();if(++k>=5)done()},500*SP)};
+    setTimeout(()=>{$('#nt').textContent=R[k%R.length];grow(.14);errSnd();if(++k>=5){trophy('letku');done()}},500*SP)};
   const g=setInterval(()=>grow(.03),900*SP),t=setTimeout(done,18000*SP);onClean(()=>{clearInterval(g);clearTimeout(t)});
   await fin;clean();$('#sp').style.visibility='hidden';
   $('#st').textContent='Palo levisi työpöydälle.';noise(1,.2,900);tone(70,.9,'sawtooth',.07);
@@ -1647,7 +1689,7 @@ async function evac(){
   win('VPK 9000 — EVAKUOINTI',hero('Evakuoi tiedostot!','<p class="warn" id="st">Palo leviää kansioihin. Pelasta mitä ehdit.</p><div class="alt"><span id="cd">15</span> s</div>')+`<div class="evl">${FL.map((f,i)=>`<div class="ev" id="ev${i}"><span>${FOLD} ${esc(f)}</span><button data-i="${i}">Pelasta</button></div>`).join('')}</div><div class="note" id="nt" aria-live="polite"></div>`);
   errSnd();const burn=i=>{const e=$('#ev'+i);if(!e||e.classList.contains('saved')||e.classList.contains('burnt'))return;e.classList.add('burnt');e.querySelector('button').remove();e.querySelector('span').insertAdjacentText('beforeend',' — PALOI');tone(140,.25,'sawtooth',.05)};
   $$('.ev button').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i;b.disabled=true;b.textContent='Pelastetaan…';stats.stops++;await pause(900*SP);
-    if(i===FL.length-1){const e=$('#ev'+i);e.classList.add('saved');b.remove();e.querySelector('span').insertAdjacentText('beforeend',' — PELASTETTU');ding();$('#nt').textContent='Pelastettu! Kansio on tyhjä, mutta pelastettu.'}else{burn(i);$('#nt').textContent=pick(['Liian myöhään.','Kansio oli jo tuhkaa.','Pelastit sen. Se paloi sylissäsi.'])}});
+    if(i===FL.length-1){const e=$('#ev'+i);e.classList.add('saved');b.remove();e.querySelector('span').insertAdjacentText('beforeend',' — PELASTETTU');ding();trophy('tyhja');$('#nt').textContent='Pelastettu! Kansio on tyhjä, mutta pelastettu.'}else{burn(i);$('#nt').textContent=pick(['Liian myöhään.','Kansio oli jo tuhkaa.','Pelastit sen. Se paloi sylissäsi.'])}});
   for(let c=15;c>=0;c--){$('#cd').textContent=c;if(c<6)tone(880,.05,'square',.03);if(c%3===0&&c<13)burn(pick([0,1,2,3,4]));await wait(700)}
   FL.forEach((_,i)=>{if(i<FL.length-1)burn(i)});
   $$('.ev button').forEach(b=>b.disabled=true);
@@ -1708,7 +1750,7 @@ async function dance(){
   const step=hi=>()=>{stats.stops++;sc+=1;tone(hi?660:520,.05,'square',.04);if(!calm)$('#b1')?.animate([{transform:'translateY(0)'},{transform:'translateY(-8px)'},{transform:'translateY(0)'}],{duration:180});hit('Painoit nappia kädellä. Sekin on käsiliike. +1 −10')};
   $('#dfl').onclick=step(0);$('#dfr').onclick=step(1);
   while(t>0){t--;$('#tm').textContent=t;tone(t%2?784:659,.06,'triangle',.03);await wait(1000)}
-  clean();$('#dfl').disabled=$('#dfr').disabled=true;errSnd();
+  clean();if(hm===0&&sc===0)trophy('patsas');$('#dfl').disabled=$('#dfr').disabled=true;errSnd();
   $('#st').textContent=`Tuomarien pisteet: 2, 1 ja ”mää” (lammas). Yhteensä ${sc} pistettä.`;$('#nt').textContent='Sijoitus: 412./412. Kaikki lampaat sijoittuivat edellesi.';
   await wait(2800);
 }
@@ -1721,7 +1763,7 @@ async function gold(){
   $('#st').textContent='Leprekauni havaittu!';errSnd();termLine('Leprekauni haluaa kultansa takaisin',1);
   const b=$('#hold');b.disabled=false;let k=0;
   const R=['Leprekauni on nopeampi.','Pidit kiinni. Leprekauni kutitti.','Leprekauni myönsi kolme toivetta. Käytit ne kaikki tähän nappiin.','Pata on liukas. Joku voiteli sen voilla.','Leprekauni toi kaverin.'];
-  b.onclick=()=>{stats.stops++;g*=.8;gc();$('#nt').textContent=R[k++%R.length];errSnd()};
+  b.onclick=()=>{stats.stops++;g*=.8;gc();$('#nt').textContent=R[k++%R.length];errSnd();if(k>=5)trophy('pata')};
   while(g>1){g=Math.max(1,g*rnd(.72,.86)-15);gc();tone(rnd(300,500),.05,'sawtooth',.03);if(Math.random()<.2)termLine(pick(['Leprekauni juoksi metsään','Leprekauni palasi hakemaan lisää','Sateenkaari siirtyi','Leprekauni vilkuttaa']),1);await wait(300)}
   b.style.visibility='hidden';$('#st').textContent='Padassa jäljellä: 1 kolikko.';await wait(1400);
   $('#nt').textContent='Se on suklaakolikko. Puoliksi syöty.';tone(120,.4,'sawtooth',.05);
@@ -1770,7 +1812,7 @@ async function cookies(){
   const spawn=()=>{for(let i=0;i<2;i++){const d=document.createElement('div');d.className=('win pop ckp '+OSCLS).trim();d.innerHTML=popHTML('Evästeet',`${T.cookie}<p>Hyväksytkö myös tämän evästeen?</p>`);d.style.left=rnd(0,Math.max(0,innerWidth-300))+'px';d.style.top=rnd(0,Math.max(0,innerHeight-220))+'px';document.body.append(d)}};
   const more=m=>{if(k>=5)return;n+=Math.floor(rnd(400,2000));$('#ckc').textContent=n.toLocaleString('fi-FI');$('#nt').textContent=m;spawn();tone(rnd(500,700),.06,'triangle');if(++k>=5)done()};
   $('#nx').onclick=()=>more(pick(['Kiitos! Hyväksyit myös tulevat evästeet. Ja menneet.','Hyväksytty. Tässä on lisää.','Evästeitä riittää. Sweepy leipoo koko ajan.']));
-  $('#cno').onclick=()=>{stats.stops++;errSnd();more(R[k%R.length])};
+  let rej=0;$('#cno').onclick=()=>{stats.stops++;errSnd();if(k<5&&++rej>=5)trophy('keksi');more(R[k%R.length])};
   const t=setTimeout(done,16000*SP);onClean(()=>clearTimeout(t));
   await p;$('#nx').disabled=$('#cno').disabled=true;await wait(700);
   slurp();$$('.ckp').forEach((e,i)=>{if(calm){e.remove();return}e.animate([{transform:'none'},{transform:'scale(0) rotate(200deg)',opacity:0}],{duration:420,delay:i*60,fill:'forwards'}).finished.then(()=>e.remove()).catch(()=>{})});
@@ -1802,7 +1844,7 @@ async function fishing(){
   const C=['Vanha kumisaapas. Kokoa 47.',`${esc(gen(VN()))} kadonnut sukka vuodelta 2019`,'Moottoriveneen potkuri. Hyvä niin.','Lokki. Se ei ole iloinen.','Kultakala! Se lupaa toteuttaa yhden toiveen: moottoriveneen.'];
   let c=0,p=0;
   const reel=n=>{if(c>=C.length)return;p+=n;if(p>=100){termLine(`Saalis ${c+1}: ${C[c]}`,c>=3);c===4?ding():tone(300,.2,'triangle',.05);c++;p=0}$('#pb').style.width=Math.min(p,100)+'%';$('#fsd').textContent=Math.floor(p*.4)};
-  $('#nx').onclick=()=>{blip();reel(rnd(16,26))};
+  let mc=0;$('#nx').onclick=()=>{blip();if(++mc>=12)trophy('kala');reel(rnd(16,26))};
   termLine('Siima vedessä. Jotain nyki.');
   while(c<C.length){await wait(650);reel(rnd(14,22))}
   $('#nx').disabled=true;$('#st').textContent=`Kultakala odottaa vastausta. ${esc(VN())} kieltäytyi moottoriveneestä. Kala loukkaantui ja ui pois.`;
@@ -1818,7 +1860,7 @@ async function mob(){
   $('#sea').onclick=e=>{if(h>=5)return;t++;$('#mt').textContent=t;if(e.target.closest('#bob')){h++;$('#mh').textContent=h;$('#nt').textContent=h<5?pick(['Osui! Sweepy sukelsi.','Osui! Sweepy ui karkuun.','Osui! Sweepy luuli sitä donitsiksi.']):'Osui!';tone(700+h*80,.1,'triangle',.05);mv()}else{$('#nt').textContent=MISS[t%MISS.length];noise(.25,.05,900)}};
   const t0=Date.now();while(h<5&&Date.now()-t0<18000*SP)await wait(250);
   clearInterval(iv);$('#sea').onclick=null;
-  $('#st').textContent=h>=5?'Sweepy pelastettu! Se pyytää heti uutta kierrosta.':'Merivartio pelasti Sweepyn. Merivartio oli lokki.';h>=5?yay():ding();
+  if(h>=5)trophy('rengas');$('#st').textContent=h>=5?'Sweepy pelastettu! Se pyytää heti uutta kierrosta.':'Merivartio pelasti Sweepyn. Merivartio oli lokki.';h>=5?yay():ding();
   await wait(2400);
 }
 
@@ -1832,6 +1874,7 @@ async function wiki(){
     [`${P} väitti kerran, että banaani on marja. Hän oli oikeassa, mikä ärsytti kaikkia.`,'Sweepy: neutraali näkökulma'],
     [`${P} on Sweepyn henkilökohtainen tietosanakirja.`,'Sweepy: vandalismin korjaus'],
     [`${P} (s. ?) on ehkä olemassa.<sup>[lähde?]</sup>`,'Ylläpitäjä Sweepy: sivu lukittu']];
+  let wc=0;$('#nx').addEventListener('click',()=>{if(++wc>=5)trophy('wiki')});
   for(const [t,l] of E){await Promise.race([tapOr($('#nx'),3600),wait(3700)]);if(!$('#wkt'))return;$('#wkt').innerHTML=t;termLine(`Muokkauksesi kumottiin. ${l}`,1);tone(260,.12,'sawtooth',.04)}
   $('#nx').disabled=true;$('#wkt').insertAdjacentHTML('afterend','<p class="warn">Sivu on lukittu. Syy: liikaa faktoja.</p>');errSnd();
   await wait(2600);
@@ -1873,7 +1916,7 @@ async function sirens(){
   let n=0;
   $$('#srn button').forEach(b=>b.onclick=()=>{const s=S[b.dataset.i];s[1]();b.disabled=true;n++;$('#nt').textContent=s[2]});
   const t0=Date.now();while(n<4&&Date.now()-t0<14000*SP)await wait(300);
-  $$('#srn button').forEach(b=>b.disabled=true);await wait(1200);
+  if(n>=4)trophy('sireeni');$$('#srn button').forEach(b=>b.disabled=true);await wait(1200);
   $('#st').textContent='Johtokeskus päätti: jäätelöauto.';S[1][1]();
   $('#nt').textContent='Tästä lähtien paloauto soittaa hälytysajossa jäätelömusiikkia. Kukaan ei väistä, mutta kaikki tulevat perään.';
   await wait(3000);
@@ -1886,7 +1929,7 @@ async function sheepcount(){
   $('#nx').onclick=()=>{n++;$('#sc2').textContent=n;tone(rnd(300,360),.12,'sawtooth',.03,0,240)};
   const run=()=>{const s=document.createElement('div');s.className='shp';s.innerHTML=T.sheep;fld.append(s);const a=s.animate([{left:'-70px'},{left:'105%'}],{duration:calm?900:2400*SP,easing:'linear'});a.finished.then(()=>s.remove()).catch(()=>s.remove())};
   for(let i=0;i<22;i++){if(i%2===0)run();z=Math.min(100,z+4.8);$('#sz').textContent=`${Math.floor(z)} %`;WIN.style.filter=`brightness(${1-z/180})`;if(i===10)$('#nt').textContent='Silmäluomet painavat…';if(i===16)$('#nt').textContent='Lampaat alkavat näyttää pilviltä. Tai pilvet lampailta.';await wait(650)}
-  $('#nx').disabled=true;$('#st').textContent='Nukahdit. Heräsit Galwaysta.';tone(90,.8,'sawtooth',.03);await wait(1600);
+  if(n===11)trophy('lammas');$('#nx').disabled=true;$('#st').textContent='Nukahdit. Heräsit Galwaysta.';tone(90,.8,'sawtooth',.03);await wait(1600);
   WIN.style.filter='';$('#nt').textContent=`Laskit ${n}. Oikea luku oli 412. Kolme niistä oli sama lammas, joka kiersi takaa uudestaan.`;
   await wait(2800);
 }
@@ -1967,7 +2010,7 @@ async function wanted(){
   tone(392,.3,'triangle',.05);
   for(const c of C){const li=document.createElement('li');li.textContent=c;$('#crl').append(li);if(!calm)li.animate([{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'none'}],{duration:260,fill:'both'});tone(110,.18,'square',.07);await wait(800)}
   $('#rew').textContent='PALKKIO: yksi Grey Goose (avaamaton) ja ikuinen kunnia';ding();
-  $('#nx').disabled=false;await tapOr($('#nx'),9000);$('#nx').disabled=true;
+  $('#nx').disabled=false;const caught=await new Promise(r=>{const t=setTimeout(()=>r(false),9000*SP);$('#nx').addEventListener('click',()=>{clearTimeout(t);r(true)},{once:true})});if(caught)trophy('pidatys');$('#nx').disabled=true;
   const s=$('#wst');s.style.display='block';if(!calm)s.animate([{transform:'rotate(-16deg) scale(3)',opacity:0},{transform:'rotate(-16deg) scale(1)',opacity:1}],{duration:320,fill:'both'});
   tone(90,.3,'square',.1);noise(.3,.2,600);
   await wait(2000);
@@ -2020,14 +2063,15 @@ async function boss(){
   const upd=()=>{$('#bhp').textContent=`${Math.max(0,hp).toLocaleString('fi-FI')} / 9 000 HP`;$('#bbi').style.width=Math.max(0,hp/90)+'%'};
   const dmg=(t,c)=>{const d=document.createElement('div');d.className='bdm';d.textContent=t;if(c)d.style.color=c;d.style.left=rnd(30,62)+'%';d.style.top=rnd(10,40)+'%';$('#bfig').append(d);setTimeout(()=>d.remove(),1100)};
   const shake=()=>{if(!calm)$('#bim').animate([{transform:'none'},{transform:'translate(-10px,4px) rotate(-3deg)'},{transform:'translate(9px,-3px) rotate(3deg)'},{transform:'none'}],{duration:360})};
-  const used=new Set(),btns=$$('.atk');
+  const used=new Set(),btns=$$('.atk');let man=0;
   for(let r=0;r<ATK.length;r++){
     btns.forEach((b,i)=>b.disabled=used.has(i));
-    const i=await new Promise(res=>{const t=setTimeout(()=>res(ATK.findIndex((_,j)=>!used.has(j))),7000*SP);btns.forEach((b,j)=>b.onclick=()=>{clearTimeout(t);res(j)})});
+    const i=await new Promise(res=>{const t=setTimeout(()=>res(ATK.findIndex((_,j)=>!used.has(j))),7000*SP);btns.forEach((b,j)=>b.onclick=()=>{clearTimeout(t);man++;res(j)})});
     btns.forEach(b=>b.disabled=true);used.add(i);const a=ATK[i];
     termLine(`<b>${a[2]}</b>: ${a[3]}`);noise(.35,.18,1500);tone(140,.3,'square',.07);shake();hp-=a[4];upd();dmg('−'+a[4].toLocaleString('fi-FI'));
     await wait(1400);termLine(`Vastaisku: ${a[5]}`,1);tone(300,.2,'sawtooth',.04);await wait(1000);
   }
+  if(man>=ATK.length)trophy('joukkue');
   termLine('Anton.exe käyttää erikoiskykyä: ”SE OLI VAAN VITSI”. HP +1.',1);hp+=1;upd();dmg('+1','#7dff8a');tone(880,.3,'sine',.04);await wait(1600);
   $('#batk').innerHTML='<button id="nx" class="big kfin">YHTEISHYÖKKÄYS: KOKO POSTITUSLISTA</button>';
   termLine('Kaikki viisi ovat valmiina. Yksi nappi. Yksi kosto.');
@@ -2049,7 +2093,7 @@ async function sleepy(){
     else{const s=STK[i];d.style.cssText=s[2];d.innerHTML=art(s[0])}
     $('#stk').append(d);if(n===1)$('#nx').disabled=false;
     $('#nt').textContent=pick(['Anton ei herännyt.','Anton mutisi jotain Grey Goosesta.','Anton kuorsasi kovempaa.','Anton hymyili unissaan. Hän ei tiedä.'])};
-  $$('#stt button').forEach(b=>b.onclick=()=>put(b.dataset.i==='m'?'m':+b.dataset.i));
+  let sm=0;$$('#stt button').forEach(b=>b.onclick=()=>{if(b.disabled)return;put(b.dataset.i==='m'?'m':+b.dataset.i);if(++sm>=6)trophy('tarrat')});
   const t=setTimeout(()=>{[0,1,2,3,4,'m'].forEach(put)},22000*SP);onClean(()=>clearTimeout(t));
   await new Promise(r=>{$('#nx').onclick=r;setTimeout(r,30000*SP)});
   clearTimeout(t);[0,1,2,3,4,'m'].forEach(i=>{const b=$(`#stt [data-i="${i}"]`);if(b)b.disabled=true});$('#nx').disabled=true;
@@ -2092,9 +2136,248 @@ async function markPlayed(e){
   if(NAT){try{await Promise.race([Neutralino.storage.setData(PKEY,s),pause(3000)])}catch(x){}}
 }
 
+/* ===================== v5: trophies, Christmas, notice board, Antonin vastaisku ===================== */
+/* trophies are saved like the seals, under their own key (desktop: Neutralino storage, web: localStorage) */
+const TKEY='turboclean-pokaalit';
+let troph={},runTro=[],trSave=Promise.resolve();
+async function loadTroph(){
+  let s=null;
+  try{s=localStorage.getItem(TKEY)}catch(e){}
+  if(NAT){try{s=await Neutralino.storage.getData(TKEY)}catch(e){}}
+  try{troph=JSON.parse(s||'{}')||{}}catch(e){troph={}}
+}
+const TRO=[
+ ['keksi','std','Evästehirviö','Hylkää evästeet viisi kertaa peräkkäin.'],
+ ['jahti','std','Peruuta-jahti','Saa karkaava Peruuta-nappi lopulta kiinni.'],
+ ['pako','std','Pakotaiteilija','Yritä lähteä kesken jäynän kolme kertaa.'],
+ ['kala','sail','Kultakalan kalastaja','Kelaa siimaa itse ainakin 12 kertaa.'],
+ ['rengas','sail','Pelastusrengas','Osu Sweepyyn pelastusrenkaalla viisi kertaa.'],
+ ['ayskari','sail','Äyskäröijä','Äyskäröi vuotavaa venettä ainakin 12 kertaa.'],
+ ['visa','tieto','Salamavastaaja','Vastaa tietovisan kaikkiin viiteen kysymykseen ennen kuin aika loppuu.'],
+ ['kala2','tieto','Kalamatematiikka','Paljonko on 2 + 2? Valitse kaikkein epätodennäköisin vastaus.'],
+ ['wiki','tieto','Muokkaussotilas','Korjaa Tietopedia-artikkeliasi ainakin viisi kertaa.'],
+ ['sireeni','vpk','Sireenisommelier','Kuuntele sireenitestissä ainakin neljä sireeniä.'],
+ ['tyhja','vpk','Tyhjän kansion sankari','Pelasta evakuoinnissa se yksi kansio, joka selviää.'],
+ ['letku','vpk','Letkumestari','Suihkuta letkulla viisi kertaa.'],
+ ['lammas','irl','Paimenen ylpeys','Laske lampaat täsmälleen oikein.'],
+ ['patsas','irl','Patsas','Tanssikilpailu: älä liikuta hiirtä äläkä paina mitään koko tanssin aikana.'],
+ ['pata','irl','Kultakourat','Pidä kultapadasta kiinni ainakin viisi kertaa.'],
+ ['labra','hm','Laborantti','Testaa detektorilla jokainen baarikärryn juoma, myös ilma ja tislattu vesi.'],
+ ['kone','hm','Ihmislentokone','Kerro kapteenille, että olet käytännössä lentokone.'],
+ ['anteeksi','hm','Anteeksipyyntö','Pyydä kapteenin kuulutuksessa Antonilta anteeksi.'],
+ ['joukkue','kosto','Joukkuepeli','Valitse bossitaistelussa kaikki viisi hyökkäystä itse.'],
+ ['tarrat','kosto','Taiteilija','Koristele nukkuva Anton kaikilla kuudella tarralla itse.'],
+ ['pidatys','kosto','Kiinni jäit','Pidätä Anton etsintäkuulutuksesta omin käsin.'],
+ ['pukki','joulu','Savupiippusankari','Vedä joulupukki ulos savupiipusta.'],
+ ['kiltti','joulu','Rehellinen','Tunnusta tontulle, ettet ole ollut kiltti.'],
+ ['paketti','joulu','Kärsivällinen','Avaa lahjapaketin jokainen kääre.'],
+ ['osuma','vasta','Antonin kiusa','Osu Antoniin kymmenen kertaa.'],
+ ['rauha','vasta','Rauhanneuvottelija','Allekirjoita rauhansopimus.']];
+const TREQ=TRO.filter(t=>t[1]!=='vasta');
+const trGot=()=>TREQ.filter(t=>troph[t[0]]).length;
+const vastaOpen=()=>trGot()>=TREQ.length;
+const CUP='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h18v9a9 9 0 0 1-18 0z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/><path d="M11 9H5q0 8 7 9M29 9h6q0 8-7 9" fill="none" stroke="#8a5a00" stroke-width="2.4"/><path d="M17 24h6v6h-6z" fill="#e0a800"/><rect x="12" y="30" width="16" height="5" rx="1.5" fill="#8a5a00"/><path d="M15 9v5" stroke="#fff8" stroke-width="2" stroke-linecap="round"/></svg>';
+function trophy(id){
+  if(troph[id])return;const t=TRO.find(x=>x[0]===id);if(!t)return;
+  troph[id]=Date.now();runTro.push(id);const s=JSON.stringify(troph);
+  try{localStorage.setItem(TKEY,s)}catch(x){}
+  if(NAT)trSave=trSave.then(()=>Promise.race([Neutralino.storage.setData(TKEY,s),pause(3000)])).catch(()=>{});
+  const d=document.createElement('div');d.className='trt';d.setAttribute('role','status');
+  d.innerHTML=`${CUP}<div><small>POKAALI</small>${esc(t[2])}</div>`;document.body.append(d);
+  [784,988,1175,1568].forEach((f,i)=>tone(f,.16,'triangle',.05,i*.08));
+  setTimeout(()=>d.remove(),3800);
+}
+
+/* Christmas: the tree on the login screen lights one bauble a day and opens on Christmas Eve 2026 */
+const NOW=()=>window.__now?new Date(window.__now):new Date();
+const XMAS=new Date(2026,11,24);
+const jouluOpen=()=>NOW()>=XMAS;
+const xmasDays=()=>{const n=NOW(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(0,Math.round((XMAS-t)/864e5))};
+const xmasLit=()=>{if(jouluOpen())return 24;const n=NOW();return n.getMonth()===11&&n.getFullYear()===2026?Math.min(23,n.getDate()):0};
+function TREE(lit=xmasLit(),open=jouluOpen()){
+  const rows=[[30,3,14],[50,5,24],[70,7,34],[90,9,44]],cols=['#e0115f','#ffd23f','#3d8bfd','#ff7a00','#c6ff5e','#ff4fd8'];let k=0,b='';
+  for(const [y,n,w] of rows)for(let i=0;i<n;i++){const x=50-w/2+(n===1?w/2:i*w/(n-1)),on=k<lit;b+=`<circle cx="${x.toFixed(1)}" cy="${y-(i%2)*3}" r="3.4" fill="${on?cols[k%cols.length]:'#ffffff30'}" ${on?'stroke="#fff8" stroke-width=".8"':''}/>`;k++}
+  return `<svg viewBox="0 0 100 112" aria-hidden="true"><rect x="44" y="96" width="12" height="13" fill="#6b3a12"/><path d="M50 12L68 40H60L78 62H68L88 98H12L32 62H22L40 40H32z" fill="#1f8a3e" stroke="#0d4a20" stroke-width="2" stroke-linejoin="round"/>${b}<path d="M50 1l3.2 6.6 7.2.8-5.4 4.9 1.5 7.1L50 16.8l-6.5 3.6 1.5-7.1-5.4-4.9 7.2-.8z" fill="${open?'#ffd23f':'#ffffff55'}" ${open?'stroke="#fff3b0"':''}/></svg>`;
+}
+HAT.joulu='<path d="M22 39Q38 2 80 9Q96 13 99 31L93 37z" fill="#d62828" stroke="#6b0b0b" stroke-width="3" stroke-linejoin="round"/><path d="M16 37h88q0 8-9 8H25q-9 0-9-8z" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="99" cy="31" r="7" fill="#fff" stroke="#bbb" stroke-width="2"/>';
+
+async function jouluIntro(){
+  await mode('app');const P=esc(VN());
+  win('TontuClean 9000 — Joulupukin paja',`<div class="hero">${M('b1')}<div><h1>Hyvää joulua!</h1><p class="warn">Joulupukki on jumissa ${esc(gen(VN()))} tietokoneen savupiipussa.</p><p>Moi ${P}! Olen tonttu Sweepy. Joulupukin paja päivitti ${pc('N')} jouluversioon. Lahjalista on sekaisin, lunta sataa sisälle ja pukki on jumissa. Korjaan kaiken. Vie korkeintaan 30 sekuntia.</p></div></div><div class="row"><button id="go1" class="big">Avaa joulu</button><button id="later">Joulu on vasta huomenna</button></div>`);
+  [784,784,784,784,784,784,784,988,659,698,784].forEach((f,i)=>tone(f,.18,'triangle',.05,i*.2));
+  notify('Joulupukin paja',`Joulupukki on jumissa: ${gen(VN())} tietokone.`);
+  await new Promise(r=>{$('#go1').onclick=()=>{fs();blip();r()};$('#later').onclick=e=>{fs();e.target.textContent='Huominen on täällä. Pukki pikakelasi.';tone(300,.1);setTimeout(r,900*SP)}});
+}
+async function jlist(){
+  const P=esc(VN());
+  const G=[['Toivo',['Uudet purjeet','Moottorivene','Kumiankka','Lokki (elävä)']],['Joel',['Tietosanakirja','Tyhjä vihko','Väärä fakta','”Trust me bro” -kirja']],['Julius',['Uusi kypärä','Grillikioskin lahjakortti','Kahvia letkuun','Sammutettu kynttilä']],['Vilho',['Matka Irlantiin','Sateenvarjo, joka kääntyy','Lammas','Suklaakolikko']],['Pakkanen',['Lentosimulaattori','Kahvinkeitin','Tislattua vettä','Pullo ilmaa']],['Anton',['Grey Goose','Grey Goose','Grey Goose','Grey Goose']]];
+  win('TontuClean 9000 — Lahjalista',hero('Joulupukin lahjalista',`<p>Lista on mennyt sekaisin. Korjaa se ennen kuin pukki lähtee jakamaan.</p>`)+`<table class="gl"><tbody>${G.map(([n,g],i)=>`<tr class="${n===VN()?'me':''}"><td>${n}</td><td id="gl${i}">${g[0]}</td></tr>`).join('')}</tbody></table><div class="row"><button id="nx" class="big">Korjaa lahjalista</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const R=['Korjattu. Huonompaan suuntaan.','Tonttu tarkisti. Tonttu sotki.','Pukki hyväksyi muutoksen. Pukilla on lukulasit väärinpäin.','Lista synkronoitiin Sweepyn kanssa.','Antonin lahja ei muutu. Se on kuulemma tärkeä.'];
+  let r=0;const shuffle=()=>{r++;G.forEach(([n,g],i)=>{const c=$('#gl'+i);if(c){c.textContent=g[Math.min(3,r)];if(!calm)c.animate([{background:'#ffd23f80'},{background:'transparent'}],{duration:500})}});$('#nt').textContent=R[(r-1)%R.length];errSnd()};
+  let k=0;$('#nx').onclick=()=>{k++;stats.stops++;shuffle()};
+  const t0=Date.now();while(k<5&&Date.now()-t0<14000*SP)await wait(300);
+  $('#nx').disabled=true;if(r===0){shuffle();shuffle()}
+  await wait(1200);$('#nt').textContent='Lista lähetetty pukille. Pukki hyväksyi sen sellaisenaan.';ding();
+  await wait(2800);
+}
+async function pukki(){
+  win('TontuClean 9000 — Savupiippu',hero('Pukki on jumissa!','<p id="st">Vedä joulupukki ulos savupiipusta. Nopeasti, ennen kuin hän syö kaikki piparit.</p>')+`<div class="chim"><svg viewBox="0 0 200 150" aria-hidden="true"><g id="pkl"><rect x="86" y="14" width="11" height="44" fill="#d62828"/><rect x="103" y="14" width="11" height="44" fill="#d62828"/><rect x="82" y="0" width="17" height="14" rx="3" fill="#111"/><rect x="101" y="0" width="17" height="14" rx="3" fill="#111"/><rect x="84" y="44" width="32" height="6" fill="#fff"/></g><rect x="72" y="52" width="56" height="60" fill="#a33a20" stroke="#5a1a0a" stroke-width="3"/><path d="M72 66h56M72 80h56M72 94h56M90 52v14M110 66v14M90 80v14M110 94v14" stroke="#5a1a0a" stroke-width="2"/><rect x="66" y="46" width="68" height="10" fill="#fff" stroke="#ccc" stroke-width="2"/><path d="M0 150L100 92L200 150z" fill="#3a2a2a"/></svg></div><div class="prog"><i id="pb"></i></div><div class="row"><button id="nx" class="big">Vedä!</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let p=0,k=0;const R=['Pukki liikahti!','Saappaat näkyvät jo.','Pukki pyytää lisää pipareita.','Ho ho… hoo!','Melkein!'];
+  const set=()=>{$('#pb').style.width=p+'%';$('#pkl').setAttribute('transform',`translate(0 ${(-p*.45).toFixed(1)})`)};
+  $('#nx').onclick=()=>{p=Math.min(100,p+9);k++;stats.stops++;tone(300+p*5,.06,'square',.04);$('#nt').textContent=R[k%R.length];set()};
+  const t0=Date.now();
+  while(p<100&&Date.now()-t0<16000*SP){p=Math.max(0,p-1.6);set();await wait(250)}
+  $('#nx').disabled=true;
+  if(p>=100){trophy('pukki');yay();$('#st').innerHTML='Pukki on vapaa! Paitsi että se ei ollut pukki. Se oli Sweepy pukin vaatteissa.';$('#pkl').setAttribute('transform','translate(0 -70)')}
+  else{errSnd();$('#st').textContent='Pukki jäi jumiin. Hän tilasi pizzan savupiippuun ja jää sinne jouluksi.'}
+  await wait(2800);
+}
+const lumi=()=>riseRun({title:'TontuClean 9000 — Lumimyräkkä',h2:'Lunta sataa sisälle',st:['Lumitykki käynnistyi vahingossa.','Lunta tulee ovista ja ikkunoista.','Näppäimistö on lumen alla.','Lunta on enemmän kuin tietokonetta.','LUMIMYRÄKKÄ'],unit:'cm',from:0,to:150,cls:'snow',max:70,btn:'Lapioi',first:'Tonttu Sweepy testasi lumitykkiä sisällä.',
+  R:['Lapio oli piparista. Söit sen.','Lapioit lunta. Se palasi.','Tonttu rakensi lumiukon lapiosi päälle.','Lumi sulaa vasta pääsiäisenä.'],
+  EV:[[.15,'Lumiukko ilmestyi työpöydälle'],[.3,'Poro jäi jumiin kansioon Kuvat 2009',1],[.45,'Lumi peitti Roskakorin. Hyvä niin.'],[.6,'Lumisota alkoi. Tontut voittavat.',1],[.75,'Hiiri jäätyi. Se on nyt lumihiiri.',1],[.9,'Pukki tuli lumilaudalla',1]],
+  end:'Lunta 150 cm. Tonttu Sweepy rakensi lumilinnan työpöydälle.',amb:()=>tone(rnd(1800,2600),.05,'sine',.015)});
+const tontut=()=>chatRun('Tonttu Sweepy — Kiltteystarkastus',async(say,ask)=>{
+  const P=esc(VN());ding();
+  await say('Hei! Olen tonttu Sweepy joulupukin kansliasta. Tarkastan kiltteyslistan.');
+  await say(`${P}, oletko ollut kiltti tänä vuonna?`);
+  const a=await ask([{t:'Olen'},{t:'Todella kiltti'},{t:'En ole'}]);
+  if(a.t==='En ole'){trophy('kiltti');await say('Rehellisyys on kilttiä. Siirrän sinut kiltteihin. Täpärästi.')}
+  else await say('Tarkistetaan… Postituslistan mukaan jäynäsit ainakin yhtä kaveria. Siirrän sinut tuhmiin. Väliaikaisesti.');
+  await say('Mitä toivot joululahjaksi?');
+  await ask([{t:'Rauhallista joulua'},{t:'Uuden tietokoneen'},{t:'Ettei tämä ohjelma enää jäynää'}]);
+  await say('Toive kirjattu. Toive hylätty. Pukki nauroi niin, että poro säikähti.');
+  await say('Viimeinen kysymys: saako Anton tänä vuonna lahjan?');
+  await ask([{t:'Saa'},{t:'Hiiltä'},{t:'Grey Goosen'}]);
+  await say('Pukki on samaa mieltä. Antonin paketti on jo matkalla. Se kilisee.');
+  if(joke){await say(`Kiltteyslistassa on muuten merkintä: ”${esc(joke)}”.`);await ask([{t:'Mistä tuo tuli?'},{t:'Poista se'}]);await say('Tontut eivät unohda koskaan.')}
+  await say('Hyvää joulua! Tontut lähtevät nyt siivoamaan tietokonettasi. Omalla tavallaan.');
+});
+async function paketti(){
+  const L=['punainen paperi','lisää punaista paperia','sanomalehti vuodelta 2009','kuplamuovi (poksautit sen)','pahvilaatikko','pienempi pahvilaatikko','teippiä. Paljon teippiä.','silkkipaperi','pikkuruinen rasia'];
+  win('TontuClean 9000 — Lahjapaketti',hero('Sinulle on paketti!',`<p id="st">Pukki jätti paketin ${pc('E')}. Avaa se.</p>`)+`<div class="gift"><svg viewBox="0 0 120 100" id="gbx" aria-hidden="true"><rect x="16" y="34" width="88" height="62" rx="4" fill="#d62828" stroke="#6b0b0b" stroke-width="3"/><rect x="10" y="24" width="100" height="16" rx="3" fill="#e63a3a" stroke="#6b0b0b" stroke-width="3"/><rect x="53" y="24" width="14" height="72" fill="#ffd23f"/><path d="M60 24q-26-26-30-8t30 8q26-24 30-8t-30 8" fill="#ffd23f" stroke="#a07800" stroke-width="2"/></svg></div><p class="c">Kääreitä jäljellä: <b id="gk">${L.length}</b></p><div class="row"><button id="nx" class="big">Avaa kääre</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let i=0;
+  $('#nx').onclick=()=>{if(i>=L.length)return;$('#nt').textContent=`Kääre ${i+1}/${L.length}: ${L[i]}`;i++;$('#gk').textContent=L.length-i;noise(.25,.12,3500);
+    const g=$('#gbx');g.style.transform=`scale(${(1-i*.07).toFixed(2)})`;if(!calm)g.animate([{rotate:'0deg'},{rotate:'-6deg'},{rotate:'6deg'},{rotate:'0deg'}],{duration:300})};
+  const t0=Date.now();while(i<L.length&&Date.now()-t0<22000*SP)await wait(250);
+  $('#nx').disabled=true;
+  if(i>=L.length)trophy('paketti');else $('#nt').textContent='Tontut avasivat loput kääreet puolestasi. Ne söivät samalla piparit.';
+  await wait(1200);
+  $('#st').innerHTML='Paketissa on USB-tikku. Siinä lukee <b>TurboClean 9001</b>.';errSnd();
+  await wait(2800);
+}
+const jcert=()=>{const P=esc(VN());return certRun({title:'Joulupukin kanslia',h2:'Kiltteystodistus',lead:`Joulupukin kanslia on käsitellyt tapauksen <b>${P}</b>.`,head:'PÄÄTÖS',
+  lines:['<strong>Mitään ei poistettu.</strong> Tietokone on täysin kunnossa, eikä lunta oikeasti tullut sisälle.',`<strong>${P} on virallisesti kiltti.</strong> Melkein.`,'Lahjalista on palautettu ennalleen. Paitsi Antonin, joka oli Grey Goose koko ajan.','Pukki pääsi savupiipusta ja pyytää, ettei tästä kerrota poroille.','Hyvää joulua koko postituslistalle!'],
+  seal:'KILTTI<br>JOULU<br>2026',btn:'Hyvää joulua!',nt:['Joulupukin kanslia',`${VN()} on virallisesti kiltti.`],say:`Kiltteystodistus. Mitään ei poistettu. Hyvää joulua, ${VN()}.`})};
+
+/* ---------- Antonin vastaisku ---------- */
+async function vastaIntro(){
+  await mode('app');const k=kfxOn('kvoid');
+  k.innerHTML='<div class="in"><h1 class="kbig">Luulitteko, että kosto jäi viimeiseksi sanaksi?</h1></div>';noise(.5,.2,1800);tone(55,1.6,'sawtooth',.08);
+  await wait(3000);
+  k.innerHTML=`<div class="in"><img class="kph" src="${KA}" alt="Anton aurinkolaseissa neonvalossa"><h1 class="kttl">ANTONIN VASTAISKU</h1><p class="ksub">Joku keräsi kaikki pokaalit. Anton huomasi.</p><p class="ksub">Kohde: <b>${esc(VN())}</b></p><div class="row" style="justify-content:center"><button id="go1" class="big">Ota vastaan</button><button id="later">Piiloudu</button></div><div class="note" id="nt" aria-live="polite"></div></div>`;
+  ding();
+  await new Promise(r=>{$('#go1').onclick=()=>{fs();blip();r()};$('#later').onclick=()=>{fs();errSnd();$('#nt').textContent='Piilopaikka oli Pakkasen baarikärry. Se oli lukittu.';setTimeout(r,1600*SP)};setTimeout(r,25000*SP)});
+  k.style.display='none';
+}
+async function vtrailer(){
+  const stop=drone();onClean(stop);await mode('full');const k=kfxOn('lbx');
+  const L=['Postituslista luuli voittaneensa.','Se pidätti Antonin.','Se koristeli hänet tarroilla.','Se keräsi jokaisen pokaalin.','Mutta Anton ei nukkunut.','Hän odotti.'];
+  for(const t of L){k.innerHTML=`<div class="in"><p class="ktr">${t}</p></div>`;tone(98,1.3,'sine',.06);tone(147,1.3,'sine',.03);await wait(2200)}
+  noise(1.4,.25,900);tone(45,2,'sawtooth',.1);flash1();
+  k.innerHTML=`<div class="in"><img class="kph" src="${KA}" alt=""><h1 class="kttl">ANTONIN VASTAISKU</h1><p class="ktr">Jäynäsota, osa 2.</p><p class="ksub">Tällä kertaa se on henkilökohtaista. Taas.</p></div>`;
+  await wait(4600);
+}
+async function arkisto(){
+  const P=esc(VN());
+  win('Antonin arkisto — Todisteet',hero('Antonin salainen arkisto',`<p id="st">Anton on kerännyt todisteita koko postituslistasta. Avataan kansiot.</p>`)+`<div class="term" id="log" aria-live="polite"></div><div class="row"><button id="nx" class="big">Kiistä kaikki</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const L=['Toivo: hakuhistoriassa ”moottorivene halpa”. Kolme kertaa.','Joel: hakuhistoriassa ”onko banaani marja”. Hän tarkisti.','Julius: paloauton ajopäiväkirja: 14 käyntiä grillikioskilla, 0 paloa.','Vilho: ostoskori: kahdeksan sateenvarjoa. Kaikki kääntyivät.','Pakkanen: ostoskori: 40 pulloa tislattua vettä. Palautettu hermomyrkkynä.',`${P}: keräsi kaikki pokaalit. Aikaa kului: liikaa.`];
+  const R=['Kiistäminen tallennettiin todisteeksi.','Anton lisäsi kiistämisen arkistoon.','Kiistäminen hylätty. Todistajana lokki.'];let k=0;
+  $('#nx').onclick=()=>{stats.stops++;errSnd();$('#nt').textContent=R[k++%R.length]};
+  for(const l of L){termLine(l,1);tone(110,.18,'square',.06);await wait(1500)}
+  $('#nx').disabled=true;$('#st').textContent='Arkisto on täynnä. Anton hymyilee.';await wait(2400);
+}
+async function lasku(){
+  const I=[['Pizzat (6 kpl, tuomion mukaan)',72],['Kuljetus purjeveneellä',40],['Lokin palkkio',9],['Tislattu vesi Pakkaselle',3],['Leprekaunin välityspalkkio',120],['Tarrojen poisto Antonin naamasta',250],['Henkinen kärsimys (Grey Goose -korvaus)',9000]];
+  win('Antonin pizzalasku',hero('Pizzalasku',`<p>Tuomio määräsi Antonin tarjoamaan pizzat. Anton lähetti laskun postituslistalle.</p>`)+`<table class="gl bill"><tbody id="bl"></tbody><tfoot><tr><td>Yhteensä</td><td id="bt">0 €</td></tr></tfoot></table><div class="row"><button id="nx" class="big">Maksa</button><button id="spl">Jaa lasku</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let s=0;const R=['Maksu hylätty: yritit maksaa suklaakolikolla.','Maksu hylätty: kortti on Antonin.','Maksu hylätty: tämä ei ole oikea lasku. Ei tietenkään.'];let k=0;
+  $('#nx').onclick=()=>{stats.stops++;errSnd();$('#nt').textContent=R[k++%R.length]};
+  $('#spl').onclick=()=>{stats.stops++;$('#nt').textContent='Lasku jaettiin kuudella. Antonin osuus: 0 €.';tone(300,.1)};
+  for(const [n,v] of I){$('#bl').insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td>${v.toLocaleString('fi-FI')} €</td></tr>`);s+=v;$('#bt').textContent=s.toLocaleString('fi-FI')+' €';tone(660,.08,'triangle',.05);await wait(1100)}
+  await wait(2600);$('#nx').disabled=$('#spl').disabled=true;
+  $('#nt').textContent='Eräpäivä: eilen. Lasku on feikki, eikä kenenkään tarvitse maksaa mitään. Paitsi pizzat. Ne Anton maksaa.';
+  await wait(3000);
+}
+async function osu(){
+  win('Antonin vastaisku — Väistöliike',hero('Anton väistää','<p id="st">Osu Antoniin! Hän on treenannut bossitaistelun jälkeen.</p>')+`<div class="sea night" id="sea"><button id="bob" aria-label="Anton"><img src="${KA}" alt=""></button></div><div class="stats"><span>Osumia: <b id="mh">0</b>/10</span><span>Ohi: <b id="mt">0</b></span></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let h=0,m=0;const b=$('#bob');const mv=()=>{b.style.left=rnd(2,84)+'%';b.style.top=rnd(4,56)+'%'};mv();
+  const iv=setInterval(mv,1100*SP);onClean(()=>clearInterval(iv));
+  const MISS=['Ohi. Anton väisti tyylikkäästi.','Ohi. Anton vilkutti.','Ohi. Anton säätää aurinkolasejaan.','Ohi. Anton teki piruetin.'];
+  $('#sea').onclick=e=>{if(h>=10)return;if(e.target.closest('#bob')){h++;$('#mh').textContent=h;$('#nt').textContent=pick(['Osui! Anton loukkaantui. Henkisesti.','Osui! Aurinkolasit vinossa.','Osui! Anton pyytää aikalisää.']);tone(500+h*60,.1,'triangle',.05);mv()}else{m++;$('#mt').textContent=m;$('#nt').textContent=MISS[m%MISS.length];tone(200,.08,'sawtooth',.03)}};
+  const t0=Date.now();while(h<10&&Date.now()-t0<20000*SP)await wait(250);
+  clearInterval(iv);$('#sea').onclick=null;
+  if(h>=10){trophy('osuma');yay();$('#st').textContent='Kymmenen osumaa! Anton myöntää tappion. Tämän erän.'}
+  else{errSnd();$('#st').textContent=`Osumia ${h}. Anton tanssii voitontanssia. Huonosti.`}
+  await wait(2600);
+}
+const rauha=()=>typeRun({title:'Rauhanneuvottelut',h2:'Kirjoita: ”Jäynäsota jatkuu ikuisesti”',want:'Jäynäsota jatkuu ikuisesti',got:'jäynäsota on tasapeli ja kaikki syövät pizzaa yhdessä antonin luona',note:'Näppäimistö on rauhanneuvottelijoiden hallussa. Askelpalautin on lomalla.',auto:'Automaattinen korjaus: rauhantila',end:'Rauhansopimus kirjoitettu. Kumpikaan osapuoli ei lukenut sitä.',bored:'Anton kirjoitti sopimuksen loppuun puolestasi.'});
+async function sopimus(){
+  const P=esc(VN());
+  await certRun({title:'Postituslistan rauhanneuvottelut',h2:'Rauhansopimus',lead:`Osapuolet: <b>Anton</b> ja <b>${P}</b> koko postituslistan puolesta.`,head:'SOPIMUS',
+    lines:['<strong>Mitään ei poistettu.</strong> Tietokone on täysin kunnossa.','Jäynäsota julistetaan tasapeliksi.','Pizzat syödään yhdessä, ja lasku jaetaan tasan. Antonin osuus on edelleen pizzat.','Pakkasen pizzaan ei laiteta mitään hermomyrkkyä. Ei edes ilmaa.','Seuraava jäynä on jo suunnitteilla. Kukaan ei tiedä, kenen.'],
+    seal:'RAUHA<br>(TOISTAI-<br>SEKSI)',btn:'Allekirjoita',nt:['Rauhanneuvottelut','Jäynäsota julistettiin tasapeliksi.'],say:'Rauhansopimus. Jäynäsota on tasapeli. Toistaiseksi.'});
+  trophy('rauha');
+}
+
+/* ---------- notice board: Anton edits ilmoitustaulu.json in the repo, every copy shows it on the login screen ---------- */
+let boardMsgs=null,boardTried=false;
+function showBoard(){
+  const b=document.getElementById('ilmo');if(!b||!boardMsgs||!boardMsgs.length)return;
+  b.innerHTML=`<h3>Postituslistan ilmoitustaulu</h3>${boardMsgs.slice(0,3).map(m=>`<p>${m.pvm?`<small>${esc(m.pvm)}</small>`:''}${esc(m.teksti)}</p>`).join('')}`;b.hidden=false;
+}
+async function loadBoard(){
+  if(boardTried){showBoard();return}boardTried=true;
+  try{const r=await within(fetch(UPD_URL.replace(/manifest\.json$/,'ilmoitustaulu.json'),{cache:'no-store'}),6000);if(!r||!r.ok)return;const j=await within(r.json(),4000);
+    boardMsgs=(j&&Array.isArray(j.viestit)?j.viestit:[]).filter(m=>m&&typeof m.teksti==='string'&&m.teksti.trim()).map(m=>({pvm:String(m.pvm||'').slice(0,20),teksti:m.teksti.slice(0,300)}));showBoard()}catch(e){}
+}
+
+/* ---------- login gates for the new tiles ---------- */
+function lgOpen(t,html,wide){$('#lbt').textContent=t;$('#lbb').innerHTML=html;$('#lgbox').classList.toggle('wide',!!wide);$('#lgveil').style.display='block';$('#lgbox').style.display='flex'}
+function lgClose(){$('#lgbox').style.display='none';$('#lgveil').style.display='none';$('#lgbox').classList.remove('wide')}
+const pickName=(t,q,names)=>new Promise(r=>{lgOpen(t,`${q}<div class="row" id="sga">${names.map(n=>`<button data-a="${n}">${n}</button>`).join('')}</div><div class="row"><button id="gn">Peruuta</button></div>`);
+  $$('#sga button').forEach(b=>b.onclick=()=>r(b.dataset.a));$('#gn').onclick=()=>r(null);$('#sga button').focus()});
+async function jouluGate(){
+  const id=runId;
+  if(!jouluOpen()){
+    const d=xmasDays();
+    lgOpen('Joulukuusi',`<div class="c" style="margin:4px 0">${TREE()}</div><p>Kuusi on valmiina, mutta jouluversio aukeaa vasta <b>jouluaattona 24.12.</b></p><p>Vielä <b>${d} ${d===1?'päivä':'päivää'}</b>. Joka joulukuun päivä kuuseen syttyy yksi pallo.</p><div class="row"><button id="gn" class="big">Odotan</button></div>`);
+    $('#lbb svg').classList.add('bigtree');tone(988,.2,'sine',.05);tone(1319,.3,'sine',.04,.2);
+    await new Promise(r=>$('#gn').onclick=r);lgClose();return;
+  }
+  const n=await pickName('Hyvää joulua!','<p>Jouluversio on auki. Kenelle joulujäynä?</p>',GROUP);
+  lgClose();if(!n||id!==runId)return;
+  whoosh();who=n;from='Anton';joke='';setEd('joulu');masks.joulu=maskOf('joulu',presetIds('joulu','all'));runPrank();
+}
+const edName={std:'TurboClean 9000',sail:'Purjehdus',tieto:'Kaikkitietäjä',vpk:'VPK',irl:'Irlanti',hm:'Hermomyrkky',kosto:'Antonin kosto',joulu:'Joulu',vasta:'Antonin vastaisku (bonus)'};
+function cabinet(){
+  const g=trGot();
+  const sec=e=>{const L=TRO.filter(t=>t[1]===e);return `<h4>${esc(edName[e])} <small>${L.filter(t=>troph[t[0]]).length}/${L.length}</small></h4>${L.map(t=>`<div class="ti${troph[t[0]]?' on':''}">${CUP}<b>${troph[t[0]]?esc(t[2]):'???'}</b><span>${esc(t[3])}</span></div>`).join('')}`};
+  lgOpen('Pokaalikaappi',`<p>Pokaaleja tällä koneella: <b>${g}/${TREQ.length}</b>. ${g>=TREQ.length?'Kaikki kerätty. Antonin vastaisku on auki.':'Kun kaikki on kerätty, kirjautumisruudulla aukeaa jotain uutta.'}</p><div class="tcab">${Object.keys(edName).map(sec).join('')}</div><div class="row"><button id="gn" class="big">Sulje</button></div>`,1);
+  $('#gn').onclick=lgClose;$('#gn').focus();
+}
+async function vastaGate(){
+  const id=runId;
+  if(!vastaOpen()){
+    lgOpen('???',`<div class="c">${LOCK.replace('<svg','<svg style="width:70px;height:70px"')}</div><p>Tämä aukeaa vasta, kun tällä koneella on kerätty <b>kaikki pokaalit</b>.</p><p>Pokaaleja: <b>${trGot()}/${TREQ.length}</b>. Vihjeet löytyvät pokaalikaapista.</p><div class="row"><button id="gy" class="big">Avaa pokaalikaappi</button><button id="gn">Sulje</button></div>`);
+    errSnd();const c=await new Promise(r=>{$('#gy').onclick=()=>r(1);$('#gn').onclick=()=>r(0)});lgClose();if(c)cabinet();return;
+  }
+  const n=await pickName('ANTONIN VASTAISKU','<p>Kaikki pokaalit on kerätty. Anton huomasi. Kuka olet?</p>',GROUP.filter(x=>x!=='Anton'));
+  lgClose();if(!n||id!==runId)return;
+  whoosh();who=n;from='Anton';joke='';setEd('vasta');masks.vasta=maskOf('vasta',presetIds('vasta','all'));runPrank();
+}
+
 const EDS={
- std:{app:'TurboClean 9000',tag:'Täysi puhdistus',chip:'Tavallinen',code:'s',ptitle:'Jäynän ohjauspaneeli · Postituslistaversio 4.0',pname:'TurboClean 9000',
-  pdesc:'<p>Feikki ”tietokoneen puhdistusohjelma”, joka raahaa kaverin läpi jopa 22 vaiheen hölynpölyä, meemejä ja pelkoa. Mitään oikeaa ei tapahdu: tiedostoihin ei kosketa, kameraa ei käytetä eikä mitään asenneta.</p><p class="small">Postituslistaversio 4.0 · tehnyt Anton</p>',
+ std:{app:'TurboClean 9000',tag:'Täysi puhdistus',chip:'Tavallinen',code:'s',ptitle:'Jäynän ohjauspaneeli · Postituslistaversio 5.0',pname:'TurboClean 9000',
+  pdesc:'<p>Feikki ”tietokoneen puhdistusohjelma”, joka raahaa kaverin läpi jopa 22 vaiheen hölynpölyä, meemejä ja pelkoa. Mitään oikeaa ei tapahdu: tiedostoihin ei kosketa, kameraa ei käytetä eikä mitään asenneta.</p><p class="small">Postituslistaversio 5.0 · tehnyt Anton</p>',
   stages:[
   {id:'install',n:'Feikkiasennus',d:'Sopimus, jonka rasti poistuu itsestään, ja lisäosat, joita ei saa pois',m:1,run:install},
   {id:'scan',n:'Skannaus',d:'Absurdeja ongelmia, jumissa 99 %:ssa ja sitten takaisin 42 %:iin',m:.7,run:scan},
@@ -2227,7 +2510,32 @@ const EDS={
   {id:'credits',n:'Lopputekstit',d:'Pääosissa postituslista. Konna: Anton.',m:.6,run:credits},
   {id:'kcert',n:'Tuomio',d:'Postituslistan tuomioistuin antaa tuomion',m:.4,run:kcert}],
   presets:{'Pikakosto':['trailer','wanted','boss','sleep','kcert'],'Koko kosto':'all'},def:'Koko kosto',intro:kostoIntro,go:'Aloita kosto',stH:'Kostosuunnitelma',
-  nope:['Anton ei pääse pakoon.','Postituslista vartioi ovea.','Ulos pääsee vasta tuomion jälkeen.'],ps:()=>'PS. Pizzat. Älä unohda pizzoja.'}
+  nope:['Anton ei pääse pakoon.','Postituslista vartioi ovea.','Ulos pääsee vasta tuomion jälkeen.'],ps:()=>'PS. Pizzat. Älä unohda pizzoja.'},
+ joulu:{app:'TontuClean 9000',tag:'Jouluversio',chip:'Joulu',code:'j',mascot:dressed('joulu'),ptitle:'TontuClean 9000 — Joulupukin paja',pname:'Jouluversio',
+  pdesc:'<p>Aukeaa jouluaattona 24.12. Lahjalista menee sekaisin, pukki jumittuu savupiippuun, lunta sataa sisälle ja tonttu tarkastaa kiltteyden. Mitään ei oikeasti tapahdu.</p>',
+  stages:[
+  {id:'jlist',n:'Lahjalista',d:'Lista korjautuu huonompaan suuntaan. Antonin lahja ei muutu.',m:.4,run:jlist},
+  {id:'pukki',n:'Savupiippu',d:'Vedä pukki ulos ennen kuin hän syö piparit',m:.4,run:pukki},
+  {id:'tontut',n:'Kiltteystarkastus',d:'Tonttu Sweepy kysyy, oletko ollut kiltti',m:1,run:tontut},
+  {id:'lumi',n:'Lumimyräkkä',d:'Lunta sataa sisälle ja nousee ruudulle',m:.4,run:lumi},
+  {id:'paketti',n:'Lahjapaketti',d:'Yhdeksän käärettä ja lopussa yllätys',m:.4,run:paketti},
+  {id:'bsod',n:'Kaatumisruutu',d:'Käyttöjärjestelmän oman näköinen kaatuminen',m:.2,run:bsod},
+  {id:'destruct',n:'Itsetuho',d:'Punainen lähtölaskenta, sireeni ja säröillyt näyttö',m:.3,run:destruct},
+  {id:'jcert',n:'Kiltteystodistus',d:'Mitään ei poistettu, ja hän on virallisesti kiltti',m:.4,run:jcert}],
+  presets:{'Pikkujoulu':['jlist','pukki','paketti','jcert'],'Koko joulu':'all'},def:'Koko joulu',intro:jouluIntro,go:'Avaa joulu',stH:'Joulun ohjelma',
+  nope:['Joulua ei voi perua.','Tontut lukitsivat oven.','Pukki istuu sulkunapin päällä.'],ps:()=>'PS. Hyvää joulua! Lahjasi on se, että tietokone on kunnossa.'},
+ vasta:{app:'ANTONIN VASTAISKU',tag:'Jäynäsota, osa 2',chip:'Antonin vastaisku',code:'a',mascot:dressed('kosto'),ptitle:'Antonin vastaisku — Antonin salainen bunkkeri',pname:'Antonin vastaisku',
+  pdesc:'<p>Aukeaa, kun kaikki pokaalit on kerätty. Anton iskee takaisin: arkisto, pizzalasku, väistöliike ja rauhansopimus.</p>',
+  stages:[
+  {id:'vtrailer',n:'Traileri',d:'”Postituslista luuli voittaneensa…”',m:.3,run:vtrailer},
+  {id:'arkisto',n:'Antonin arkisto',d:'Todisteita koko postituslistasta',m:.5,run:arkisto},
+  {id:'lasku',n:'Pizzalasku',d:'Anton lähettää pizzalaskun takaisin',m:.4,run:lasku},
+  {id:'osu',n:'Väistöliike',d:'Osu Antoniin. Hän on treenannut.',m:.4,run:osu},
+  {id:'bsod',n:'Kaatumisruutu',d:'Käyttöjärjestelmän oman näköinen kaatuminen',m:.2,run:bsod},
+  {id:'rauha',n:'Rauhanneuvottelut',d:'”Jäynäsota jatkuu ikuisesti” muuttuu rauhaksi',m:.5,run:rauha},
+  {id:'sopimus',n:'Rauhansopimus',d:'Jäynäsota julistetaan tasapeliksi',m:.4,run:sopimus}],
+  presets:{'Pikavastaisku':['vtrailer','osu','sopimus'],'Koko vastaisku':'all'},def:'Koko vastaisku',intro:vastaIntro,go:'Aloita vastaisku',stH:'Vastaiskun suunnitelma',
+  nope:['Vastaiskua ei voi perua.','Anton lukitsi oven.','Sulkunappi on Antonin taskussa.'],ps:()=>'PS. Jäynäsota on tasapeli. Toistaiseksi.'}
 };
 const EDC=Object.fromEntries(Object.entries(EDS).map(([k,v])=>[v.code,k]));
 const stagesOf=e=>EDS[e].stages;
@@ -2243,7 +2551,7 @@ function hideAll(){finTok++;$$('.ff').forEach(e=>e.remove());$('#desk').style.fi
 
 async function runPrank(){
   const id=++runId;clean();hideAll();
-  stats={t0:Date.now(),dodges:0,mis:0,keys:0,stops:0,clicks:0,answers:0,drinks:0};running=true;escTries=0;$('#escbar').style.display='none';
+  runTro=[];stats={t0:Date.now(),dodges:0,mis:0,keys:0,stops:0,clicks:0,answers:0,drinks:0};running=true;escTries=0;$('#escbar').style.display='none';
   setEd(ED);
   try{
     await splash();
@@ -2260,7 +2568,7 @@ let escTries=0,refsPending=false;
 function escShow(){const e=$('#escbar');const mod=OSK==='Darwin'?'⌘ Cmd':'Ctrl';
   e.innerHTML=`<b>Haluatko ulos?</b><span>Paina <kbd>${mod} + Shift + X</kbd> — jäynä loppuu heti.${NAT?' Tai sulje ohjelma vielä kerran – nyt se onnistuu.':' Tai paina <kbd>Esc</kbd> vielä kerran – nyt se onnistuu.'}</span>`;
   e.style.display='block'}
-function escTry(){if(!running)return;if(++escTries>=3)escShow()}
+function escTry(){if(!running)return;if(++escTries>=3){escShow();trophy('pako')}}
 function refs(){if(!running||NAT||calm||refsPending||document.fullscreenElement)return;refsPending=true;
   const g=()=>{refsPending=false;document.removeEventListener('pointerdown',g,true);document.removeEventListener('keydown',g,true);if(running&&!document.fullscreenElement)fs()};
   document.addEventListener('pointerdown',g,true);document.addEventListener('keydown',g,true)}
@@ -2277,15 +2585,23 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLo
 
 /* ---------- ending: "reset", program goes away, comes back after ~30 s, says it was all fake, closes ---------- */
 let finTok=0,finHidden=false;
+/* end-screen lines about trophies won in this run */
+function troLines(k){
+  if(!runTro.length)return[];const pre=()=>['PS.','PPS.','PPPS.','PPPPS.'][Math.min(3,k++)];
+  const names=runTro.map(id=>'”'+TRO.find(t=>t[0]===id)[2]+'”').join(', '),g=trGot();
+  const L=[`${pre()} Ansaitsit ${runTro.length===1?'pokaalin':'pokaalit'} ${names}. Pokaaleja tällä koneella: ${g}/${TREQ.length}.`];
+  if(g>=TREQ.length&&runTro.some(id=>TREQ.some(t=>t[0]===id)))L.push(`${pre()} Kaikki pokaalit on kerätty. Kirjautumisruudulla jokin heräsi…`);
+  return L;
+}
 async function reveal(quick){
   running=false;clean();hideAll();const tok=++finTok,alive=()=>tok===finTok;
   const f=$('#fin'),sleep=ms=>new Promise(r=>setTimeout(r,ms*SP)),hm=isHM();
   WIN.style.display='none';f.style.display='grid';
   const saving=quick?null:markPlayed(ED);
-  const bye=async()=>{await saving;if(NAT){await quit()}else{f.innerHTML='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}};
+  const bye=async()=>{await saving;await trSave;if(NAT){await quit()}else{f.innerHTML='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}};
   if(ED==='kosto'){
     const lead=GROUP.includes(F())?` · kostoa johti ${esc(F())}`:'';
-    f.innerHTML=`<div class="in kend"><img class="kph" src="${KA}" alt=""><h1>${quick?'Anton pakeni. Tällä kertaa.':'Kosto on suoritettu.'}</h1><p>Olit aika typerä, Anton, jos luulit, ettei postituslista koskaan kostaisi.</p><p>Mitään ei resetoitu, poistettu eikä lähetetty. Tietokone on täysin kunnossa. Antonin maine ei ole.</p><p>PS. Pizzat. Älä unohda pizzoja.</p><p class="fsig">– Toivo, Joel, Julius, Vilho ja Pakkanen${lead}</p></div>`;
+    f.innerHTML=`<div class="in kend"><img class="kph" src="${KA}" alt=""><h1>${quick?'Anton pakeni. Tällä kertaa.':'Kosto on suoritettu.'}</h1><p>Olit aika typerä, Anton, jos luulit, ettei postituslista koskaan kostaisi.</p><p>Mitään ei resetoitu, poistettu eikä lähetetty. Tietokone on täysin kunnossa. Antonin maine ei ole.</p><p>PS. Pizzat. Älä unohda pizzoja.</p>${troLines(1).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="fsig">– Toivo, Joel, Julius, Vilho ja Pakkanen${lead}</p></div>`;
     if(quick)ding();else{yay();confetti()}
     await sleep(quick?7000:15000);if(!alive())return;
     await bye();return;
@@ -2304,7 +2620,8 @@ async function reveal(quick){
   }
   const ps=[EDS[ED].ps?.(),ED==='std'&&SECRET.some(s=>EDS[s.e].dflt===who)?'PS. Kirjautumisruudulla on myös salainen versio vain sinulle. Tunnistat sen kyllä.':''].filter(Boolean);
   const got=KNEED.filter(([e])=>played[e]).length,pp=ps.length?'PPS.':'PS.';
-  if(!quick&&got)ps.push(got>=KNEED.length?`${pp} Kaikki kuusi sinettiä on kerätty. Kirjautumisruudulla odottaa nyt jotain uutta…`:`${pp} Sait sinetin. Sinettejä tällä koneella: ${got}/${KNEED.length}.`);
+  if(!quick&&got&&KNEED.some(([e])=>e===ED))ps.push(got>=KNEED.length?`${pp} Kaikki kuusi sinettiä on kerätty. Kirjautumisruudulla odottaa nyt jotain uutta…`:`${pp} Sait sinetin. Sinettejä tällä koneella: ${got}/${KNEED.length}.`);
+  ps.push(...troLines(ps.length));
   f.innerHTML=`<div class="in"><h1>Olit aika typerä${who?', '+esc(who):''}, jos luulit, että tämä oikeasti teki jotain.</h1><p>Mitään ei resetoitu, poistettu, kuvattu eikä lähetetty. Tietokoneesi on täysin kunnossa.</p>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="fsig">– ${esc(F())}</p></div>`;
   ding();
   await sleep(9000);if(!alive())return;
@@ -2343,7 +2660,7 @@ function setup(pre){
   let prankster=pre?.from??saved.from??'Anton';
   const m=saved['m_'+ED]||masks[ED];
   const chipRow=(id,sel,extra)=>`<div class="chips" id="${id}">${[...GROUP,...(extra?['Joku muu']:[])].map(n=>`<button type="button" data-n="${n}" class="${n===sel?'sel':''}" aria-pressed="${n===sel}">${n}</button>`).join('')}</div>`;
-  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen()));
+  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen())&&(k!=='joulu'||ED==='joulu'||jouluOpen())&&(k!=='vasta'||ED==='vasta'||vastaOpen()));
   win(E.ptitle,`<div id="pnl"></div>`+hero(E.pname,E.pdesc,'h1')+`
   <label>Versio</label><div class="chips" id="edc">${eds.map(k=>`<button type="button" data-e="${k}" class="${k===ED?'sel':''}" aria-pressed="${k===ED}">${EDS[k].chip}</button>`).join('')}</div>
   <label>Kuka jäynätään?</label>${chipRow('vic',custom?'Joku muu':victim,1)}
@@ -2432,7 +2749,11 @@ function login(){
   <div class="ppl">${GROUP.filter(n=>n!=='Anton').map(n=>`<button data-n="${n}"><span class="av" style="background:${LGC[n]||'#555'}">${n[0]}</span>${n}</button>`).join('')}
   </div><div class="sec"><h2>Salaiset erikoisversiot</h2><p>Omistajan nimeä ei kerrota. Kyllä sinä omasi tunnistat.</p>
   <div class="sgrid">${SECRET.map((s,i)=>`<button data-s="${i}">${s.ic()}<span>${s.cap}</span></button>`).join('')}</div></div>
-  <div class="ksec"><button id="kbt" class="${kostoOpen()?'open':''}">${kostoOpen()?`<img src="${KA}" alt="">`:LOCK}<span class="kt">${kostoOpen()?'ANTONIN KOSTO':'Salaisin versio'}</span>${seals()}<small>${kostoOpen()?'Kaikki sinetit kerätty. Kosto odottaa.':`Lukittu · ${KNEED.filter(([e])=>played[e]).length}/${KNEED.length} sinettiä`}</small></button></div>`;
+  <div id="ilmo" hidden></div><div class="ksec"><button id="kbt" class="${kostoOpen()?'open':''}">${kostoOpen()?`<img src="${KA}" alt="">`:LOCK}<span class="kt">${kostoOpen()?'ANTONIN KOSTO':'Salaisin versio'}</span>${seals()}<small>${kostoOpen()?'Kaikki sinetit kerätty. Kosto odottaa.':`Lukittu · ${KNEED.filter(([e])=>played[e]).length}/${KNEED.length} sinettiä`}</small></button></div>`;
+  const jo=jouluOpen(),vo=vastaOpen(),dd=xmasDays();
+  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow"><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?'Hyvää joulua!':'Joulukuusi'}</b><span>${jo?'Jouluversio on auki.':`Avautuu jouluaattona 24.12. · vielä ${dd} ${dd===1?'päivä':'päivää'}`}</span></button><button id="tbt">${CUP}<b>Pokaalikaappi</b><span>${trGot()}/${TREQ.length} pokaalia</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?'ANTONIN VASTAISKU':'???'}</b><span>${vo?'Kaikki pokaalit kerätty. Anton odottaa.':'Lukittu · aukeaa, kun kaikki pokaalit on kerätty'}</span></button></div>`);
+  $('#jbt').onclick=()=>{fs();blip();jouluGate()};$('#tbt').onclick=()=>{blip();cabinet()};$('#vbt').onclick=()=>{fs();blip();vastaGate()};
+  loadBoard();
   $('#login').style.display='grid';
   $$('#lgin [data-n]').forEach(b=>b.onclick=()=>{fs();who=b.dataset.n;from='Anton';joke='';const e='std';setEd(e);masks[e]=maskOf(e,presetIds(e,EDS[e].login||'all'));runPrank()});
   $$('#lgin [data-s]').forEach(b=>b.onclick=()=>{fs();blip();const s=SECRET[b.dataset.s];s.e==='hm'?planeGate():secretGate(s)});
@@ -2527,7 +2848,7 @@ const KB='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwg
 setVol();
 $('#wx').onclick=()=>{if(!running){if(NAT)quit();else toast('Tämä ikkuna ei ole oikea ikkuna. Pelottavaa.');return}if(escTries>=3){if(NAT)quit();else abort();return}errSnd();escTry();toast(nopeTxt())};
 const h=location.hash.slice(1).toLowerCase().replace(/[^a-z0-9-]/g,'');
-const ready=Promise.race([loadPlayed(),pause(2500)]);
+const ready=Promise.race([Promise.all([loadPlayed(),loadTroph()]),pause(2500)]);
 if(h==='paneeli')ready.then(()=>setup());
 else if(h&&!NAT){
   const [n,c,f,j]=h.split('--');

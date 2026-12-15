@@ -10,8 +10,11 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
 - The app only gets the native permissions in `nativeAllowList`. Don't add os.execCommand or broad filesystem access.
   `storage.getData`/`storage.setData` are there for the saved progress (key `turboclean-progress`) that unlocks the
   Antonin kosto easter egg. Keep that key and its format so friends' saved progress survives updates.
+  Trophies (version 5) use the key `turboclean-pokaalit` the same way; keep it too. The trophy ids in `TRO` are stored, so don't rename them.
   `app.killProcess` is there because `app.exit` can leave the program running on Windows; `quit()` uses it
   only on Windows and only after an update file has been fully written. It ends this program's own process, nothing else.
+- The root `ilmoitustaulu.json` is the notice board shown on the login screen (`{"viestit":[{"pvm","teksti"}]}`).
+  It is read as plain text, never as HTML. Messages must not spoil the prank.
 - Every release needs a higher `version` in `lahde/app/neutralino.config.json`.
 - Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.
 - `puhelin/` is the phone spin-off Sweepy Pocket: a single-file web app served by GitHub Pages, no service worker,

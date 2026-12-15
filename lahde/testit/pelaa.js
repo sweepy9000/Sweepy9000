@@ -1,6 +1,7 @@
 // Plays one edition through automatically and logs every stage, the ending and any page errors.
 // Usage: node testit/pelaa.js OUTDIR web|nat TAG WHO   (WHO: a login name such as Vilho, "hm" for the plane gate, sec:sail|sec:tieto|sec:vpk|sec:irl,
 //   or kosto:NAME for the easter egg, which the script unlocks first). PLAYED=std,sail,... pre-fills the saved progress.
+// WHO joulu:NAME (date set to Christmas Eve) or vasta:NAME (all trophies pre-filled). TROPHIES=all|id,id pre-fills trophies, NOW=ISO date fakes the clock.
 // HANG=window.setFullScreen makes that native call never answer, to check the prank still goes on.
 // Needs playwright (preinstalled in Claude cloud sessions). "nat" fakes the desktop API and also prints the ending sequence.
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
@@ -8,8 +9,11 @@ const [,,OUT,MODE,ED,VIC]=process.argv; // MODE web|nat, ED tag, VIC name or hm
 const root=path.join(__dirname,'..','app','resources');
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/index.html';const f=path.join(root,u);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':f.endsWith('.woff2')?'font/woff2':'image/png'});r.end(d)})}).listen(0);
 const PLAYED=VIC.startsWith('kosto:')?'std,sail,tieto,vpk,irl,hm':(process.env.PLAYED||'');
+const TRALL=['keksi','jahti','pako','kala','rengas','ayskari','visa','kala2','wiki','sireeni','tyhja','letku','lammas','patsas','pata','labra','kone','anteeksi','joukkue','tarrat','pidatys','pukki','kiltti','paketti'];
+const TR=VIC.startsWith('vasta:')?TRALL:(process.env.TROPHIES==='all'?TRALL:(process.env.TROPHIES||'').split(',').filter(Boolean));
+const tpre=JSON.stringify(Object.fromEntries(TR.map(t=>[t,1])));
 const pre=JSON.stringify(Object.fromEntries(PLAYED.split(',').filter(Boolean).map(e=>[e,1])));
-const stub=`window.NL_OS='Windows';window.__calls=[];window.__store={'turboclean-progress':'${pre}'};const L=(n,a)=>{__calls.push(n+' '+JSON.stringify(a||[]));};
+const stub=`window.NL_OS='Windows';window.__calls=[];window.__store={'turboclean-progress':'${pre}','turboclean-pokaalit':'${tpre}'};const L=(n,a)=>{__calls.push(n+' '+JSON.stringify(a||[]));};
 let fsOn=false;const HANG='${process.env.HANG||''}';const mk=n=>(...a)=>{L(n,a);if(n===HANG)return new Promise(()=>{});if(n==='window.setFullScreen')fsOn=true;if(n==='window.exitFullScreen')fsOn=false;return Promise.resolve(n==='window.isFullScreen'?fsOn:n==='window.getPosition'?{x:200,y:100}:n==='window.getSize'?{width:680,height:620}:n==='os.showMessageBox'?(a[2]==='YES_NO'?'NO':a[2]==='ABORT_RETRY_IGNORE'?'RETRY':'OK'):undefined)};
 const ns=(p,names)=>Object.fromEntries(names.map(x=>[x,mk(p+'.'+x)]));
 window.Neutralino={init:()=>L('init'),events:{on:(e,f)=>{L('events.on',[e]);if(e==='ready')setTimeout(f,10);return Promise.resolve()}},
@@ -19,13 +23,15 @@ window.Neutralino={init:()=>L('init'),events:{on:(e,f)=>{L('events.on',[e]);if(e
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:800},reducedMotion:process.env.CALM?'reduce':'no-preference'});
 p.setDefaultTimeout(3000);
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>['error','warning'].includes(m.type())&&errs.push(m.text()));
+await p.route('**/ilmoitustaulu.json',r=>r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({viestit:[{pvm:'15.12.2026',teksti:'Testiviesti ilmoitustaululta.'}]})}));
 await p.route('**/js/neutralino.js',r=>r.fulfill({contentType:'text/javascript',body:MODE==='nat'?stub:'//'}));
-await p.addInitScript(([m,pre])=>{window.__fast=1;if(m==='web')localStorage.setItem('turboclean-progress',pre)},[MODE,pre]);
+await p.addInitScript(([m,pre,tpre,now])=>{window.__fast=1;if(now)window.__now=now;if(m==='web'){localStorage.setItem('turboclean-progress',pre);localStorage.setItem('turboclean-pokaalit',tpre)}},[MODE,pre,tpre,process.env.NOW||(VIC.startsWith('joulu:')?'2026-12-24T18:00':'')]);
 await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForTimeout(700);
 await p.screenshot({path:`${OUT}/${ED}-${MODE}-login.png`});
 const ANS={sail:'Purjevene',tieto:'On',vpk:'112',irl:'Dublin'};const IDX={sail:0,tieto:1,vpk:2,irl:3};
 if(VIC.startsWith('sec:')){const e=VIC.slice(4);await p.click(`#lgin [data-s="${IDX[e]}"]`);await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${ANS[e]}"]`);await p.waitForTimeout(1700)}
 else if(VIC.startsWith('kosto:')){await p.click('#kbt');await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${VIC.slice(6)}"]`)}
+else if(VIC.startsWith('joulu:')||VIC.startsWith('vasta:')){await p.click(VIC.startsWith('joulu:')?'#jbt':'#vbt');await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${VIC.split(':')[1]}"]`)}
 else if(VIC==='hm'){await p.click('#lgin [data-s="4"]');for(let i=0;i<7;i++){await p.waitForTimeout(150);if(i===2)await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click('#gy')}
   await p.waitForTimeout(200);await p.fill('#pw','kalja');await p.click('#gy');await p.fill('#pw','olut');await p.press('#pw','Enter');await p.waitForTimeout(200);
   await p.screenshot({path:`${OUT}/${ED}-${MODE}-pw.png`});console.log('hint:',await p.textContent('#hint'));await p.fill('#pw','Hermomyrkky');await p.press('#pw','Enter')}
@@ -65,4 +71,5 @@ await p.waitForTimeout(400);await p.screenshot({path:`${OUT}/${ED}-${MODE}-revea
 await p.waitForTimeout(1600);if(MODE==='nat'){const calls=await p.evaluate(()=>__calls);console.log('ENDSEQ',calls.filter(c=>/window.hide|window.show|app.exit|app.killProcess|window.setAlwaysOnTop/.test(c)).slice(-6).join(' > '));console.log(calls.filter(c=>!/getPosition|window.move|getSize|setSize/.test(c)).map(c=>c.slice(0,110)).join('\n'));console.log('moves:',calls.filter(c=>c.startsWith('window.move')).length,'setSize:',calls.filter(c=>c.startsWith('window.setSize')).length)}
 console.log('final text:',(await p.evaluate(()=>document.querySelector('#fin').innerText)).replace(/\n+/g,' | ').slice(0,400));
 console.log('progress',await p.evaluate(()=>window.__store?window.__store['turboclean-progress']:localStorage.getItem('turboclean-progress')));
+console.log('trophies',await p.evaluate(()=>window.__store?window.__store['turboclean-pokaalit']:localStorage.getItem('turboclean-pokaalit')));
 console.log('errors',errs);await b.close();srv.close()})();

@@ -32,6 +32,27 @@ Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sit�
   `PLAYED=std,sail` täyttää valmiiksi tallennetun edistymisen.
 - Antonin kuvat ovat `index.html`:ssä base64-muodossa (`KA` ja `KB`), metatiedot poistettuna.
 
+## Versio 5: pokaalit, joulu, ilmoitustaulu ja vastaisku
+- **Pokaalit.** Jokaisessa versiossa on kolme pokaalia (myös Antonin kostossa ja joulussa), yhteensä 24.
+  Kirjautumisruudun Pokaalikaappi näyttää vihjeet; nimi paljastuu, kun pokaali on ansaittu.
+  Tallennus kuten sineteillä, avaimella `turboclean-pokaalit` (koneen oma muisti).
+- **Joulukuusi.** Kirjautumisruudun kuusi sytyttää joulukuussa yhden pallon päivässä. Jouluversio
+  (koodi `j`) aukeaa jouluaattona 24.12.2026 ja pysyy sen jälkeen auki.
+- **Antonin vastaisku** (koodi `a`) aukeaa, kun kaikki 24 pokaalia on kerätty. Siinä on kaksi bonuspokaalia.
+- **Ilmoitustaulu.** Ohjelma lukee repon juuren tiedoston `ilmoitustaulu.json` ja näyttää kolme ensimmäistä
+  viestiä keltaisella lapulla kirjautumisruudulla. Muokkaa sitä suoraan GitHubissa (kynäkuvake → Commit changes):
+  ```json
+  {"viestit":[
+    {"pvm":"20.12.2026","teksti":"Uusin viesti ylimmäksi."},
+    {"pvm":"15.12.2026","teksti":"Vanhempi viesti."}
+  ]}
+  ```
+  Julkaisua ei tarvita. GitHubin välimuisti voi viivästää muutosta noin 5 minuuttia. Jos tiedosto on rikki tai
+  tyhjä, lappua ei näytetä. Älä paljasta viesteissä jäynää: ne näkyvät ennen kuin uhri painaa mitään.
+- Testit: `node testit/pelaa.js /tmp/t nat joulu joulu:Joel` (aika siirretään jouluaattoon),
+  `... vasta vasta:Vilho` (pokaalit valmiiksi), `TROPHIES=all` tai `NOW=2026-12-24T18:00`.
+  `node testit/pokaalit.js joel--t` pelaa version ja yrittää kerätä sen pokaalit.
+
 ## Puhelinversio: Sweepy Pocket
 
 Kansiossa `puhelin/` on puhelimelle tehty oma versio. Se on yksi HTML-tiedosto, ja GitHub Pages jakaa sen
