@@ -33,12 +33,13 @@ Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sit�
 - Antonin kuvat ovat `index.html`:ssä base64-muodossa (`KA` ja `KB`), metatiedot poistettuna.
 
 ## Versio 5: pokaalit, joulu, ilmoitustaulu ja vastaisku
-- **Pokaalit.** Jokaisessa versiossa on kolme pokaalia (myös Antonin kostossa ja joulussa), yhteensä 24.
+- **Pokaalit.** Jokaisessa versiossa on kolme pokaalia (myös Antonin kostossa). Pakollisia on 21; joulun ja
+  vastaiskun pokaalit ovat bonuksia.
   Kirjautumisruudun Pokaalikaappi näyttää vihjeet; nimi paljastuu, kun pokaali on ansaittu.
   Tallennus kuten sineteillä, avaimella `turboclean-pokaalit` (koneen oma muisti).
 - **Joulukuusi.** Kirjautumisruudun kuusi sytyttää joulukuussa yhden pallon päivässä. Jouluversio
-  (koodi `j`) aukeaa jouluaattona 24.12.2026 ja pysyy sen jälkeen auki.
-- **Antonin vastaisku** (koodi `a`) aukeaa, kun kaikki 24 pokaalia on kerätty. Siinä on kaksi bonuspokaalia.
+  (koodi `j`) aukeaa jouluaattona 24.12.2026 ja pysyy sen jälkeen auki ympäri vuoden.
+- **Antonin vastaisku** (koodi `a`) aukeaa, kun kaikki 21 pakollista pokaalia on kerätty. Siinä on kaksi bonuspokaalia.
 - **Ilmoitustaulu.** Ohjelma lukee repon juuren tiedoston `ilmoitustaulu.json` ja näyttää kolme ensimmäistä
   viestiä keltaisella lapulla kirjautumisruudulla. Muokkaa sitä suoraan GitHubissa (kynäkuvake → Commit changes):
   ```json

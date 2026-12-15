@@ -2173,7 +2173,7 @@ const TRO=[
  ['paketti','joulu','Kärsivällinen','Avaa lahjapaketin jokainen kääre.'],
  ['osuma','vasta','Antonin kiusa','Osu Antoniin kymmenen kertaa.'],
  ['rauha','vasta','Rauhanneuvottelija','Allekirjoita rauhansopimus.']];
-const TREQ=TRO.filter(t=>t[1]!=='vasta');
+const BONUS=['vasta','joulu'];const TREQ=TRO.filter(t=>!BONUS.includes(t[1]));
 const trGot=()=>TREQ.filter(t=>troph[t[0]]).length;
 const vastaOpen=()=>trGot()>=TREQ.length;
 const CUP='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h18v9a9 9 0 0 1-18 0z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/><path d="M11 9H5q0 8 7 9M29 9h6q0 8-7 9" fill="none" stroke="#8a5a00" stroke-width="2.4"/><path d="M17 24h6v6h-6z" fill="#e0a800"/><rect x="12" y="30" width="16" height="5" rx="1.5" fill="#8a5a00"/><path d="M15 9v5" stroke="#fff8" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2192,6 +2192,7 @@ function trophy(id){
 const NOW=()=>window.__now?new Date(window.__now):new Date();
 const XMAS=new Date(2026,11,24);
 const jouluOpen=()=>NOW()>=XMAS;
+const xmasOver=()=>NOW()>=new Date(2026,11,27);
 const xmasDays=()=>{const n=NOW(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(0,Math.round((XMAS-t)/864e5))};
 const xmasLit=()=>{if(jouluOpen())return 24;const n=NOW();return n.getMonth()===11&&n.getFullYear()===2026?Math.min(23,n.getDate()):0};
 function TREE(lit=xmasLit(),open=jouluOpen()){
@@ -2353,21 +2354,21 @@ async function jouluGate(){
     $('#lbb svg').classList.add('bigtree');tone(988,.2,'sine',.05);tone(1319,.3,'sine',.04,.2);
     await new Promise(r=>$('#gn').onclick=r);lgClose();return;
   }
-  const n=await pickName('Hyvää joulua!','<p>Jouluversio on auki. Kenelle joulujäynä?</p>',GROUP);
+  const n=await pickName(xmasOver()?'Jouluversio':'Hyvää joulua!',`<p>${xmasOver()?'Joulu on ohi, mutta jäynä ei.':'Jouluversio on auki.'} Kenelle joulujäynä?</p>`,GROUP);
   lgClose();if(!n||id!==runId)return;
   whoosh();who=n;from='Anton';joke='';setEd('joulu');masks.joulu=maskOf('joulu',presetIds('joulu','all'));runPrank();
 }
-const edName={std:'TurboClean 9000',sail:'Purjehdus',tieto:'Kaikkitietäjä',vpk:'VPK',irl:'Irlanti',hm:'Hermomyrkky',kosto:'Antonin kosto',joulu:'Joulu',vasta:'Antonin vastaisku (bonus)'};
+const edName={std:'TurboClean 9000',sail:'Purjehdus',tieto:'Kaikkitietäjä',vpk:'VPK',irl:'Irlanti',hm:'Hermomyrkky',kosto:'Antonin kosto',joulu:'Joulu (bonus)',vasta:'Antonin vastaisku (bonus)'};
 function cabinet(){
   const g=trGot();
   const sec=e=>{const L=TRO.filter(t=>t[1]===e);return `<h4>${esc(edName[e])} <small>${L.filter(t=>troph[t[0]]).length}/${L.length}</small></h4>${L.map(t=>`<div class="ti${troph[t[0]]?' on':''}">${CUP}<b>${troph[t[0]]?esc(t[2]):'???'}</b><span>${esc(t[3])}</span></div>`).join('')}`};
-  lgOpen('Pokaalikaappi',`<p>Pokaaleja tällä koneella: <b>${g}/${TREQ.length}</b>. ${g>=TREQ.length?'Kaikki kerätty. Antonin vastaisku on auki.':'Kun kaikki on kerätty, kirjautumisruudulla aukeaa jotain uutta.'}</p><div class="tcab">${Object.keys(edName).map(sec).join('')}</div><div class="row"><button id="gn" class="big">Sulje</button></div>`,1);
+  lgOpen('Pokaalikaappi',`<p>Pokaaleja tällä koneella: <b>${g}/${TREQ.length}</b>. ${g>=TREQ.length?'Kaikki kerätty. Antonin vastaisku on auki.':'Kun kaikki on kerätty, kirjautumisruudulla aukeaa jotain uutta.'} Bonuspokaalit eivät ole pakollisia.</p><div class="tcab">${Object.keys(edName).map(sec).join('')}</div><div class="row"><button id="gn" class="big">Sulje</button></div>`,1);
   $('#gn').onclick=lgClose;$('#gn').focus();
 }
 async function vastaGate(){
   const id=runId;
   if(!vastaOpen()){
-    lgOpen('???',`<div class="c">${LOCK.replace('<svg','<svg style="width:70px;height:70px"')}</div><p>Tämä aukeaa vasta, kun tällä koneella on kerätty <b>kaikki pokaalit</b>.</p><p>Pokaaleja: <b>${trGot()}/${TREQ.length}</b>. Vihjeet löytyvät pokaalikaapista.</p><div class="row"><button id="gy" class="big">Avaa pokaalikaappi</button><button id="gn">Sulje</button></div>`);
+    lgOpen('???',`<div class="c">${LOCK.replace('<svg','<svg style="width:70px;height:70px"')}</div><p>Tämä aukeaa vasta, kun tällä koneella on kerätty <b>kaikki pokaalit</b>. Bonuspokaaleja ei tarvita.</p><p>Pokaaleja: <b>${trGot()}/${TREQ.length}</b>. Vihjeet löytyvät pokaalikaapista.</p><div class="row"><button id="gy" class="big">Avaa pokaalikaappi</button><button id="gn">Sulje</button></div>`);
     errSnd();const c=await new Promise(r=>{$('#gy').onclick=()=>r(1);$('#gn').onclick=()=>r(0)});lgClose();if(c)cabinet();return;
   }
   const n=await pickName('ANTONIN VASTAISKU','<p>Kaikki pokaalit on kerätty. Anton huomasi. Kuka olet?</p>',GROUP.filter(x=>x!=='Anton'));
@@ -2588,8 +2589,8 @@ let finTok=0,finHidden=false;
 /* end-screen lines about trophies won in this run */
 function troLines(k){
   if(!runTro.length)return[];const pre=()=>['PS.','PPS.','PPPS.','PPPPS.'][Math.min(3,k++)];
-  const names=runTro.map(id=>'”'+TRO.find(t=>t[0]===id)[2]+'”').join(', '),g=trGot();
-  const L=[`${pre()} Ansaitsit ${runTro.length===1?'pokaalin':'pokaalit'} ${names}. Pokaaleja tällä koneella: ${g}/${TREQ.length}.`];
+  const isB=id=>BONUS.includes(TRO.find(t=>t[0]===id)[1]),names=runTro.map(id=>'”'+TRO.find(t=>t[0]===id)[2]+'”'+(isB(id)?' (bonus)':'')).join(', '),g=trGot();
+  const L=[`${pre()} Ansaitsit ${runTro.length===1?'pokaalin':'pokaalit'} ${names}. Pokaaleja tällä koneella: ${g}/${TREQ.length}${runTro.some(isB)?' + bonukset':''}.`];
   if(g>=TREQ.length&&runTro.some(id=>TREQ.some(t=>t[0]===id)))L.push(`${pre()} Kaikki pokaalit on kerätty. Kirjautumisruudulla jokin heräsi…`);
   return L;
 }
@@ -2751,7 +2752,7 @@ function login(){
   <div class="sgrid">${SECRET.map((s,i)=>`<button data-s="${i}">${s.ic()}<span>${s.cap}</span></button>`).join('')}</div></div>
   <div id="ilmo" hidden></div><div class="ksec"><button id="kbt" class="${kostoOpen()?'open':''}">${kostoOpen()?`<img src="${KA}" alt="">`:LOCK}<span class="kt">${kostoOpen()?'ANTONIN KOSTO':'Salaisin versio'}</span>${seals()}<small>${kostoOpen()?'Kaikki sinetit kerätty. Kosto odottaa.':`Lukittu · ${KNEED.filter(([e])=>played[e]).length}/${KNEED.length} sinettiä`}</small></button></div>`;
   const jo=jouluOpen(),vo=vastaOpen(),dd=xmasDays();
-  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow"><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?'Hyvää joulua!':'Joulukuusi'}</b><span>${jo?'Jouluversio on auki.':`Avautuu jouluaattona 24.12. · vielä ${dd} ${dd===1?'päivä':'päivää'}`}</span></button><button id="tbt">${CUP}<b>Pokaalikaappi</b><span>${trGot()}/${TREQ.length} pokaalia</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?'ANTONIN VASTAISKU':'???'}</b><span>${vo?'Kaikki pokaalit kerätty. Anton odottaa.':'Lukittu · aukeaa, kun kaikki pokaalit on kerätty'}</span></button></div>`);
+  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow"><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?(xmasOver()?'Jouluversio':'Hyvää joulua!'):'Joulukuusi'}</b><span>${jo?(xmasOver()?'Pelattavissa ympäri vuoden.':'Jouluversio on auki.'):`Avautuu jouluaattona 24.12. · vielä ${dd} ${dd===1?'päivä':'päivää'}`}</span></button><button id="tbt">${CUP}<b>Pokaalikaappi</b><span>${trGot()}/${TREQ.length} pokaalia</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?'ANTONIN VASTAISKU':'???'}</b><span>${vo?'Kaikki pokaalit kerätty. Anton odottaa.':'Lukittu · aukeaa, kun kaikki pokaalit on kerätty'}</span></button></div>`);
   $('#jbt').onclick=()=>{fs();blip();jouluGate()};$('#tbt').onclick=()=>{blip();cabinet()};$('#vbt').onclick=()=>{fs();blip();vastaGate()};
   loadBoard();
   $('#login').style.display='grid';
