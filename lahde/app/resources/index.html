@@ -2268,7 +2268,7 @@ document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscre
 const nopeTxt=()=>pick(EDS[ED].nope||['Sulkeminen on premium-ominaisuus.','Hyvä yritys.','Sweepy ei halua, että lähdet.','Sulkunappi on lounaalla.']);
 if(NAT){
   /* window close button / Alt+F4 / Cmd+W: refused 3 times during the prank, then allowed */
-  try{Neutralino.events.on('windowClose',()=>{if(finHidden)return;try{if(running&&escTries<3){escTry();errSnd();toast(nopeTxt());mode();return}}catch(e){}Neutralino.app.exit()})}catch(e){}
+  try{Neutralino.events.on('windowClose',()=>{if(finHidden)return;try{if(running&&escTries<3){escTry();errSnd();toast(nopeTxt());mode();return}}catch(e){}quit()})}catch(e){}
   /* leaving fullscreen (green button, F11, Ctrl+Cmd+F): put it back, 3 times */
   let fsOk=false,fsBusy=false;
   setInterval(async()=>{if(!running||fsBusy)return;fsBusy=true;try{const f=await NW.isFullScreen();if(f)fsOk=true;else if(fsOk){fsOk=false;if(escTries<3){escTry();errSnd();toast(nopeTxt());await pause(250);await NW.setFullScreen();await NW.focus()}}}catch(e){}fsBusy=false},500);
@@ -2282,7 +2282,7 @@ async function reveal(quick){
   const f=$('#fin'),sleep=ms=>new Promise(r=>setTimeout(r,ms*SP)),hm=isHM();
   WIN.style.display='none';f.style.display='grid';
   const saving=quick?null:markPlayed(ED);
-  const bye=async()=>{await saving;if(NAT){try{Neutralino.app.exit()}catch(e){}}else{f.innerHTML='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}};
+  const bye=async()=>{await saving;if(NAT){await quit()}else{f.innerHTML='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}};
   if(ED==='kosto'){
     const lead=GROUP.includes(F())?` · kostoa johti ${esc(F())}`:'';
     f.innerHTML=`<div class="in kend"><img class="kph" src="${KA}" alt=""><h1>${quick?'Anton pakeni. Tällä kertaa.':'Kosto on suoritettu.'}</h1><p>Olit aika typerä, Anton, jos luulit, ettei postituslista koskaan kostaisi.</p><p>Mitään ei resetoitu, poistettu eikä lähetetty. Tietokone on täysin kunnossa. Antonin maine ei ole.</p><p>PS. Pizzat. Älä unohda pizzoja.</p><p class="fsig">– Toivo, Joel, Julius, Vilho ja Pakkanen${lead}</p></div>`;
@@ -2299,7 +2299,8 @@ async function reveal(quick){
     if(NAT)await nat(async()=>{if(OSK==='Darwin'&&await NW.isFullScreen()){await NW.exitFullScreen();await pause(1200)}await NW.hide()});
     else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
     try{await sleep(30000)}finally{finHidden=false}if(!alive())return;
-    if(NAT)await nat(async()=>{await NW.show();if(!(await NW.isFullScreen()))await NW.setFullScreen();await NW.focus()});
+    /* Windows does not let a program jump in front of what the user is doing, so it would come back behind other windows */
+    if(NAT)await nat(async()=>{if(OSK==='Windows')await NW.setAlwaysOnTop(true);await NW.show();if(!(await NW.isFullScreen()))await NW.setFullScreen();await NW.focus()});
   }
   const ps=[EDS[ED].ps?.(),ED==='std'&&SECRET.some(s=>EDS[s.e].dflt===who)?'PS. Kirjautumisruudulla on myös salainen versio vain sinulle. Tunnistat sen kyllä.':''].filter(Boolean);
   const got=KNEED.filter(([e])=>played[e]).length,pp=ps.length?'PPS.':'PS.';
@@ -2486,7 +2487,7 @@ async function planeGate(){
 }
 addEventListener('keydown',e=>{if($('#login').style.display!=='grid')return;const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==='a'){e.preventDefault();setup()}
-  else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==='x'&&NAT){e.preventDefault();Neutralino.app.exit()}});
+  else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==='x'&&NAT){e.preventDefault();quit()}});
 
 /* ---------- desktop auto-update ----------
    Only in the desktop app, only when it is opened: asks GitHub for a newer version and quietly saves it next to
@@ -2495,6 +2496,15 @@ addEventListener('keydown',e=>{if($('#login').style.display!=='grid')return;cons
 const UPD_URL='https://raw.githubusercontent.com/sweepy9000/Sweepy9000/main/manifest.json';
 const verGt=(a,b)=>{const A=String(a).split('.').map(Number),B=String(b).split('.').map(Number);for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y}return false};
 const within=(p,ms)=>Promise.race([p,pause(ms).then(()=>null)]);
+let updWrite=null;
+/* quitting. On Windows app.exit can leave the program running (seen on a friend's PC), so there the
+   program ends its own process instead, but only after any update file has been completely written */
+async function quit(){
+  if(!NAT)return;
+  if(updWrite)await within(updWrite.catch(()=>{}),20000);
+  if(OSK==='Windows'){try{await within(Neutralino.app.killProcess(),1500)}catch(e){}}
+  try{Neutralino.app.exit()}catch(e){}
+}
 async function autoUpdate(){
   if(!NAT||!Neutralino.updater||UPD_URL.includes('__'))return;
   try{
@@ -2505,7 +2515,7 @@ async function autoUpdate(){
     const buf=await within(r.arrayBuffer(),20000);if(!buf||buf.byteLength<50000)return;
     const sum=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('');
     if(!m.data||sum!==m.data.sha256)return;
-    await Neutralino.filesystem.writeBinaryFile(NL_PATH+'/resources.neu',buf);
+    updWrite=Neutralino.filesystem.writeBinaryFile(NL_PATH+'/resources.neu',buf);await updWrite;
   }catch(e){}
 }
 
@@ -2515,7 +2525,7 @@ const KB='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwg
 
 /* ---------- boot ---------- */
 setVol();
-$('#wx').onclick=()=>{if(!running){if(NAT)Neutralino.app.exit();else toast('Tämä ikkuna ei ole oikea ikkuna. Pelottavaa.');return}if(escTries>=3){if(NAT)Neutralino.app.exit();else abort();return}errSnd();escTry();toast(nopeTxt())};
+$('#wx').onclick=()=>{if(!running){if(NAT)quit();else toast('Tämä ikkuna ei ole oikea ikkuna. Pelottavaa.');return}if(escTries>=3){if(NAT)quit();else abort();return}errSnd();escTry();toast(nopeTxt())};
 const h=location.hash.slice(1).toLowerCase().replace(/[^a-z0-9-]/g,'');
 const ready=Promise.race([loadPlayed(),pause(2500)]);
 if(h==='paneeli')ready.then(()=>setup());

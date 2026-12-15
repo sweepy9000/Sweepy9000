@@ -14,7 +14,7 @@ let fsOn=false;const HANG='${process.env.HANG||''}';const mk=n=>(...a)=>{L(n,a);
 const ns=(p,names)=>Object.fromEntries(names.map(x=>[x,mk(p+'.'+x)]));
 window.Neutralino={init:()=>L('init'),events:{on:(e,f)=>{L('events.on',[e]);if(e==='ready')setTimeout(f,10);return Promise.resolve()}},
  window:ns('window',['show','hide','focus','move','center','setSize','getSize','getPosition','setAlwaysOnTop','setFullScreen','exitFullScreen','isFullScreen','setDraggableRegion']),
- os:ns('os',['showMessageBox','showNotification']),app:ns('app',['exit']),
+ os:ns('os',['showMessageBox','showNotification']),app:ns('app',['exit','killProcess']),
  storage:{getData:k=>{L('storage.getData',[k]);return k in __store?Promise.resolve(__store[k]):Promise.reject({code:'NE_ST_NOSTKEX'})},setData:(k,v)=>{L('storage.setData',[k,v]);__store[k]=v;return Promise.resolve()}}};`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:800},reducedMotion:process.env.CALM?'reduce':'no-preference'});
 p.setDefaultTimeout(3000);
@@ -62,7 +62,7 @@ while(Date.now()-t0<500000){
   }catch(e){}
 }
 await p.waitForTimeout(400);await p.screenshot({path:`${OUT}/${ED}-${MODE}-reveal.png`});const tEnd=Date.now();
-await p.waitForTimeout(1600);if(MODE==='nat'){const calls=await p.evaluate(()=>__calls);console.log('ENDSEQ',calls.filter(c=>/window.hide|window.show|app.exit/.test(c)).slice(-4).join(' > '));console.log(calls.filter(c=>!/getPosition|window.move|getSize|setSize/.test(c)).map(c=>c.slice(0,110)).join('\n'));console.log('moves:',calls.filter(c=>c.startsWith('window.move')).length,'setSize:',calls.filter(c=>c.startsWith('window.setSize')).length)}
+await p.waitForTimeout(1600);if(MODE==='nat'){const calls=await p.evaluate(()=>__calls);console.log('ENDSEQ',calls.filter(c=>/window.hide|window.show|app.exit|app.killProcess|window.setAlwaysOnTop/.test(c)).slice(-6).join(' > '));console.log(calls.filter(c=>!/getPosition|window.move|getSize|setSize/.test(c)).map(c=>c.slice(0,110)).join('\n'));console.log('moves:',calls.filter(c=>c.startsWith('window.move')).length,'setSize:',calls.filter(c=>c.startsWith('window.setSize')).length)}
 console.log('final text:',(await p.evaluate(()=>document.querySelector('#fin').innerText)).replace(/\n+/g,' | ').slice(0,400));
 console.log('progress',await p.evaluate(()=>window.__store?window.__store['turboclean-progress']:localStorage.getItem('turboclean-progress')));
 console.log('errors',errs);await b.close();srv.close()})();
