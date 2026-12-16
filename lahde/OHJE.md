@@ -20,6 +20,9 @@ jonka asennetut ohjelmat hakevat avautuessaan.
 3. Testaa: `node testit/pelaa.js /tmp/t web std Vilho` (ja muita versioita).
 4. `./release.sh --push` – rakentaa kaiken, tekee zipit `downloads/`-kansioon ja vie
    päivityksen sekä tämän lähdekoodin GitHubiin.
+   Samalla ilmoitustaululle tulee viesti päivityksestä. Oman viestin saa näin:
+   `ILMO="Uusi versio! Kurkatkaa kirjautumisruutua." ./release.sh --push`. Viestin voi kirjoittaa myös ilman julkaisua:
+   `python3 ilmoita.py "Viesti"` ja sitten commit ja push.
 
 Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sitä sitä seuraavalla.
 

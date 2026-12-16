@@ -3,7 +3,8 @@
 # update to the GitHub repo so that every installed copy picks it up the next time it is opened.
 # Lives in lahde/ of the update repo; the repo root holds manifest.json + resources.neu that installed copies read.
 # Usage: ./release.sh            build + zips only
-#        ./release.sh --push     also publish manifest.json + resources.neu to the update repo
+#        ./release.sh --push     also publish manifest.json + resources.neu to the update repo and post a note on the notice board
+#        ILMO="Viesti" ./release.sh --push   the same with your own note (it must not spoil the prank)
 # Bump "version" in app/neutralino.config.json before every release: installed copies only update to a higher version.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"; APP="$ROOT/app"; PKG="$ROOT/pkg"; OUT="$ROOT/downloads"; REPO_DIR="$(cd "$ROOT/.." && pwd)"
@@ -40,7 +41,9 @@ import json,sys
 p,v,u,s=sys.argv[1:]
 json.dump({"applicationId":"fun.turboclean.prank","version":v,"resourcesURL":u,"data":{"sha256":s}},open(p,"w"),indent=2)
 PY
-cd "$REPO_DIR"; git add manifest.json resources.neu lahde CLAUDE.md
+# notice board: ILMO="..." writes that message, otherwise a default note about this version
+if [ -n "${ILMO:-}" ]; then python3 "$ROOT/ilmoita.py" "$ILMO"; else python3 "$ROOT/ilmoita.py" --versio "$VER"; fi
+cd "$REPO_DIR"; git add manifest.json resources.neu lahde CLAUDE.md ilmoitustaulu.json
 git commit -q -m "TurboClean $VER" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01GDD8M3RqTimiwwkuzNUHaD" && for i in 1 2 3 4; do git push -q origin HEAD && break || sleep $((2**i)); done
 echo "Published $VER ($SUM)"

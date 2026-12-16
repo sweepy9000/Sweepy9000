@@ -20,6 +20,8 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
   other programs or files.
 - The root `ilmoitustaulu.json` is the notice board shown on the login screen (`{"osa3":"d.m.yyyy","viestit":[{"pvm","teksti"}]}`).
   It is read as plain text, never as HTML. Messages must not spoil the prank.
+  `release.sh --push` posts a note there on every release (default: "päivittyi versioon X.Y"). Prefer a short Finnish
+  note of your own about what is new, with `ILMO="..." bash lahde/release.sh --push`, telling what to look for without spoiling it.
 - Every release needs a higher `version` in `lahde/app/neutralino.config.json`. Keep `const VERS` in index.html in step (release.sh checks).
 - Stage code waits with `wait()`, which rejects once the run has ended. Don't use `pause()` or `tapOr()` alone at the end of a
   stage: after Ctrl+Shift+X the stage would otherwise carry on behind the ending screen.

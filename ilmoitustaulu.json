@@ -1,6 +1,10 @@
 {
   "viestit": [
     {
+      "pvm": "16.12.2026",
+      "teksti": "Versio 7.0 on täällä! Kirjautumisruudulla on uusi korttirivi: raketti laskee päiviä uudenvuodenaattoon, ja Sweepyllä on nyt vaatekaappi. Jokaisesta versiosta, josta on pokaali, saa asusteen."
+    },
+    {
       "pvm": "15.12.2026",
       "teksti": "TurboClean 9000 päivittyi versioon 5. Kurkatkaa kirjautumisruutua."
     }
