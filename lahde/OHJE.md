@@ -59,6 +59,21 @@ Kaverien koneet hakevat päivityksen seuraavalla avauksella ja käyttävät sit�
   `... vasta vasta:Vilho` (pokaalit valmiiksi), `TROPHIES=all` tai `NOW=2026-12-24T18:00`.
   `node testit/pokaalit.js joel--t` pelaa version ja yrittää kerätä sen pokaalit.
 
+## Versio 7: uusivuosi, mokakela, osa 3, päivän häiriö ja vaatekaappi
+- **Uusivuosi** (koodi `u`) aukeaa uudenvuodenaattona 31.12.2026 ja pysyy auki. Lupaukset, ilotulitus, valanta,
+  keskiyö ja todistus. Kolme bonuspokaalia. Testi: `node testit/pelaa.js /tmp/t nat uusi uusi:Toivo`.
+- **Mokakela** aukeaa kirjautumisruudulla, kun koneella on pelattu loppuun kaikki: tavallinen versio, salaiset
+  versiot, Antonin kosto ja vastaisku. Kaksi bonuspokaalia (katso loppuun, huuda POIKKI! viisi kertaa).
+- **Jäynäsota, osa 3** -kortti ilmestyy vastaiskun jälkeen. Ensi-ilta luetaan `ilmoitustaulu.json`-tiedostosta:
+  ```json
+  {"osa3":"1.3.2027","viestit":[...]}
+  ```
+  Ilman päivää kortissa lukee "ensi-ilta julkistetaan pian". Päivän jälkeen: "Anton myöhästyi".
+- **Päivän häiriö**: joka avauskerralla kirjautumisruudulla tapahtuu yksi pikkujuttu (makkarakursori, sekoittuneet
+  nimet, väsynyt painike, kurkkiva Sweepy, käveleva lokki, takaperin käyvä kello…). Vain kirjautumisruudulla.
+- **Sweepyn vaatekaappi**: jokaisesta versiosta, josta on pokaali, saa asusteen. Valittu asuste näkyy tavallisessa
+  versiossa. Valinta tallennetaan pokaalien muistiin (`_puku`).
+
 ## Puhelinversio: Sweepy Pocket
 
 Kansiossa `puhelin/` on puhelimelle tehty oma versio. Se on yksi HTML-tiedosto, ja GitHub Pages jakaa sen

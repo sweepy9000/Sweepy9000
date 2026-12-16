@@ -1,7 +1,7 @@
 // Plays one edition through automatically and logs every stage, the ending and any page errors.
 // Usage: node testit/pelaa.js OUTDIR web|nat TAG WHO   (WHO: a login name such as Vilho, "hm" for the plane gate, sec:sail|sec:tieto|sec:vpk|sec:irl,
 //   or kosto:NAME for the easter egg, which the script unlocks first). PLAYED=std,sail,... pre-fills the saved progress.
-// WHO joulu:NAME (date set to Christmas Eve) or vasta:NAME (all trophies pre-filled). TROPHIES=all|id,id pre-fills trophies, NOW=ISO date fakes the clock.
+// WHO joulu:NAME (date set to Christmas Eve), uusi:NAME (New Year's Eve) or vasta:NAME (all trophies pre-filled). TROPHIES=all|id,id pre-fills trophies, NOW=ISO date fakes the clock.
 // HANG=window.setFullScreen makes that native call never answer, to check the prank still goes on.
 // Needs playwright (preinstalled in Claude cloud sessions). "nat" fakes the desktop API and also prints the ending sequence.
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
@@ -25,13 +25,13 @@ p.setDefaultTimeout(3000);
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>['error','warning'].includes(m.type())&&errs.push(m.text()));
 await p.route('**/ilmoitustaulu.json',r=>r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({viestit:[{pvm:'15.12.2026',teksti:'Testiviesti ilmoitustaululta.'}]})}));
 await p.route('**/js/neutralino.js',r=>r.fulfill({contentType:'text/javascript',body:MODE==='nat'?stub:'//'}));
-await p.addInitScript(([m,pre,tpre,now])=>{window.__fast=1;if(now)window.__now=now;if(m==='web'){localStorage.setItem('turboclean-progress',pre);localStorage.setItem('turboclean-pokaalit',tpre)}},[MODE,pre,tpre,process.env.NOW||(VIC.startsWith('joulu:')?'2026-12-24T18:00':'')]);
+await p.addInitScript(([m,pre,tpre,now])=>{window.__fast=1;if(now)window.__now=now;if(m==='web'){localStorage.setItem('turboclean-progress',pre);localStorage.setItem('turboclean-pokaalit',tpre)}},[MODE,pre,tpre,process.env.NOW||(VIC.startsWith('joulu:')?'2026-12-24T18:00':VIC.startsWith('uusi:')?'2026-12-31T20:00':'')]);
 await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForTimeout(700);
 await p.screenshot({path:`${OUT}/${ED}-${MODE}-login.png`});
 const ANS={sail:'Purjevene',tieto:'On',vpk:'112',irl:'Dublin'};const IDX={sail:0,tieto:1,vpk:2,irl:3};
 if(VIC.startsWith('sec:')){const e=VIC.slice(4);await p.click(`#lgin [data-s="${IDX[e]}"]`);await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${ANS[e]}"]`);await p.waitForTimeout(1700)}
 else if(VIC.startsWith('kosto:')){await p.click('#kbt');await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${VIC.slice(6)}"]`)}
-else if(VIC.startsWith('joulu:')||VIC.startsWith('vasta:')){await p.click(VIC.startsWith('joulu:')?'#jbt':'#vbt');await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${VIC.split(':')[1]}"]`)}
+else if(/^(joulu|vasta|uusi):/.test(VIC)){await p.click({joulu:'#jbt',vasta:'#vbt',uusi:'#ubt'}[VIC.split(':')[0]]);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click(`#sga button[data-a="${VIC.split(':')[1]}"]`)}
 else if(VIC==='hm'){await p.click('#lgin [data-s="4"]');for(let i=0;i<7;i++){await p.waitForTimeout(150);if(i===2)await p.screenshot({path:`${OUT}/${ED}-${MODE}-gate.png`});await p.click('#gy')}
   await p.waitForTimeout(200);await p.fill('#pw','kalja');await p.click('#gy');await p.fill('#pw','olut');await p.press('#pw','Enter');await p.waitForTimeout(200);
   await p.screenshot({path:`${OUT}/${ED}-${MODE}-pw.png`});console.log('hint:',await p.textContent('#hint'));await p.fill('#pw','Hermomyrkky');await p.press('#pw','Enter')}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TurboClean 9000</title>
-<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 6.1): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
+<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 7.0): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
 <style>
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify.woff2) format("woff2");font-weight:400 700}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2")}
@@ -377,6 +377,45 @@ html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:
 .xrow>button.open{border-style:solid;border-color:#ffd23f;box-shadow:0 0 18px #ffd23f80}
 #vbt.open{background:linear-gradient(135deg,#2a1a5ed0,#2ec4b6b0)}
 #jbt.open{background:linear-gradient(135deg,#0f5a2ed0,#d62828b0)}
+html.uusi{--desk:light-dark(#1d2257,#070a1e);--desk2:light-dark(#7a5cd6,#2a1d63);--acc:#e0a000;--sel:#b07d00;--t1:#1d2257;--t2:#b07d00;--b1:#ffe08a;--b2:#ffb300;--bink:#2a1a00}
+html.uusi .msg.s{background:light-dark(#fff6d8,#3a3020)}html.uusi .warn{color:#b07d00}
+.lp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.lp input{flex:1;min-width:180px;font:inherit;padding:6px 8px;border:2px solid #0004}
+.sky{position:relative;height:190px;margin:8px 0;background:linear-gradient(#060a2a,#1d2257 70%,#2a1d63);border-radius:8px;overflow:hidden}
+.sky .pad{position:absolute;left:50%;bottom:0;width:40px;height:10px;margin-left:-20px;background:#555;border-radius:4px 4px 0 0}
+.rkt{position:absolute;left:50%;top:90%;width:6px;height:16px;margin:-8px -3px;background:#e9eef5;border-radius:3px 3px 1px 1px;box-shadow:0 8px 6px #ffb02e}
+.boom{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--c);box-shadow:0 -22px 0 -1px var(--c),16px -16px 0 -1px var(--c),22px 0 0 -1px var(--c),16px 16px 0 -1px var(--c),0 22px 0 -1px var(--c),-16px 16px 0 -1px var(--c),-22px 0 0 -1px var(--c),-16px -16px 0 -1px var(--c);animation:boom .85s ease-out forwards}
+@keyframes boom{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.cast{display:grid;place-items:center;height:130px;background:radial-gradient(#2a3440,#11161c);border-radius:8px;margin:8px 0}.cast svg{height:110px}
+.mid{text-align:center;margin:10px 0;padding:14px;background:#0b0f2a;border-radius:8px;color:#ffe08a}
+.mclk{font-family:"Pixelify Sans",sans-serif;font-size:clamp(44px,8vw,72px);line-height:1}.myr{font-family:VT323,monospace;font-size:28px;color:#fff}
+#film{z-index:28;background:#000;color:#fff;display:none;place-items:center;font-family:VT323,monospace}
+#film .clap{display:grid;justify-items:center;gap:6px;font-size:28px}#film .clap svg{width:220px}#film .clap b{font-family:"Pixelify Sans",sans-serif;font-size:44px;color:#ffd23f}
+#film .scn{display:grid;justify-items:center;gap:14px;width:min(760px,92vw);padding:20px;text-align:center}
+#film .scn h2{font-family:"Pixelify Sans",sans-serif;font-size:44px;color:#ffd23f;margin:0}
+#film .fcap{font-size:clamp(22px,3vw,30px);margin:0;background:#000;padding:4px 10px;border:1px solid #ffffff40}
+#film .fbar{position:fixed;bottom:18px;left:0;right:0;display:flex;gap:10px;justify-content:center}
+#film .sdes{display:grid;justify-items:center;color:#ff2a2a;font-family:"Pixelify Sans",sans-serif;font-size:30px;background:radial-gradient(#5a0000,#000 70%);padding:20px 40px}#film .sdes i{font-style:normal;font-size:150px;line-height:1}
+#film .strip{position:relative;width:min(620px,86vw);height:180px;border-bottom:4px solid #555}
+#film .strip .cable{position:absolute;left:55%;bottom:-4px;width:60px;height:8px;background:#333;border-radius:4px}
+#film .strip svg{height:120px}#film .trip{position:absolute;bottom:0;left:0;animation:trip 3.4s ease-in forwards}
+@keyframes trip{0%{transform:translateX(0)}55%{transform:translateX(min(330px,46vw)) rotate(0)}70%{transform:translateX(min(380px,52vw)) rotate(70deg) translateY(-20px)}100%{transform:translateX(min(420px,58vw)) rotate(180deg) translateY(10px)}}
+#film .walk{position:absolute;bottom:0;left:0;animation:walk 4.4s linear forwards}#film .walk svg{height:90px;border-radius:10px}
+@keyframes walk{to{transform:translateX(min(560px,80vw))}}
+#film .sgull{position:relative;width:min(620px,86vw);height:220px;background:linear-gradient(#7cc6ff,#cfefff);border-radius:6px;animation:tilt 4.5s ease-in forwards;overflow:hidden}
+#film .fly{position:absolute;top:30%;left:-120px;animation:fly 3s ease-in-out forwards}#film .fly svg{height:70px}
+@keyframes fly{to{transform:translate(min(760px,100vw),-60px)}}@keyframes tilt{0%,55%{transform:none}100%{transform:rotate(-24deg) translateY(30px);filter:brightness(.4)}}
+#film .sone{display:flex;gap:20px}#film .sone svg{height:160px}#film .kph{width:170px;height:170px;object-fit:cover;border-radius:14px}
+.teas{background:#05050c;color:#e8e8ff;border-radius:8px;padding:14px 18px;min-height:220px;font-family:VT323,monospace;font-size:21px}.teas p{margin:2px 0}.teas h2{font-family:"Pixelify Sans",sans-serif;color:#ffd23f;margin:10px 0 2px;font-size:30px}
+.xrow.x2{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#ubt.open{background:linear-gradient(135deg,#1d2257d0,#e0a000b0)}#mbt.open{background:linear-gradient(135deg,#111d,#ffd23f80)}#obt{background:linear-gradient(135deg,#05050cd0,#3a0060b0);border-style:solid}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.wgrid button{display:grid;justify-items:center;gap:2px;padding:8px 4px;min-height:0;font-size:13px}.wgrid button svg{height:64px;width:auto}.wgrid button.on{outline:3px solid #ffd23f}.wgrid small{font-size:11px;opacity:.75}
+#lgin [data-n].droop{transform:rotate(6deg) translateY(10px);transition:transform .6s}
+.peek{position:fixed;right:30px;bottom:-130px;z-index:27;animation:peek 4s ease-in-out forwards;pointer-events:none}.peek svg{height:120px}
+@keyframes peek{25%,75%{transform:translateY(-140px) rotate(-8deg)}50%{transform:translateY(-140px) rotate(8deg)}100%{transform:none}}
+.gwalk{position:fixed;left:-90px;bottom:8px;z-index:27;animation:gwalk 9s linear forwards;pointer-events:none}.gwalk svg{height:44px}
+@keyframes gwalk{to{transform:translateX(calc(100vw + 120px))}}
+@media(prefers-reduced-motion:reduce){.boom,#film .trip,#film .walk,#film .sgull,#film .fly,.peek,.gwalk{animation:none}#film .fly,#film .walk{left:40%}}
 #ilmo{max-width:560px;margin:14px auto 0;background:#fff8c4;color:#3a2a00;border-radius:4px;padding:12px 18px;text-align:left;box-shadow:0 6px 16px #0005;transform:rotate(-1deg);position:relative}
 #ilmo[hidden]{display:none}
 #ilmo h3{margin:0 0 4px;font-family:"Pixelify Sans",sans-serif;font-size:16px;font-weight:400}
@@ -523,7 +562,7 @@ html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:
 <div id="crash"></div>
 <div id="os" class="full"><div class="in" id="osin"></div></div>
 <div id="reveal" class="full"><div class="in" id="rin"></div></div>
-<div id="login" class="full"><div class="in" id="lgin"></div><button id="lgmore" hidden>▼ Joulukuusi, pokaalit ja muuta alempana</button></div>
+<div id="login" class="full"><div class="in" id="lgin"></div><button id="lgmore" hidden>▼ Joulukuusi, pokaalit ja muuta alempana</button></div><div id="film" class="full" role="dialog" aria-label="Mokakela"></div>
 <div id="lgveil"></div>
 <div class="win" id="lgbox" role="alertdialog" aria-labelledby="lbt"><div class="title"><span id="lbt"></span><div class="x" aria-hidden="true">×</div></div><div class="body" id="lbb"></div></div>
 <div id="redv"></div><div id="smoke"></div><div id="alarm"></div><div id="destruct" class="full"><div class="in" id="dsin"></div></div><div id="dead"><div>Ei signaalia</div></div><div id="cracks"></div><div id="flash"></div>
@@ -570,7 +609,7 @@ const notify=(t,c)=>nat(()=>Neutralino.os.showNotification(t,c,'WARNING'));
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)};
 
 /* ---------- run control ---------- */
-const VERS='6.1'; /* shown on screen; release.sh checks it matches neutralino.config.json */
+const VERS='7.0'; /* shown on screen; release.sh checks it matches neutralino.config.json */
 let runId=0,running=false,stats={},cleans=[];
 /* stage timer: rejects once the run has ended (also when it is called after Ctrl+Shift+X), so an aborted stage never carries on */
 const wait=ms=>{const id=runId;return new Promise((r,j)=>{if(!running)return j(new Error('abort'));setTimeout(()=>id===runId&&running?r():j(new Error('abort')),ms*SP)})};
@@ -690,13 +729,13 @@ document.addEventListener('pointerdown',()=>{if(running)stats.clicks++},true);
 /* ---------- people + edition ---------- */
 let ED='std',who='',from='Anton',joke='';
 const isHM=()=>ED==='hm';
-const M=id=>(EDS[ED].mascot||bot)(id);
+const M=id=>EDS[ED].mascot?EDS[ED].mascot(id):ED==='std'&&troph._puku&&HAT[troph._puku]&&pukuOk(troph._puku)?dressed(troph._puku)(id):bot(id);
 const VN=()=>who||EDS[ED].dflt||'Kaveri';
 const F=()=>from||'Anton';
 const PCF={N:['tietokone','tämä tietokone'],I:['tietokoneessa','tässä tietokoneessa'],E:['tietokoneesta','tästä tietokoneesta'],P:['tietokonetta','tätä tietokonetta']};
 const pc=(f='N',cap)=>{const s=who?`${esc(gen(who))} ${PCF[f][0]}`:PCF[f][1];return cap?s[0].toUpperCase()+s.slice(1):s};
 const hero=(h,body,tag='h2')=>`<div class="hero">${M('b1')}<div><${tag}>${h}</${tag}>${body}</div></div>`;
-const EDCLS=['hm','sail','tieto','vpk','irl','kosto','joulu','vasta'];
+const EDCLS=['hm','sail','tieto','vpk','irl','kosto','joulu','vasta','uusi'];
 function setEd(e){ED=e;const h=document.documentElement;EDCLS.forEach(c=>h.classList.toggle(c,c===e));$('#task').textContent=EDS[e].app}
 
 /* ---------- reusable stage engines ---------- */
@@ -2184,8 +2223,13 @@ const TRO=[
  ['paketti','joulu','Kärsivällinen','Avaa lahjapaketin jokainen kääre.'],
  ['osuma','vasta','Antonin kiusa','Osu Antoniin kymmenen kertaa.'],
  ['rauha','vasta','Rauhanneuvottelija','Allekirjoita rauhansopimus.'],
- ['pullo','vasta','VIP-vieras','Katso Antonin pullojuhla kolme kertaa.']];
-const BONUS=['vasta','joulu'];const TREQ=TRO.filter(t=>!BONUS.includes(t[1]));
+ ['pullo','vasta','VIP-vieras','Katso Antonin pullojuhla kolme kertaa.'],
+ ['lupaus','uusi','Lupauksen pitäjä','Kirjoita oma uudenvuodenlupaus.'],
+ ['raketti','uusi','Ilotulittaja','Laukaise kymmenen rakettia.'],
+ ['tina','uusi','Ennustaja','Valaa kolme kertaa.'],
+ ['moka','moka','Mokien katsoja','Katso mokakela loppuun.'],
+ ['ohjaaja','moka','Ohjaaja','Huuda mokakelassa POIKKI! viisi kertaa.']];
+const BONUS=['vasta','joulu','uusi','moka'];const TREQ=TRO.filter(t=>!BONUS.includes(t[1]));
 const trGot=()=>TREQ.filter(t=>troph[t[0]]).length;
 const vastaOpen=()=>trGot()>=TREQ.length;
 const CUP='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h18v9a9 9 0 0 1-18 0z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/><path d="M11 9H5q0 8 7 9M29 9h6q0 8-7 9" fill="none" stroke="#8a5a00" stroke-width="2.4"/><path d="M17 24h6v6h-6z" fill="#e0a800"/><rect x="12" y="30" width="16" height="5" rx="1.5" fill="#8a5a00"/><path d="M15 9v5" stroke="#fff8" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2393,7 +2437,7 @@ function showBoard(){
 async function loadBoard(){
   if(boardTried){showBoard();return}boardTried=true;
   try{const r=await within(fetch(UPD_URL.replace(/manifest\.json$/,'ilmoitustaulu.json'),{cache:'no-store'}),6000);if(!r||!r.ok)return;const j=await within(r.json(),4000);
-    boardMsgs=(j&&Array.isArray(j.viestit)?j.viestit:[]).filter(m=>m&&typeof m.teksti==='string'&&m.teksti.trim()).map(m=>({pvm:String(m.pvm||'').slice(0,20),teksti:m.teksti.slice(0,300)}));showBoard()}catch(e){}
+    boardMsgs=(j&&Array.isArray(j.viestit)?j.viestit:[]).filter(m=>m&&typeof m.teksti==='string'&&m.teksti.trim()).map(m=>({pvm:String(m.pvm||'').slice(0,20),teksti:m.teksti.slice(0,300)}));osa3D=parseFi(j&&j.osa3);upOsa3();showBoard()}catch(e){}
 }
 
 /* ---------- login gates for the new tiles ---------- */
@@ -2413,7 +2457,7 @@ async function jouluGate(){
   lgClose();if(!n||id!==runId)return;
   whoosh();who=n;from='Anton';joke='';setEd('joulu');masks.joulu=maskOf('joulu',presetIds('joulu','all'));runPrank();
 }
-const edName={std:'TurboClean 9000',sail:'Purjehdus',tieto:'Kaikkitietäjä',vpk:'VPK',irl:'Irlanti',hm:'Hermomyrkky',kosto:'Antonin kosto',joulu:'Joulu (bonus)',vasta:'Antonin vastaisku (bonus)'};
+const edName={std:'TurboClean 9000',sail:'Purjehdus',tieto:'Kaikkitietäjä',vpk:'VPK',irl:'Irlanti',hm:'Hermomyrkky',kosto:'Antonin kosto',joulu:'Joulu (bonus)',uusi:'Uusivuosi (bonus)',vasta:'Antonin vastaisku (bonus)',moka:'Mokakela (bonus)'};
 function cabinet(){
   const g=trGot();
   const sec=e=>{const L=TRO.filter(t=>t[1]===e);return `<h4>${esc(edName[e])} <small>${L.filter(t=>troph[t[0]]).length}/${L.length}</small></h4>${L.map(t=>`<div class="ti${troph[t[0]]?' on':''}">${CUP}<b>${troph[t[0]]?esc(t[2]):'???'}</b><span>${esc(t[3])}</span></div>`).join('')}`};
@@ -2429,6 +2473,176 @@ async function vastaGate(){
   const n=await pickName('ANTONIN VASTAISKU','<p>Kaikki pokaalit on kerätty. Anton huomasi. Kuka olet?</p>',GROUP.filter(x=>x!=='Anton'));
   lgClose();if(!n||id!==runId)return;
   whoosh();who=n;from='Anton';joke='';setEd('vasta');masks.vasta=maskOf('vasta',presetIds('vasta','all'));runPrank();
+}
+
+/* ===================== v7: New Year edition, blooper reel, part 3 teaser, login glitch, Sweepy's wardrobe ===================== */
+/* ---------- New Year: opens on New Year's Eve 31.12.2026 and stays open (or once played on this machine) ---------- */
+const NEWY=new Date(2026,11,31);
+const uusiOpen=()=>NOW()>=NEWY||!!played.uusi;
+const newyDays=()=>{const n=NOW(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(0,Math.round((NEWY-t)/864e5))};
+const ROCKET=open=>`<svg viewBox="0 0 80 80" aria-hidden="true">${open?'<g stroke-width="3" stroke-linecap="round"><path d="M58 20V9M58 20l8-6M58 20h10M58 20l8 7M58 20l-8-6M58 20l-9 2" stroke="#ffd23f"/><path d="M20 16V8M20 16l6-5M20 16l-6-5M20 16l7 2M20 16l-7 2" stroke="#ff4fa3"/></g>':''}<g transform="rotate(30 40 50)"><path d="M40 18q11 13 8 36H32q-3-23 8-36z" fill="#e9eef5" stroke="#223" stroke-width="2.5"/><circle cx="40" cy="36" r="4.5" fill="#3d8bfd" stroke="#223" stroke-width="2"/><path d="M32 44l-8 11h8zM48 44l8 11h-8z" fill="#d62828" stroke="#223" stroke-width="2" stroke-linejoin="round"/><path d="M35 54q5 14 5 18q0-4 5-18z" fill="#ffb02e"/></g></svg>`;
+HAT.uusi='<path d="M44 38L60 2L76 38z" fill="#ffd23f" stroke="#7a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M53 22h14M49 30h22M56 14h8" stroke="#ff4fa3" stroke-width="3"/><circle cx="60" cy="3" r="5" fill="#ff4fa3" stroke="#7a5a00" stroke-width="2"/>';
+HAT.hm='<path d="M28 37q1-24 32-26q31 2 32 26z" fill="#1b2a4a" stroke="#0a1020" stroke-width="3"/><path d="M20 37h80q-3 8-40 8t-40-8z" fill="#111" stroke="#000" stroke-width="2"/><path d="M50 23l10-5 10 5-10 5z" fill="#ffd23f" stroke="#7a5a00" stroke-width="1.5"/>';
+HAT.std='<path d="M34 38l-5-24 14 10 17-19 17 19 14-10-5 24z" fill="#ffd23f" stroke="#7a5a00" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="27" r="4" fill="#d62828"/><circle cx="44" cy="31" r="3" fill="#3d8bfd"/><circle cx="76" cy="31" r="3" fill="#3d8bfd"/>';
+HAT.moka='<path d="M24 34q4-24 40-24q30 0 34 18q-2 8-36 10t-38-4z" fill="#222" stroke="#000" stroke-width="2.5"/><path d="M62 10q2-6 6-6" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>';
+async function uusiIntro(){
+  await mode('app');const P=esc(VN());
+  win('TurboClean 2027 — Vuodenvaihde',`<div class="hero">${M('b1')}<div><h1>Hyvää uutta vuotta!</h1><p class="warn">${esc(gen(VN()))} tietokone on yhä vuodessa 2026.</p><p>Moi ${P}! Sweepy tässä, juhlahattu päässä. Asennan vuoden 2027, pidän lupauksesi puolestasi ja ammun muutaman raketin. Turvallisesti. Melkein.</p></div></div><div class="row"><button id="go1" class="big">Asenna 2027</button><button id="later">Jään vuoteen 2026</button></div>`);
+  [523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.05,i*.15));
+  notify('Vuodenvaihde',`Vuosi 2027 odottaa asennusta: ${gen(VN())} tietokone.`);
+  await new Promise(r=>{$('#go1').onclick=()=>{fs();blip();r()};$('#later').onclick=e=>{fs();e.target.textContent='Vuosi 2026 on loppuunmyyty. Siirrytään.';tone(300,.1);setTimeout(r,900*SP)}});
+}
+async function lupaus(){
+  const L=[['Toivo','En osta moottorivenettä.','Sweepy osti moottoriveneen valmiiksi, ettei Toivon tarvitse.'],['Joel','Myönnän, kun olen väärässä.','Sweepy myönsi Joelin puolesta. Joel oli eri mieltä.'],['Julius','Ajan paloautolla muuallekin kuin grillille.','Sweepy ajoi grillille. Kahdesti.'],['Vilho','Ostan sateenvarjon, joka ei käänny.','Sweepy osti kahdeksan. Kaikki kääntyivät.'],['Pakkanen','Juon enemmän vettä.','Sweepy toi tislattua vettä. Pakkanen soitti myrkytystietokeskukseen.'],['Anton','Lopetan jäynät.','Lupaus kesti neljä sekuntia.']];
+  win('TurboClean 2027 — Lupaukset',hero('Uudenvuodenlupaukset 2027','<p id="st">Lupauksia on raskas pitää. Sweepy pitää ne puolestanne.</p>')+`<table class="gl"><tbody id="lu"></tbody></table><div class="lp"><label for="lp">Oma lupauksesi:</label><input id="lp" maxlength="80" autocomplete="off" placeholder="Esim. liikun enemmän"><button id="nx" class="big">Lupaa</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let done=false;
+  const go=()=>{if(done)return;done=true;const v=$('#lp').value.trim();$('#nx').disabled=$('#lp').disabled=true;
+    if(v.length>=3){trophy('lupaus');$('#nt').textContent=`Lupaus ”${v.slice(0,80)}” vastaanotettu. Sweepy pitää sen puolestasi. Sweepy rikkoi sen kello 00.03.`}
+    else $('#nt').textContent='Tyhjä lupaus. Sweepy lupasi puolestasi: ”Pelaan TurboCleania enemmän.”';ding()};
+  $('#nx').onclick=go;$('#lp').onkeydown=e=>{if(e.key==='Enter')go()};
+  for(const [n,l,s] of L){$('#lu').insertAdjacentHTML('beforeend',`<tr class="${n===VN()?'me':''}"><td>${n}<br><small>”${l}”</small></td><td>${s}</td></tr>`);tone(660,.06,'triangle',.04);await wait(1200)}
+  if(!done)$('#lp').focus();
+  const t0=Date.now();while(!done&&Date.now()-t0<20000*SP)await wait(250);
+  if(!done)go();await wait(3200);
+}
+async function raketit(){
+  win('TurboClean 2027 — Ilotulitus',hero('Ilotulitus','<p id="st">Sweepy osti raketteja. Laukaise ne taivaalle. Taivas on tuolla ylhäällä. Sweepy tietää.</p>')+`<div class="sky" id="sky"><i class="pad"></i></div><div class="stats"><span>Laukaistu: <b id="rk">0</b></span></div><div class="row"><button id="nx" class="big">Laukaise raketti</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const sky=$('#sky'),WH=['Raketti lensi Roskakoriin. Roskakori juhlii.','Raketti palasi lähettäjälle.','Raketti lensi sivuttain naapuriin. Naapuri vilkutti.','Raketti ohitti Pakkasen lentokoneen. Pakkanen teki ilmoituksen lennonjohdolle.','Raketti teki silmukan ja katosi. Se lähettää postikortin.','Raketti lensi ylös! Ja alas. Ja taas ylös.','Tämä meni oikeasti taivaalle. Sweepy on yhtä hämmästynyt kuin sinä.'];
+  const boom=(x,y)=>{const b=document.createElement('i');b.className='boom';b.style.left=x+'%';b.style.top=y+'%';b.style.setProperty('--c',pick(['#ffd23f','#ff4fa3','#3dd6ff','#7dff6a']));sky.append(b);setTimeout(()=>b.remove(),900)};
+  let n=0;
+  const launch=()=>{n++;$('#rk').textContent=n;stats.stops++;noise(.3,.05,2500);
+    const r=document.createElement('i');r.className='rkt';sky.append(r);
+    const up=n%WH.length===6,x=up?rnd(40,60):pick([rnd(3,18),rnd(82,97),rnd(30,70)]),y=up?rnd(8,20):pick([rnd(8,30),rnd(70,92)]);
+    const end=()=>{r.remove();boom(x,y);tone(rnd(300,700),.25,'triangle',.05)};
+    if(calm)end();else r.animate([{left:'50%',top:'90%'},{left:(50+x)/2+'%',top:Math.min(y,40)+'%'},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-out'}).onfinish=end;
+    $('#nt').textContent=WH[(n-1)%WH.length];if(n===10)trophy('raketti')};
+  $('#nx').onclick=launch;
+  const t0=Date.now();while(n<10&&Date.now()-t0<18000*SP)await wait(250);
+  $('#nx').disabled=true;
+  if(n<10){$('#nt').textContent='Sweepy laukaisi loput raketit kerralla. Ne lensivät kaikki eri suuntiin.';[20,50,80].forEach((x,i)=>setTimeout(()=>boom(x,rnd(15,40)),i*250))}
+  await wait(2600);
+}
+async function tina(){
+  const F=[['purjevene','Toivo ostaa moottoriveneen. Taas.'],['kirja','Joel on jo lukenut sen ja tietää lopun.'],['paloauto','Julius ajaa grillille. Ilman hälytystä.'],['lammas','Vilho laskee lampaita koko vuoden. Hän pääsee yhteentoista.'],['lentokone','Pakkanen lentää. Ilma on yhä hänen mielestään hermomyrkkyä.'],['pullo','Antonin vuodesta tulee hyvin samanlainen kuin edellisestä.'],['robotti-imuri','Sweepy pääsee vihdoin imuroimaan. Ei pääse.'],['pizza','Anton tarjoaa pizzat. Tuomioistuin on jo päättänyt.'],['möykky','Möykky. Tulevaisuus on epäselvä, kuten aina.']];
+  win('TurboClean 2027 — Valanta',hero('Uudenvuoden valanta','<p id="st">Tina on kielletty, joten Sweepy valaa kynttilävahaa. Pakkanen tarkisti: ei hermomyrkkyä.</p>')+`<div class="cast"><svg viewBox="0 0 120 90" id="cst" aria-hidden="true"></svg></div><p class="c" id="cf">&nbsp;</p><div class="row"><button id="nx" class="big">Valaa</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const blob=()=>{let d='';const k=12;for(let i=0;i<k;i++){const a=i/k*Math.PI*2,r=rnd(14,36);d+=(i?'L':'M')+(60+Math.cos(a)*r*1.3).toFixed(1)+' '+(46+Math.sin(a)*r).toFixed(1)}return d+'Z'};
+  let n=0,busy=false;
+  const cast=()=>{if(busy||n>=3)return;busy=true;n++;stats.stops++;noise(.5,.08,1200);
+    $('#cst').innerHTML=`<path d="${blob()}" fill="#c9d3dd" stroke="#6b7682" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const [s,t]=(n===1&&F.find(f=>f[1].startsWith(VN())))||pick(F);$('#cf').innerHTML=`Muoto: <b>${s}</b>`;$('#nt').textContent=`Ennuste: ${t}`;
+    tone(880,.1,'sine',.05);if(n>=3)trophy('tina');setTimeout(()=>busy=false,600*SP)};
+  $('#nx').onclick=cast;
+  const t0=Date.now();while(n<3&&Date.now()-t0<16000*SP)await wait(250);
+  $('#nx').disabled=true;if(!n)cast();await wait(2600);
+}
+async function kello(){
+  win('TurboClean 2027 — Keskiyö',hero('Vuoden 2027 asennus','<p id="st">Kello lähestyy keskiyötä. Sweepy asentaa uuden vuoden.</p>')+`<div class="mid"><div class="mclk" id="mc">23.59.57</div><div class="myr" id="my">2026</div></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const T=[['Hyvää uutta vuotta 2027!','Asennus epäonnistui: vuosi 2027 vaatii uudemman kalenterin. Palautetaan 2026.'],['Hyvää uutta vuotta 2027! Taas!','Asennus epäonnistui: Anton ei hyväksynyt käyttöehtoja. Palautetaan 2026.'],['Hyvää uutta vuotta 2027! Kolmas kerta toden sanoo.','Vuosi 2027 asennettu. Kokeiluversio, 365 päivää.']];
+  for(let k=0;k<3;k++){
+    for(const s of ['23.59.57','23.59.58','23.59.59']){$('#mc').textContent=s;tone(1200,.04,'square',.03);await wait(650)}
+    $('#mc').textContent='00.00.00';$('#my').textContent='2027';$('#st').textContent=T[k][0];[0,.45,.9].forEach(t=>tone(392,1,'sine',.06,t));
+    await wait(1700);$('#nt').textContent=T[k][1];
+    if(k<2){errSnd();await wait(1500);$('#my').textContent='2026';$('#st').textContent='Kelataan takaisin…';$('#nt').textContent=''}
+  }
+  yay();await wait(2600);
+}
+const ucert=()=>{const P=esc(VN());return certRun({title:'Vuodenvaihteen virasto',h2:'Uuden vuoden todistus',lead:`Virasto on asentanut vuoden 2027 tietokoneelle, jota käyttää <b>${P}</b>.`,head:'TODISTUS',
+  lines:['<strong>Mitään ei poistettu.</strong> Tietokone on täysin kunnossa, eikä yksikään raketti osunut mihinkään.','Vuosi 2027 on asennettu. Sitä ei voi palauttaa, vaikka yrittäisi.',`Lupaukset on pidetty ${esc(gen(VN()))} puolesta. Ne on myös rikottu.`,'Valannan tulos: tulevaisuus on epäselvä mutta hauska.','Hyvää uutta vuotta koko postituslistalle!'],
+  seal:'VUOSI<br>2027<br>OK',btn:'Hyvää uutta vuotta!',nt:['Vuodenvaihteen virasto','Vuosi 2027 on asennettu.'],say:`Hyvää uutta vuotta, ${VN()}. Mitään ei poistettu.`})};
+async function uusiGate(){
+  const id=runId;
+  if(!uusiOpen()){const d=newyDays();
+    lgOpen('Uusivuosi',`<div class="c" style="margin:4px 0">${ROCKET(0).replace('<svg','<svg class="bigtree"')}</div><p>Raketit ovat valmiina, mutta uudenvuoden versio aukeaa vasta <b>uudenvuodenaattona 31.12.</b></p><p>Vielä <b>${d} ${d===1?'päivä':'päivää'}</b>.</p><div class="row"><button id="gn" class="big">Odotan</button></div>`);
+    tone(660,.15,'triangle',.05);await new Promise(r=>$('#gn').onclick=r);lgClose();return}
+  const n=await pickName('Hyvää uutta vuotta!','<p>Uudenvuoden versio on auki. Kenelle vuodenvaihdejäynä?</p>',GROUP);
+  lgClose();if(!n||id!==runId)return;
+  whoosh();who=n;from='Anton';joke='';setEd('uusi');masks.uusi=maskOf('uusi',presetIds('uusi','all'));runPrank();
+}
+
+/* ---------- Mokakela: a blooper reel, opens once everything (also Antonin kosto and vastaisku) has been played ---------- */
+const mokaOpen=()=>kostoOpen()&&!!played.kosto&&!!played.vasta;
+const GULL='<svg viewBox="0 0 80 50" aria-hidden="true"><path d="M8 22q16-16 30 2q14-18 34-6q-16 2-26 14z" fill="#fff" stroke="#556" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="40" cy="30" rx="16" ry="9" fill="#fff" stroke="#556" stroke-width="2.5"/><circle cx="52" cy="27" r="2" fill="#223"/><path d="M56 29l10 3-10 2z" fill="#ffb02e" stroke="#a06000" stroke-width="1.5"/><rect x="26" y="34" width="10" height="7" rx="1.5" fill="#333"/><circle cx="31" cy="37.5" r="2.2" fill="#8cf"/></svg>';
+let filmTok=0;
+async function moka(){
+  const tok=++filmTok,alive=()=>tok===filmTok,f=$('#film');
+  const pz=ms=>new Promise((r,j)=>setTimeout(()=>alive()?r():j(new Error('abort')),ms));
+  f.style.display='grid';$('#lgmore').hidden=true;let cuts=0;
+  const scene=async(otto,title,html,cap,ms=4600)=>{
+    f.innerHTML=`<div class="clap"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30h112v8H4zM4 22l110-18 2 8L6 30z" fill="#222" stroke="#fff" stroke-width="2"/><path d="M20 20l8-14M44 16l8-14M68 12l8-14M92 8l8-12" stroke="#fff" stroke-width="5"/></svg><b>MOKAKELA</b><span>Kohtaus: ${title}</span><span>Otto: ${otto}</span></div>`;
+    tone(1500,.04,'square',.06);noise(.05,.2,5000);await pz(1200);
+    f.innerHTML=`<div class="scn">${html}<p class="fcap">${cap}</p></div><div class="fbar"><button id="poikki" class="big">POIKKI!</button><button id="fx">Sulje</button></div>`;
+    $('#fx').onclick=()=>{filmTok++;f.style.display='none';f.innerHTML='';lgMore()};
+    await new Promise(r=>{const t=setTimeout(r,ms);$('#poikki').onclick=()=>{clearTimeout(t);cuts++;if(cuts===5)trophy('ohjaaja');noise(.06,.2,5000);r()}});
+    if(!alive())throw new Error('abort');
+  };
+  try{
+    await scene(7,'Itsetuho','<div class="sdes"><b>KRIITTINEN JÄRJESTELMÄVIKA</b><i>10</i></div>','Sweepy: ”Kymmenen… yhdeksän… mikä tuli yhdeksän jälkeen?”');
+    await scene(3,'Sweepy saapuu',`<div class="strip"><span class="trip">${bot()}</span><i class="cable"></i></div>`,'Sweepy kompastuu USB-kaapeliin. ”Tämä leikataan pois, eikö?”');
+    await scene(12,'Antonin kosto',`<img class="kph" src="${KA}" alt="Anton aurinkolaseissa">`,'Anton: ”Luulitteko… öö… että kosto… mikä se repliikki oli? REPLIIKKI!”');
+    await scene(2,'Purjehdus',`<div class="sgull"><span class="fly">${GULL}</span></div>`,'Lokki varastaa kameran. Kuvaaja: ”Hei! Se on vuokrakamera!”');
+    await scene(9,'Hermomyrkky',`<div class="sone">${plane()}</div>`,'Pakkanen kieltäytyy juomasta rekvisiittavettä: ”Onko se tislattua? Sitten en.”');
+    await scene(23,'Kissa puussa',`<div class="sone">${dressed('vpk')()}</div>`,'Julius: ”Tikkaat ovat liian lyhyet.” Kissa laskeutui itse ja lähti kotiin.');
+    await scene(4,'Lampaiden laskenta',`<div class="strip"><span class="walk">${T.sheep}</span></div>`,'Vilho: ”Lampaita oli yksitoista. Nyt niitä on kymmenen.”');
+    await scene(31,'Rauhansopimus',`<div class="sone">${dressed('kosto')()}${dressed('moka')()}</div>`,'Sweepy ja Anton yrittävät olla nauramatta. Otto 32 oli sama.');
+    f.innerHTML=`<div class="scn"><h2>Kiitos kaikille</h2><p class="fcap">Yhtään Sweepyä ei vahingoitettu tämän ohjelman teossa. Lokki sai pitää kameran.</p></div><div class="fbar"><button id="fx" class="big">Sulje</button></div>`;
+    trophy('moka');yay();$('#fx').onclick=()=>{filmTok++;f.style.display='none';f.innerHTML='';lgMore()};$('#fx').focus();
+  }catch(e){if(e.message!=='abort')console.error(e)}
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#film').style.display==='grid'){filmTok++;$('#film').style.display='none';$('#film').innerHTML='';lgMore()}});
+function mokaGate(){
+  if(mokaOpen()){blip();moka();return}
+  lgOpen('???',`<div class="c">${LOCK.replace('<svg','<svg style="width:70px;height:70px"')}</div><p>Tämä aukeaa, kun tällä koneella on pelattu loppuun <b>kaikki</b>: tavallinen versio, salaiset erikoisversiot, Antonin kosto ja Antonin vastaisku.</p><div class="row"><button id="gn" class="big">Sulje</button></div>`);
+  errSnd();$('#gn').onclick=lgClose;
+}
+
+/* ---------- Jäynäsota, osa 3: a teaser card after vastaisku; the premiere date comes from ilmoitustaulu.json ("osa3": "1.3.2027") ---------- */
+let osa3D=null;
+const parseFi=s=>{const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(s||'').trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const fiD=d=>`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+const o3Txt=()=>{if(!osa3D)return 'Tulossa · ensi-ilta julkistetaan pian';const t=NOW(),d=Math.round((osa3D-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  return d>0?`Ensi-ilta ${fiD(osa3D)} · vielä ${d} ${d===1?'päivä':'päivää'}`:`Ensi-ilta oli ${fiD(osa3D)}. Anton myöhästyi.`};
+const FILMIC='<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="20" width="48" height="32" rx="3" fill="#222" stroke="#ffd23f" stroke-width="2"/><path d="M6 20l46-10 2 8-46 10z" fill="#222" stroke="#ffd23f" stroke-width="2"/><path d="M16 17l5-6M28 14l5-6M40 12l5-6" stroke="#ffd23f" stroke-width="3"/><text x="30" y="43" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ffd23f">3</text></svg>';
+function upOsa3(){const s=document.getElementById('o3s');if(s)s.textContent=o3Txt()}
+async function osa3Gate(){
+  const id=runId;
+  lgOpen('Jäynäsota, osa 3','<div class="teas" id="teas"></div><div class="row"><button id="gn" class="big">Sulje</button></div>');
+  let open=true;$('#gn').onclick=()=>{open=false;lgClose()};
+  const L=['Postituslista luuli, että jäynäsota oli ohi.','Rauhansopimus allekirjoitettiin.','Kukaan ei lukenut pientä präntättyä.','Toivo osti moottoriveneen.','Pakkanen lakkasi luottamasta ilmaan.','Ja Anton…','…Anton on ollut hiljaa.','Liian hiljaa.'];
+  tone(55,2,'sawtooth',.05);
+  for(const l of L){if(!open||id!==runId)return;$('#teas').insertAdjacentHTML('beforeend',`<p>${l}</p>`);tone(220,.15,'triangle',.04);await pause(calm?300:1100)}
+  if(!open||id!==runId)return;
+  $('#teas').insertAdjacentHTML('beforeend',`<h2>JÄYNÄSOTA, OSA 3</h2><p class="small">${esc(o3Txt())}</p>`);tone(110,1.2,'sawtooth',.06);
+}
+
+/* ---------- daily glitch: once per launch, one small harmless thing happens on the login screen only ---------- */
+let glitchDone=false;
+const SAUSAGE=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="24"><path d="M6 12q0-8 14-8t14 8-14 8-14-8z" fill="#b5523b" stroke="#5a2014" stroke-width="2"/><path d="M12 9q8-3 16 0" stroke="#e8a07a" stroke-width="2" fill="none"/></svg>')}") 6 12, auto`;
+function dayGlitch(){
+  if(glitchDone)return;glitchDone=true;
+  const L=$('#login'),on=()=>L.style.display==='grid';
+  const G={
+    makkara(){L.style.cursor=SAUSAGE;setTimeout(()=>L.style.cursor='',12000)},
+    nimet(){const bs=$$('#lgin [data-n]');const keep=bs.map(b=>b.lastChild.textContent);bs.forEach(b=>{const t=b.lastChild;t.textContent=[...t.textContent].sort(()=>Math.random()-.5).join('')});setTimeout(()=>bs.forEach((b,i)=>{if(b.isConnected)b.lastChild.textContent=keep[i]}),8000)},
+    otsikko(){const h=$('#lgin h1');if(!h)return;const o=h.textContent;h.textContent='Kuka minä olen?';const p=h.nextElementSibling,po=p&&p.textContent;if(p)p.textContent='Sweepy pohtii olemassaoloaan. Hetkinen.';setTimeout(()=>{if(h.isConnected){h.textContent=o;if(p)p.textContent=po}},7000)},
+    vasynyt(){const b=pick($$('#lgin [data-n]'));if(!b)return;b.classList.add('droop');b.title='Tämä painike on väsynyt.';const up=()=>{b.classList.remove('droop');b.title=''};b.addEventListener('pointerenter',up,{once:true});setTimeout(up,20000)},
+    kurkkaus(){const d=document.createElement('div');d.className='peek';d.innerHTML=bot();L.append(d);setTimeout(()=>d.remove(),4200)},
+    lokki(){const d=document.createElement('div');d.className='gwalk';d.innerHTML=GULL;L.append(d);setTimeout(()=>d.remove(),9000)},
+    kello(){let t=new Date(),k=0;const iv=setInterval(()=>{const l=document.getElementById('lgc');if(!l||++k>40){clearInterval(iv);tick();return}t=new Date(t-60000);l.textContent=t.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'})},200)}
+  };
+  const keys=Object.keys(G).filter(k=>!calm||!['kurkkaus','lokki','kello'].includes(k));
+  setTimeout(()=>{if(on()&&$('#lgbox').style.display!=='flex')G[pick(keys)]()},rnd(1500,3500));
+}
+
+/* ---------- Sweepy's wardrobe: an accessory for every version that has earned a trophy; worn in the plain version ---------- */
+const PUKU=[['std','Kruunu'],['sail','Kapteeninlakki'],['tieto','Tohtorinhattu'],['vpk','Palokypärä'],['irl','Leprekaunin hattu'],['hm','Lentäjän lakki'],['kosto','Antonin aurinkolasit'],['joulu','Tonttulakki'],['uusi','Juhlahattu'],['moka','Ohjaajan baskeri']];
+const pukuOk=e=>TRO.some(t=>t[1]===e&&troph[t[0]]);
+const trStore=()=>{const s=JSON.stringify(troph);try{localStorage.setItem(TKEY,s)}catch(x){}if(NAT)trSave=trSave.then(()=>Promise.race([Neutralino.storage.setData(TKEY,s),pause(3000)])).catch(()=>{})};
+const sweepyNow=()=>troph._puku&&HAT[troph._puku]&&pukuOk(troph._puku)?dressed(troph._puku)():bot();
+function wardrobe(){
+  const got=PUKU.filter(([e])=>pukuOk(e)).length;
+  lgOpen('Sweepyn vaatekaappi',`<p>Jokaisesta versiosta, josta on ansaittu pokaali, Sweepy saa asusteen. Sweepy käyttää valitsemaasi asustetta tavallisessa versiossa. Avattu: <b>${got}/${PUKU.length}</b>.</p><div class="wgrid">${[['','Ei mitään']].concat(PUKU).map(([e,n])=>{const ok=!e||pukuOk(e);return `<button data-w="${e}" class="${(troph._puku||'')===e?'on':''}" ${ok?'':'disabled'}>${ok?(e?dressed(e)():bot()):LOCK}<span>${ok?n:'???'}</span><small>${ok?'':esc(edName[e]||'')}</small></button>`}).join('')}</div><div class="row"><button id="gn" class="big">Valmis</button></div>`,1);
+  $$('#lbb [data-w]').forEach(b=>b.onclick=()=>{troph._puku=b.dataset.w||undefined;if(!b.dataset.w)delete troph._puku;trStore();blip();wardrobe();const w=$('#wbt svg');if(w)w.outerHTML=sweepyNow()});
+  $('#gn').onclick=lgClose;
 }
 
 const EDS={
@@ -2580,6 +2794,16 @@ const EDS={
   {id:'jcert',n:'Kiltteystodistus',d:'Mitään ei poistettu, ja hän on virallisesti kiltti',m:.4,run:jcert}],
   presets:{'Pikkujoulu':['jlist','pukki','paketti','jcert'],'Koko joulu':'all'},def:'Koko joulu',intro:jouluIntro,go:'Avaa joulu',stH:'Joulun ohjelma',
   nope:['Joulua ei voi perua.','Tontut lukitsivat oven.','Pukki istuu sulkunapin päällä.'],ps:()=>'PS. Hyvää joulua! Lahjasi on se, että tietokone on kunnossa.'},
+ uusi:{app:'TurboClean 2027',tag:'Uudenvuoden versio',chip:'Uusivuosi',code:'u',mascot:dressed('uusi'),ptitle:'TurboClean 2027 — Vuodenvaihde',pname:'Uudenvuoden versio',
+  pdesc:'<p>Aukeaa uudenvuodenaattona 31.12. Sweepy pitää lupaukset puolestasi, ampuu raketit minne sattuu, valaa vahaa ja asentaa vuoden 2027 kolme kertaa. Mitään ei oikeasti tapahdu.</p>',
+  stages:[
+  {id:'lupaus',n:'Lupaukset',d:'Sweepy pitää lupaukset puolestanne',m:.5,run:lupaus},
+  {id:'raketit',n:'Ilotulitus',d:'Raketit lentävät minne sattuu',m:.4,run:raketit},
+  {id:'tina',n:'Valanta',d:'Vahasta ennustetaan vuosi 2027',m:.4,run:tina},
+  {id:'kello',n:'Keskiyö',d:'Vuosi 2027 asennetaan. Kolmesti.',m:.4,run:kello},
+  {id:'ucert',n:'Todistus',d:'Mitään ei poistettu, ja vuosi on vaihtunut',m:.4,run:ucert}],
+  presets:{'Pikavuosi':['raketit','kello','ucert'],'Koko vuodenvaihde':'all'},def:'Koko vuodenvaihde',intro:uusiIntro,go:'Asenna 2027',stH:'Vuodenvaihteen ohjelma',
+  nope:['Vuotta ei voi perua.','Kello on jo lyönyt.','Sweepy piilotti kalenterin.'],ps:()=>'PS. Hyvää uutta vuotta 2027! Tietokone on edelleen kunnossa.'},
  vasta:{app:'ANTONIN VASTAISKU',tag:'Jäynäsota, osa 2',chip:'Antonin vastaisku',code:'a',mascot:dressed('kosto'),ptitle:'Antonin vastaisku — Antonin salainen bunkkeri',pname:'Antonin vastaisku',
   pdesc:'<p>Aukeaa, kun kaikki pokaalit on kerätty. Anton iskee takaisin: arkisto, pullojuhla, pizzalasku, vaalit, väistöliike, palkintogaala ja rauhansopimus.</p>',
   stages:[
@@ -2719,7 +2943,7 @@ function setup(pre){
   let prankster=pre?.from??saved.from??'Anton';
   const m=saved['m_'+ED]||masks[ED];
   const chipRow=(id,sel,extra)=>`<div class="chips" id="${id}">${[...GROUP,...(extra?['Joku muu']:[])].map(n=>`<button type="button" data-n="${n}" class="${n===sel?'sel':''}" aria-pressed="${n===sel}">${n}</button>`).join('')}</div>`;
-  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen())&&(k!=='joulu'||ED==='joulu'||jouluOpen())&&(k!=='vasta'||ED==='vasta'||vastaOpen()));
+  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen())&&(k!=='joulu'||ED==='joulu'||jouluOpen())&&(k!=='uusi'||ED==='uusi'||uusiOpen())&&(k!=='vasta'||ED==='vasta'||vastaOpen()));
   win(E.ptitle,`<div id="pnl"></div>`+hero(E.pname,E.pdesc,'h1')+`
   <label>Versio</label><div class="chips" id="edc">${eds.map(k=>`<button type="button" data-e="${k}" class="${k===ED?'sel':''}" aria-pressed="${k===ED}">${EDS[k].chip}</button>`).join('')}</div>
   <label>Kuka jäynätään?</label>${chipRow('vic',custom?'Joku muu':victim,1)}
@@ -2811,13 +3035,16 @@ function login(){
   <div id="ilmo" hidden></div><div class="ksec"><button id="kbt" class="${kostoOpen()?'open':''}">${kostoOpen()?`<img src="${KA}" alt="">`:LOCK}<span class="kt">${kostoOpen()?'ANTONIN KOSTO':'Salaisin versio'}</span>${seals()}<small>${kostoOpen()?'Kaikki sinetit kerätty. Kosto odottaa.':`Lukittu · ${KNEED.filter(([e])=>played[e]).length}/${KNEED.length} sinettiä`}</small></button></div>`;
   const jo=jouluOpen(),vo=vastaOpen(),dd=xmasDays();
   $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow"><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?(xmasOver()?'Jouluversio':'Hyvää joulua!'):'Joulukuusi'}</b><span>${jo?(xmasOver()?'Pelattavissa ympäri vuoden.':'Jouluversio on auki.'):`Avautuu jouluaattona 24.12. · vielä ${dd} ${dd===1?'päivä':'päivää'}`}</span></button><button id="tbt">${CUP}<b>Pokaalikaappi</b><span>${trGot()}/${TREQ.length} pokaalia</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?'ANTONIN VASTAISKU':'???'}</b><span>${vo?'Kaikki pokaalit kerätty. Anton odottaa.':'Lukittu · aukeaa, kun kaikki pokaalit on kerätty'}</span></button></div>`);
+  const uo=uusiOpen(),ud=newyDays(),mo=mokaOpen(),CLAP=FILMIC.replace(/<text[\s\S]*<\/text>/,'');
+  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow x2"><button id="ubt" class="${uo?'open':''}">${ROCKET(uo)}<b>${uo?'Hyvää uutta vuotta!':'Uusivuosi'}</b><span>${uo?'Uudenvuoden versio on auki.':`Avautuu uudenvuodenaattona 31.12. · vielä ${ud} ${ud===1?'päivä':'päivää'}`}</span></button><button id="wbt">${sweepyNow()}<b>Sweepyn vaatekaappi</b><span>${PUKU.filter(([e])=>pukuOk(e)).length}/${PUKU.length} asustetta</span></button><button id="mbt" class="${mo?'open':''}">${mo?CLAP:LOCK}<b>${mo?'Mokakela':'???'}</b><span>${mo?'Kaikki on pelattu. Katso, mikä meni pieleen.':'Lukittu · aukeaa, kun kaikki on pelattu'}</span></button>${played.vasta?`<button id="obt">${FILMIC}<b>JÄYNÄSOTA, OSA 3</b><span id="o3s">${o3Txt()}</span></button>`:''}</div>`);
   $('#jbt').onclick=()=>{fs();blip();jouluGate()};$('#tbt').onclick=()=>{blip();cabinet()};$('#vbt').onclick=()=>{fs();blip();vastaGate()};
+  $('#ubt').onclick=()=>{fs();blip();uusiGate()};$('#wbt').onclick=()=>{blip();wardrobe()};$('#mbt').onclick=mokaGate;if($('#obt'))$('#obt').onclick=()=>{blip();osa3Gate()};
   loadBoard();
   $('#login').style.display='grid';
   $$('#lgin [data-n]').forEach(b=>b.onclick=()=>{fs();who=b.dataset.n;from='Anton';joke='';const e='std';setEd(e);masks[e]=maskOf(e,presetIds(e,EDS[e].login||'all'));runPrank()});
   $$('#lgin [data-s]').forEach(b=>b.onclick=()=>{fs();blip();const s=SECRET[b.dataset.s];s.e==='hm'?planeGate():secretGate(s)});
   $('#kbt').onclick=()=>{fs();blip();kostoGate()};
-  $('#login').scrollTop=0;lgMore();setTimeout(lgMore,700);
+  $('#login').scrollTop=0;lgMore();setTimeout(lgMore,700);dayGlitch();
 }
 /* on short screens the new tiles are below the fold: a small pill points to them until the user scrolls */
 function lgMore(){const l=$('#login');$('#lgmore').hidden=!(l.style.display==='grid'&&l.scrollHeight>l.clientHeight+60&&l.scrollTop<80)}
@@ -2875,7 +3102,7 @@ addEventListener('keydown',e=>{if($('#login').style.display!=='grid')return;cons
   else if((e.ctrlKey||e.metaKey)&&e.shiftKey&&k==='x'&&NAT){e.preventDefault();quit()}});
 /* login screen: recent typing, checked against the stored key */
 const kH=(s,k=0)=>{let a=0xdeadbeef^k,b=0x41c6ce57^k;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
-const KZ=[5819599566954457,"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"];let kB='';
+const KZ=[5819599566954457,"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"];let kB='';
 addEventListener('keydown',e=>{if($('#login').style.display!=='grid'||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   kB=(kB+e.key.toLowerCase()).slice(-40);
   for(let i=0;i+8<=kB.length;i++){const w=kB.slice(i);if(kH(w,7)!==KZ[0])continue;kB='';

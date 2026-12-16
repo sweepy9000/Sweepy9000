@@ -11,11 +11,14 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
   `storage.getData`/`storage.setData` are there for the saved progress (key `turboclean-progress`) that unlocks the
   Antonin kosto easter egg. Keep that key and its format so friends' saved progress survives updates.
   Trophies (version 5) use the key `turboclean-pokaalit` the same way; keep it too. The trophy ids in `TRO` are stored, so don't rename them.
+  The same object also holds `_puku`, Sweepy's chosen accessory.
   `app.killProcess` is there because `app.exit` can leave the program running on Windows; `quit()` uses it
   only on Windows and only after an update file has been fully written. It ends this program's own process, nothing else.
 - Photos or videos of other people (like the party footage `GG` in Antonin vastaisku) go in only pixelated so
   bystanders can't be recognised, without their sound track and with metadata stripped.
-- The root `ilmoitustaulu.json` is the notice board shown on the login screen (`{"viestit":[{"pvm","teksti"}]}`).
+- The login screen's daily glitch (`dayGlitch`) stays inside the login screen: never the real cursor outside the window,
+  other programs or files.
+- The root `ilmoitustaulu.json` is the notice board shown on the login screen (`{"osa3":"d.m.yyyy","viestit":[{"pvm","teksti"}]}`).
   It is read as plain text, never as HTML. Messages must not spoil the prank.
 - Every release needs a higher `version` in `lahde/app/neutralino.config.json`. Keep `const VERS` in index.html in step (release.sh checks).
 - Stage code waits with `wait()`, which rejects once the run has ended. Don't use `pause()` or `tapOr()` alone at the end of a
