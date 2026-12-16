@@ -14,6 +14,8 @@ VER=$(python3 -c "import json;print(json.load(open('$APP/neutralino.config.json'
 URL=$(grep -o "const UPD_URL='[^']*'" "$APP/resources/index.html" | cut -d"'" -f2)
 case "$URL" in *__*) echo "UPD_URL is not set in index.html"; exit 1;; esac
 BASE="${URL%/manifest.json}"
+SHOWN=$(echo "$VER" | cut -d. -f2-3)
+grep -q "const VERS='$SHOWN'" "$APP/resources/index.html" || { echo "Set const VERS='$SHOWN' in index.html (the version shown on screen)"; exit 1; }
 echo "Version $VER  ->  $BASE"
 
 cd "$APP"; rm -rf dist; "$NEU" build --release >/dev/null

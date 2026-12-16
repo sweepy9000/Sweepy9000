@@ -16,6 +16,7 @@ jonka asennetut ohjelmat hakevat avautuessaan.
 1. Tee muutos `app/resources/index.html`-tiedostoon.
 2. Nosta `version` tiedostossa `app/neutralino.config.json` (esim. 9000.3.0 → 9000.3.1).
    Ilman korotusta asennetut ohjelmat eivät päivity.
+   Päivitä samalla ruudulla näkyvä versio `const VERS` index.html:ssä (9000.6.1 → '6.1'); release.sh tarkistaa sen.
 3. Testaa: `node testit/pelaa.js /tmp/t web std Vilho` (ja muita versioita).
 4. `./release.sh --push` – rakentaa kaiken, tekee zipit `downloads/`-kansioon ja vie
    päivityksen sekä tämän lähdekoodin GitHubiin.

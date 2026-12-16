@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TurboClean 9000</title>
-<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 5.0): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
+<meta name="claude:search" content="Harmiton suomenkielinen jäynäsivu kaveriporukalle (versio 6.1): feikki retro-puhdistusohjelma TurboClean 9000 ja omat versiot purjehtijalle, kaikkitietäjälle, VPK-palomiehelle, Irlannin ystävälle ja lentokoneiden ystävälle, piilotettuina kirjautumisruudun salaisiin ruutuihin. Uutta: evästebannerit, ikuinen päivitys, kalastus, muokkaussota, kissa puussa, lampaiden laskenta, linnan kummitus, turbulenssi ja kadonneet matkatavarat. Kun kaikki versiot on pelattu, sinetit avaavat salaisen easter eggin, jossa kaverit kostavat jäynien tekijälle trailerilla, etsintäkuulutuksella, bossitaistelulla ja tuomiolla. A harmless Finnish-language prank page styled like a 90s shareware desktop with a robot vacuum mascot.">
 <style>
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify.woff2) format("woff2");font-weight:400 700}
 @font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2")}
@@ -366,6 +366,8 @@ html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:
 .vhs .sub{position:absolute;left:4px;right:4px;bottom:6px;margin:0;color:#fff;background:#000b;font:15px/1.15 VT323,monospace;text-align:center;padding:2px 4px}.vhs .sub:empty{display:none}
 .ballot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.ballot label{display:flex;gap:6px;align-items:center;padding:6px 8px;border:2px solid #0003;background:#fff8;cursor:pointer}
 .sea.night #bob{width:84px;height:84px}.sea.night #bob img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #2ec4b6;box-shadow:0 0 14px #2ec4b6}
+#lgmore{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:27;font:15px "Pixelify Sans",sans-serif;color:#1d2b2a;background:#fff6c8;border:2px solid #0003;border-radius:999px;padding:7px 16px;box-shadow:0 4px 14px #0005;cursor:pointer;animation:lgb 1.8s ease-in-out infinite}
+@keyframes lgb{50%{transform:translate(-50%,-4px)}}@media(prefers-reduced-motion:reduce){#lgmore{animation:none}}
 .xrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:700px){.xrow{grid-template-columns:1fr}}
 .xrow>button{display:grid;justify-items:center;align-content:start;gap:6px;padding:12px 10px;min-height:0;background:#00000030;color:#fff;box-shadow:none;border:2px dashed #ffffff60;border-radius:14px;font-size:13px;line-height:1.3;font-weight:400;transition:background .15s,transform .15s}
@@ -521,7 +523,7 @@ html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:
 <div id="crash"></div>
 <div id="os" class="full"><div class="in" id="osin"></div></div>
 <div id="reveal" class="full"><div class="in" id="rin"></div></div>
-<div id="login" class="full"><div class="in" id="lgin"></div></div>
+<div id="login" class="full"><div class="in" id="lgin"></div><button id="lgmore" hidden>▼ Joulukuusi, pokaalit ja muuta alempana</button></div>
 <div id="lgveil"></div>
 <div class="win" id="lgbox" role="alertdialog" aria-labelledby="lbt"><div class="title"><span id="lbt"></span><div class="x" aria-hidden="true">×</div></div><div class="body" id="lbb"></div></div>
 <div id="redv"></div><div id="smoke"></div><div id="alarm"></div><div id="destruct" class="full"><div class="in" id="dsin"></div></div><div id="dead"><div>Ei signaalia</div></div><div id="cracks"></div><div id="flash"></div>
@@ -568,8 +570,10 @@ const notify=(t,c)=>nat(()=>Neutralino.os.showNotification(t,c,'WARNING'));
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)};
 
 /* ---------- run control ---------- */
+const VERS='6.1'; /* shown on screen; release.sh checks it matches neutralino.config.json */
 let runId=0,running=false,stats={},cleans=[];
-const wait=ms=>{const id=runId;return new Promise((r,j)=>setTimeout(()=>id===runId?r():j(new Error('abort')),ms*SP))};
+/* stage timer: rejects once the run has ended (also when it is called after Ctrl+Shift+X), so an aborted stage never carries on */
+const wait=ms=>{const id=runId;return new Promise((r,j)=>{if(!running)return j(new Error('abort'));setTimeout(()=>id===runId&&running?r():j(new Error('abort')),ms*SP)})};
 const tap=el=>new Promise(r=>el.addEventListener('click',r,{once:true}));
 const onClean=f=>cleans.push(f);
 const clean=()=>{cleans.splice(0).forEach(f=>{try{f()}catch(e){}})};
@@ -1273,7 +1277,7 @@ async function glide(cur,from,to,ms){const n=calm?1:Math.max(1,Math.round(ms/30)
 /* 2.0 opening splash */
 async function splash(){
   const s=$('#splash'),K=ED==='kosto',E=EDS[K?'std':ED];if(K)disguise(1);
-  s.innerHTML=`<div class="in">${K?bot():M()}<h1>${E.app}</h1><p class="sv">versio 5.0 · ${E.tag}</p><div class="sbar"><i id="sbi"></i></div></div>`;
+  s.innerHTML=`<div class="in">${K?bot():M()}<h1>${E.app}</h1><p class="sv">versio ${VERS} · ${E.tag}</p><div class="sbar"><i id="sbi"></i></div></div>`;
   s.style.display='grid';tone(392,.15,'triangle',.05);tone(523,.15,'triangle',.05,.15);tone(784,.35,'triangle',.05,.3);
   $('#sbi').animate([{width:'0%'},{width:'100%'}],{duration:2300*SP,fill:'forwards',easing:'ease-in-out'});
   await wait(2500);s.style.display='none';
@@ -2346,7 +2350,7 @@ async function pullot(){
   const R=['Poisto epäonnistui: Anton on videon ainoa ylläpitäjä.','Video on varmuuskopioitu 47 pilveen.','Poistettu. Anton palautti sen. Hän katsoi sen samalla kahdesti.'];
   $('#nx').onclick=()=>{stats.stops++;errSnd();$('#nt').textContent=R[k++%R.length]};
   $('#rw').onclick=()=>{again=true;tone(900,.06,'square',.04);tone(600,.06,'square',.04,.07)};
-  if(calm){show(36);$('#sub').textContent='Pysäytyskuva: liike on vähennetty. Pullot ovat silti paikalla.';await wait(5000);return}
+  if(calm){show(36);$('#sub').textContent='Pysäytyskuva: liike on vähennetty. Pullot ovat silti paikalla.';$('#rw').onclick=()=>{if(++plays>=3)trophy('pullo');tone(900,.06,'square',.04)};await wait(6000);return}
   const t0=Date.now(),id=runId;
   while(id===runId){
     show(i);if(i%5===0){tone(55,.14,'sine',.11);if(i%10===5)noise(.05,.04,6000)}
@@ -2384,7 +2388,7 @@ async function gaala(){
 let boardMsgs=null,boardTried=false;
 function showBoard(){
   const b=document.getElementById('ilmo');if(!b||!boardMsgs||!boardMsgs.length)return;
-  b.innerHTML=`<h3>Postituslistan ilmoitustaulu</h3>${boardMsgs.slice(0,3).map(m=>`<p>${m.pvm?`<small>${esc(m.pvm)}</small>`:''}${esc(m.teksti)}</p>`).join('')}`;b.hidden=false;
+  b.innerHTML=`<h3>Postituslistan ilmoitustaulu</h3>${boardMsgs.slice(0,3).map(m=>`<p>${m.pvm?`<small>${esc(m.pvm)}</small>`:''}${esc(m.teksti)}</p>`).join('')}`;b.hidden=false;lgMore();
 }
 async function loadBoard(){
   if(boardTried){showBoard();return}boardTried=true;
@@ -2428,8 +2432,8 @@ async function vastaGate(){
 }
 
 const EDS={
- std:{app:'TurboClean 9000',tag:'Täysi puhdistus',chip:'Tavallinen',code:'s',ptitle:'Jäynän ohjauspaneeli · Postituslistaversio 5.0',pname:'TurboClean 9000',
-  pdesc:'<p>Feikki ”tietokoneen puhdistusohjelma”, joka raahaa kaverin läpi jopa 22 vaiheen hölynpölyä, meemejä ja pelkoa. Mitään oikeaa ei tapahdu: tiedostoihin ei kosketa, kameraa ei käytetä eikä mitään asenneta.</p><p class="small">Postituslistaversio 5.0 · tehnyt Anton</p>',
+ std:{app:'TurboClean 9000',tag:'Täysi puhdistus',chip:'Tavallinen',code:'s',ptitle:'Jäynän ohjauspaneeli · Postituslistaversio '+VERS,pname:'TurboClean 9000',
+  pdesc:'<p>Feikki ”tietokoneen puhdistusohjelma”, joka raahaa kaverin läpi jopa 22 vaiheen hölynpölyä, meemejä ja pelkoa. Mitään oikeaa ei tapahdu: tiedostoihin ei kosketa, kameraa ei käytetä eikä mitään asenneta.</p><p class="small">Postituslistaversio '+VERS+' · tehnyt Anton</p>',
   stages:[
   {id:'install',n:'Feikkiasennus',d:'Sopimus, jonka rasti poistuu itsestään, ja lisäosat, joita ei saa pois',m:1,run:install},
   {id:'scan',n:'Skannaus',d:'Absurdeja ongelmia, jumissa 99 %:ssa ja sitten takaisin 42 %:iin',m:.7,run:scan},
@@ -2610,7 +2614,8 @@ async function runPrank(){
   try{
     await splash();
     await EDS[ED].intro();
-    for(const s of stagesOf(ED)){if(!(masks[ED]&bit(s.id)))continue;if(s.ptr&&!fine)continue;await s.run();clean();}
+    for(const s of stagesOf(ED)){if(id!==runId)throw new Error('abort');if(!(masks[ED]&bit(s.id)))continue;if(s.ptr&&!fine)continue;await s.run();clean();}
+    if(id!==runId)throw new Error('abort');
     if(id===runId)reveal();
   }catch(e){if(e.message!=='abort'){console.error(e);if(id===runId)reveal()}}
 }
@@ -2812,7 +2817,12 @@ function login(){
   $$('#lgin [data-n]').forEach(b=>b.onclick=()=>{fs();who=b.dataset.n;from='Anton';joke='';const e='std';setEd(e);masks[e]=maskOf(e,presetIds(e,EDS[e].login||'all'));runPrank()});
   $$('#lgin [data-s]').forEach(b=>b.onclick=()=>{fs();blip();const s=SECRET[b.dataset.s];s.e==='hm'?planeGate():secretGate(s)});
   $('#kbt').onclick=()=>{fs();blip();kostoGate()};
+  $('#login').scrollTop=0;lgMore();setTimeout(lgMore,700);
 }
+/* on short screens the new tiles are below the fold: a small pill points to them until the user scrolls */
+function lgMore(){const l=$('#login');$('#lgmore').hidden=!(l.style.display==='grid'&&l.scrollHeight>l.clientHeight+60&&l.scrollTop<80)}
+$('#login').addEventListener('scroll',lgMore,{passive:true});addEventListener('resize',lgMore);
+$('#lgmore').onclick=()=>{blip();$('.xrow').scrollIntoView({behavior:calm?'auto':'smooth',block:'end'})};
 const GATE=[
  ['Erikoisversio','Haluatko varmasti avata tämän siivousohjelman erikoisversion?'],
  ['Erikoisversio','Ihan varmasti?'],
@@ -2886,6 +2896,7 @@ let updWrite=null;
 async function quit(){
   if(!NAT)return;
   if(updWrite)await within(updWrite.catch(()=>{}),20000);
+  await within(trSave.catch(()=>{}),3000);
   if(OSK==='Windows'){try{await within(Neutralino.app.killProcess(),1500)}catch(e){}}
   try{Neutralino.app.exit()}catch(e){}
 }
