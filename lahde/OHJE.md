@@ -88,9 +88,27 @@ Kaverit avaavat linkin ja lisäävät sen kotivalikkoon:
 - Android: Chrome → valikko (⋮) → Lisää aloitusnäyttöön
 
 Valmis linkki suoraan tiettyyn versioon: `puhelin/#nimi--koodi--lähettäjä`, esimerkiksi `#joel--s`.
-Koodit ovat samat kuin tietokoneversiossa (s, p, t, v, i, h, k).
+Koodit ovat samat kuin tietokoneversiossa (s, p, t, v, i, h, k, ja bonukset j = joulu, u = uusivuosi, a = vastaisku).
 
 Sinetit tallentuvat puhelimen selaimeen, joten jokainen puhelin kerää omansa.
 
+### Sweepy Pocket 2.0
+
+Puhelimessa on nyt samat jutut kuin tietokoneversiossa, mutta puhelimen tapaan:
+- **Pokaalit**: 21 pakollista ja 11 bonusta, omat puhelinvihjeet (esim. ravista, napauta, puhalla).
+  Ne tallentuvat avaimeen `sweepy-pocket-pokaalit`. Pokaalikaappi on kirjautumisruudun Bonusta-rivillä.
+- **TonttuPocket** (joulu) aukeaa 24.12.: joulukalenteri, pukki savupiipussa, tontun kiltteyschat ja
+  lahjapaketti, jonka saa ravistettua auki. Kuusessa syttyy pallo joka joulukuun päivä. Pysyy auki joulun jälkeenkin.
+- **Pocket 2027** (uusivuosi) aukeaa 31.12.: lupaus ryhmächattiin, raketit taivaalle napauttamalla,
+  valanta ravistamalla ja lukitusnäytön keskiyö.
+- **Antonin vastaisku** aukeaa, kun kaikki 21 pakollista pokaalia on kerätty. Pullojuhla näkyy tarinana
+  (pikselöity, ei ääntä), vaalit ovat ryhmäkysely ja Anton väistelee napautuksia.
+- **Mokakela** aukeaa, kun kosto ja vastaisku on pelattu. **Jäynäsota, osa 3** -kortti näkyy vastaiskun jälkeen,
+  ja ensi-ilta tulee `ilmoitustaulu.json`in kentästä `osa3`.
+- **Ilmoitustaulu**, **päivän häiriö** ja **Sweepyn vaatekaappi** toimivat kuten tietokoneella.
+- Itsetuhon laskuri on 3 sekuntia, kun puhelimella on jo pelattu jotain.
+- Kehittäjän avain toimii myös puhelimessa: kirjoita salalause Hermomyrkky-version salasanakenttään.
+
 Testaus: `python3 -m http.server` repon juuressa ja sitten esimerkiksi
 `node lahde/testit/pelaa-puhelin.js http://127.0.0.1:8000/puhelin/ secret:sail kuvakansio`.
+Bonusversiot: `joulu:Joel`, `uusi:Joel` ja `vasta:Joel` (kello ja pokaalit asetetaan valmiiksi).

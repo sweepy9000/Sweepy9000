@@ -28,5 +28,6 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
 - Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.
 - `puhelin/` is the phone spin-off Sweepy Pocket: a single-file web app served by GitHub Pages, no service worker,
   so a push is live at once. It uses no real camera, contacts or messages; everything there is fake. Its saved
-  progress is in localStorage under `sweepy-pocket-progress`. Leaving it is always possible (browser back, Esc,
-  three taps on the status-bar clock). Test it with `node lahde/testit/pelaa-puhelin.js URL TAPA`.
+  progress is in localStorage under `sweepy-pocket-progress`. Its trophies (and `_puku`) are under `sweepy-pocket-pokaalit`; keep both keys
+  and the trophy ids. Leaving it is always possible (browser back, Esc,
+  three taps on the status-bar clock, counted even when an overlay covers it). Test it with `node lahde/testit/pelaa-puhelin.js URL TAPA`.
