@@ -39,6 +39,7 @@ while(Date.now()-t0<150000&&!['passi','oma','peli','kortit','pet'].includes(FEAT
    if(await vis('#sx .sxegg button:not([disabled])')){await p.click('#sx .sxegg button:not([disabled]) >> nth=0');continue}
    if(await vis('#sxing')&&await p.evaluate(()=>document.querySelectorAll('#sxing .on').length<4)){for(const i of [0,1,2,5])await p.click(`#sxing [data-i="${i}"]`);continue}
    if(await vis('#sxa')){const v=await p.evaluate(()=>parseFloat(document.querySelector('#sxv').textContent));if(await vis('#sxs')&&v>=86){await p.click('#sxs')}else await p.click('#sxa');continue}
+   if(await vis('#sxpk')){await p.click('#sxpk');continue}
    if(await vis('.sxsus .unk')){await p.click('.sxsus .unk');continue}
    if(await vis('.sxsus button:not([disabled])')){await p.click('.sxsus button:not([disabled]) >> nth=0');continue}
    if(await vis('#sxco button')){await p.click('#sxco button >> nth=0');continue}

@@ -92,3 +92,9 @@
 @keyframes sxconf{to{transform:translateY(110vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){#sx .sxcand .lit .fl,#sx .o3conf i{animation:none}#sx .o3conf{display:none}}
 #sx .sxfld.o3f{background:linear-gradient(#6a4a22,#2a1a08)}
+#sx .o3gg svg{display:inline-block;width:34px;margin:0 3px}
+#sx .o3club{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:64px;max-width:420px;margin:10px auto;padding:10px;border-radius:14px;background:#ffffff10;position:relative}
+#sx .o3club i{display:block;width:18px;animation:sxpop .25s ease-out}#sx .o3club svg{width:100%;height:auto}
+#sx .o3club[data-more]::after{content:attr(data-more);align-self:center;font-weight:700;color:#ffd23f;margin-left:6px}
+@keyframes sxpop{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){#sx .o3club i{animation:none}}

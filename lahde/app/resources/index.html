@@ -628,6 +628,12 @@ html.uusi .msg.s{background:light-dark(#fff6d8,#3a3020)}html.uusi .warn{color:#b
 @keyframes sxconf{to{transform:translateY(110vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){#sx .sxcand .lit .fl,#sx .o3conf i{animation:none}#sx .o3conf{display:none}}
 #sx .sxfld.o3f{background:linear-gradient(#6a4a22,#2a1a08)}
+#sx .o3gg svg{display:inline-block;width:34px;margin:0 3px}
+#sx .o3club{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:64px;max-width:420px;margin:10px auto;padding:10px;border-radius:14px;background:#ffffff10;position:relative}
+#sx .o3club i{display:block;width:18px;animation:sxpop .25s ease-out}#sx .o3club svg{width:100%;height:auto}
+#sx .o3club[data-more]::after{content:attr(data-more);align-self:center;font-weight:700;color:#ffd23f;margin-left:6px}
+@keyframes sxpop{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){#sx .o3club i{animation:none}}
 /*SX-CSS-END*/
 </style>
 </head>
@@ -706,7 +712,7 @@ const notify=(t,c)=>nat(()=>Neutralino.os.showNotification(t,c,'WARNING'));
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)};
 
 /* ---------- run control ---------- */
-const VERS='8.0'; /* shown on screen; release.sh checks it matches neutralino.config.json */
+const VERS='8.1'; /* shown on screen; release.sh checks it matches neutralino.config.json */
 let runId=0,running=false,stats={},cleans=[];
 /* stage timer: rejects once the run has ended (also when it is called after Ctrl+Shift+X), so an aborted stage never carries on */
 const wait=ms=>{const id=runId;return new Promise((r,j)=>{if(!running)return j(new Error('abort'));setTimeout(()=>id===runId&&running?r():j(new Error('abort')),ms*SP)})};
@@ -3635,7 +3641,7 @@ function level(L){
 /* ===================== 7. Jäynäsota, osa 3: the surprise party. Opens on the premiere day (hosts decide) ===================== */
 const FLAME='<svg viewBox="0 0 20 30" class="fl"><path d="M10 2q8 10 6 18t-6 8q-8-2-6-10t6-16z" fill="#ff9a1f"/><path d="M10 12q4 6 3 10t-3 4q-4-1-3-5t3-9z" fill="#ffe27a"/></svg>';
 const CAKE='<svg viewBox="0 0 160 90"><rect x="14" y="40" width="132" height="44" rx="8" fill="#f6d6b0" stroke="#7a4a20" stroke-width="3"/><path d="M14 52q11 10 22 0t22 0 22 0 22 0 22 0 22 0" fill="none" stroke="#ff4fa3" stroke-width="7"/><rect x="26" y="18" width="108" height="26" rx="6" fill="#fff" stroke="#7a4a20" stroke-width="3"/><circle cx="44" cy="30" r="4" fill="#e63946"/><circle cx="80" cy="30" r="4" fill="#e63946"/><circle cx="116" cy="30" r="4" fill="#e63946"/></svg>';
-const SUS=[['Toivo','Toivo oli moottoriveneessä koko yön. Hän ei osaa vieläkään sammuttaa sitä.'],['Joel','Joel luennoi naapurille banaaneista kello 3. Naapuri vahvistaa. Itkien.'],['Julius','Julius oli paloharjoituksissa. Hän sammutti kaikki kynttilät, myös väärät.'],['Vilho','Vilho oli Irlannissa. Ainakin henkisesti. Sadetakki on yhä märkä.'],['Pakkanen','Pakkanen pidätti hengitystään koko yön. Ilma on hermomyrkkyä. Hänellä ei ollut aikaa jäynätä.'],['Anton','Anton ei tiedä juhlista mitään. Eihän? Hänellä on aurinkolasit sisällä. Epäilyttävää, mutta ei todiste.']];
+const SUS=[['Toivo','Toivo oli moottoriveneessä koko yön. Hän ei osaa vieläkään sammuttaa sitä.'],['Joel','Joel luennoi naapurille banaaneista kello 3. Naapuri vahvistaa. Itkien.'],['Julius','Julius oli paloharjoituksissa. Hän sammutti kaikki kynttilät, myös väärät.'],['Vilho','Vilho oli Irlannissa. Ainakin henkisesti. Sadetakki on yhä märkä.'],['Pakkanen','Pakkanen pidätti hengitystään koko yön. Ilma on hermomyrkkyä. Hänellä ei ollut aikaa jäynätä.'],['Anton','Anton oli klubilla ostamassa Grey Goosea. Pakkanen todistaa. Väsyneenä. Aurinkolasit sisällä ovat epäilyttävät, mutta eivät todiste.']];
 const AVC={Toivo:'#2f7fb8',Joel:'#5b3cc4',Julius:'#d62828',Vilho:'#169b62',Pakkanen:'#1b2a4a',Anton:'#111'};
 function osa3(){
   const t=open('JÄYNÄSOTA, OSA 3');root.classList.add('o3');
@@ -3681,6 +3687,28 @@ function osa3(){
     const t0=Date.now();while(!allOut&&Date.now()-t0<16000*fast()){q('#sxt').textContent=Math.ceil((16000*fast()-(Date.now()-t0))/1000/fast())+' s';await sleep(250,t)}
     if(!allOut){cs.forEach(b=>b.disabled=true);await say(t,'<h2>Kynttilät voittivat</h2>','<p>Julius sammutti ne sammuttimella. Kakku on nyt vaahdossa. Sweepy imuroi vaahdon. Hetkinen, Sweepy?</p>')}
     else await sleep(1400,t);
+    /* interlude: meanwhile at the club, Anton buys Grey Goose by the bottle and Pakkanen intervenes, achieving nothing */
+    const BOTTLE='<svg viewBox="0 0 20 52" aria-hidden="true"><rect x="7" y="1" width="6" height="6" rx="1" fill="#8a8f99"/><path d="M7 7h6v6q5 3 5 9v26q0 3-3 3H5q-3 0-3-3V22q0-6 5-9z" fill="#dfe8f2" stroke="#5a6a7a" stroke-width="1.5"/><rect x="4" y="27" width="12" height="11" rx="1" fill="#2a5aa8"/><path d="M5 23h10" stroke="#fff" stroke-width="2" opacity=".7"/></svg>';
+    const PK=[['Pakkanen pitää Antonille esitelmän: vodka on hermomyrkkyä.','Anton tilasi kaksi pulloa lisää. Hermomyrkyn kunniaksi.',2],
+      ['Pakkanen piilottaa Antonin lompakon.','Anton löysi toisen lompakon. Ja kolme pulloa.',3],
+      ['Pakkanen kutsuu järjestyksenvalvojan.','Järjestyksenvalvoja istui Antonin pöytään. Kaksi pulloa lisää.',2],
+      ['Pakkanen kaataa pullon pesualtaaseen.','Se oli tislattua vettä. Pakkanen kauhistui. Anton tilasi tilalle oikean.',2],
+      ['Pakkanen pidättää hengitystään mielenosoituksena.','Kukaan ei huomannut. Anton tilasi Pakkaselle oman pullon. Anton joi sen.',1]];
+    const PKB=['Pakkanen väliin!','Yritä uudelleen','Vielä kerran','Pakkanen ei luovuta','Viimeinen yritys'];
+    await say(t,'<h2>Sillä välin klubilla</h2>',`<div class="sxart o3gg">${BOTTLE.repeat(3)}</div><p>Anton on ”kiireinen”. Hän ostaa Grey Goosea kuin huomista ei olisi. Pullo kerrallaan. Sitten kaksi kerrallaan.</p><p>Pakkanen näki kaiken. Pakkanen päättää tulla väliin.</p>`);
+    body(`<div class="sxc1"><h2>Pakkanen tulee väliin</h2><div class="o3club" id="sxbt"></div><p class="sxbig2">Pulloja pöydässä: <b id="sxbn">0</b></p><button class="sxbig" id="sxpk">${PKB[0]}</button><p class="sxnote" id="sxm"></p><p id="sxm2"></p></div>`);
+    let gg=0,pk=0,want=false,idle=0;
+    const addB=n=>{for(let i=0;i<n;i++){gg++;const b=q('#sxbt');if(gg<=36)b.insertAdjacentHTML('beforeend',`<i>${BOTTLE}</i>`);else{b.dataset.more='+'+(gg-36)}}q('#sxbn').textContent=gg;snd(660+gg*8,.06,'triangle',.04);buzz(12)};
+    q('#sxpk').onclick=()=>{want=true};addB(3);
+    while(pk<PK.length){
+      await sleep(1300,t);
+      if(!want&&++idle<5){addB(1);continue}
+      want=false;idle=0;const b=q('#sxpk');b.disabled=true;const [a,r,n]=PK[pk++];
+      q('#sxm').textContent=a;q('#sxm2').textContent='';blip();await sleep(1500,t);
+      q('#sxm2').textContent=r;bad();addB(n);await sleep(1200,t);
+      if(pk<PK.length){b.textContent=PKB[pk];b.disabled=false}
+    }
+    await say(t,'<h2>Pakkasen saldo</h2>',`<p class="sxbig2">Väliintuloja: ${PK.length}. Onnistuneita: 0.</p><p>Grey Goose -pulloja: ${gg}. Anton: ”Pakkanen, tämä on kulttuuria.”</p><p>Pakkanen lähti kotiin tuulettamaan. Ikkunat hän piti kiinni.</p>`);
     /* 4. suspects: who is pranking the party? */
     const CLUE=['Kakun vieressä on renkaanjäljet.','Viestit poistettiin kello 03.12. Silloin kaikki nukkuivat. Paitsi jokin, joka latautui.','Kynttilöiden alla oli pölypussi.'];
     let wrong=0,shown=false,found=false;
@@ -3707,7 +3735,7 @@ function osa3(){
     body(`<div class="sxc1 o3party"><h2 class="o3y">YLLÄTYS!</h2><div class="sxart"><img src="${H.KA}" alt="" class="sxko"></div><p class="sxbig2">Onnea, Anton!</p><p>Anton: ”Tiesin koko ajan.”<br>Sweepy: ”Hän ei tiennyt.”</p><div class="o3conf" aria-hidden="true">${[...Array(24).keys()].map(i=>`<i style="left:${(i*41)%100}%;animation-delay:${(i%8)*.35}s;background:${['#ffd23f','#ff4fa3','#3dd6ff','#7dff6a'][i%4]}"></i>`).join('')}</div><button class="sxbig" id="sxn">Jatka</button></div>`);
     yay();await btnWait('#sxn',t);blip();
     H.markPlayed('osa3');
-    await cert(t,'JÄYNÄSOTA, OSA 3: RAUHANSOPIMUS',['<b>Mitään ei poistettu.</b> Ryhmächat, kakku ja kynttilät olivat feikkejä.',`Kakun suojelija: ${e(w)}. Pölypilviä torjuttu: ${sv}.`,`Jäynääjä löytyi ${wrong?`${wrong+1}. yrityksellä`:'heti'}. Se oli imuri.`,`Postituslistan uusi jäsen: Sweepy (${v===0?'yksimielisesti':'enemmistöllä'}).`,'Jäynäsota on ohi. Anton väittää yhä tienneensä kaiken.'],'27.1.<br>2027','Juhlat on pidetty');
+    await cert(t,'JÄYNÄSOTA, OSA 3: RAUHANSOPIMUS',['<b>Mitään ei poistettu.</b> Ryhmächat, kakku ja kynttilät olivat feikkejä.',`Kakun suojelija: ${e(w)}. Pölypilviä torjuttu: ${sv}.`,`Jäynääjä löytyi ${wrong?`${wrong+1}. yrityksellä`:'heti'}. Se oli imuri.`,`Antonin Grey Goose -pulloja: ${gg}. Pakkasen onnistuneita väliintuloja: 0.`,`Postituslistan uusi jäsen: Sweepy (${v===0?'yksimielisesti':'enemmistöllä'}).`,'Jäynäsota on ohi. Anton väittää yhä tienneensä kaiken.'],'27.1.<br>2027','Juhlat on pidetty');
     close();
   });
 }
