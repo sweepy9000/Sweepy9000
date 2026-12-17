@@ -26,6 +26,12 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
 - Stage code waits with `wait()`, which rejects once the run has ended. Don't use `pause()` or `tapOr()` alone at the end of a
   stage: after Ctrl+Shift+X the stage would otherwise carry on behind the ending screen.
 - Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.
+- Shared extras (party game, adventure, cards, Jäynäpassi, holidays, own-prank editor, Jäynäsota osa 3) live in
+  `lahde/yhteiset/sx.js` and `sx.css`. Edit those, then run `node lahde/yhdista.js` to copy them into both apps between
+  the SX markers; never edit the copies. Each app's `SX.init({...})` after `/*SX-JS-END*/` connects its own storage and trophies.
+  The adventure's progress is under `sweepy-seikkailu` and the phone pet's under `sweepy-pocket-lemmikki`; keep both keys and formats.
+  Run `node lahde/testit/seikkailu-ratkaisu.js` after changing a map or the jump: every world must stay beatable.
+  Own-prank links (`#oma=`) carry text typed by friends: it is always shown as plain text, and the ending says the editor made it.
 - `puhelin/` is the phone spin-off Sweepy Pocket: a single-file web app served by GitHub Pages, no service worker,
   so a push is live at once. It uses no real camera, contacts or messages; everything there is fake. Its saved
   progress is in localStorage under `sweepy-pocket-progress`. Its trophies (and `_puku`) are under `sweepy-pocket-pokaalit`; keep both keys

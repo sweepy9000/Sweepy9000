@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
   "applicationId": "fun.turboclean.prank",
-  "version": "9000.7.0",
+  "version": "9000.8.0",
   "defaultMode": "window",
   "port": 0,
   "documentRoot": "/resources/",

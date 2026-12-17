@@ -112,3 +112,27 @@ Puhelimessa on nyt samat jutut kuin tietokoneversiossa, mutta puhelimen tapaan:
 Testaus: `python3 -m http.server` repon juuressa ja sitten esimerkiksi
 `node lahde/testit/pelaa-puhelin.js http://127.0.0.1:8000/puhelin/ secret:sail kuvakansio`.
 Bonusversiot: `joulu:Joel`, `uusi:Joel` ja `vasta:Joel` (kello ja pokaalit asetetaan valmiiksi).
+
+### Versio 8.0 ja Sweepy Pocket 3.0: yhteiset lisät
+
+Koneella ja puhelimessa on nyt sama **pelihalli** kirjautumisruudun alaosassa. Lähdekoodi on yhdessä paikassa:
+`lahde/yhteiset/sx.js` ja `sx.css`. Muokkaa niitä ja aja sitten `node lahde/yhdista.js`, joka kopioi ne
+kumpaankin sovellukseen `SX`-merkintöjen väliin. Älä muokkaa kopioita suoraan. Kumpikin sovellus kertoo omat
+tallennuksensa ja pokaalinsa `SX.init({...})`-kutsussa heti `/*SX-JS-END*/`-merkinnän jälkeen.
+
+- **Bilepeli**: yksi laite kiertää porukassa, 12 kierrosta (kuka todennäköisimmin, tehtävä, visa).
+- **Sweepyn seikkailu**: viisi kaverien maailmaa ja loppuvastus. Edistyminen tallentuu avaimeen `sweepy-seikkailu`
+  (`{done, c}`). Jokainen maailma on tarkistettu läpäistäväksi, ja kaikki murut voi kerätä.
+- **Keräilykortit**: jokaisesta pokaalista saa kortin. Kaksintaistelu Antonia vastaan, paras kolmesta.
+- **Vuoden juhlat**: ystävänpäivä 14.2., pääsiäinen 28.3., vappu 30.4. ja juhannus 25.6.2027. Juhla aukeaa päivänään ja pysyy auki.
+- **Jäynäpassi**: koodi `SWP-…`, jolla pelatut versiot ja pokaalit siirtyvät koneen ja puhelimen välillä.
+- **Tee oma jäynä**: editori tekee linkin `puhelin/#oma=…`. Kaverin kirjoittamat tekstit näytetään aina pelkkänä tekstinä,
+  ja loppuruudussa kerrotaan, kuka jäynän teki editorilla.
+- **Jäynäsota, osa 3** aukeaa kaikille ensi-iltapäivänä (`osa3` ilmoitustaululla, oletus 27.1.2027) tai kun se on kerran pelattu.
+  Ennen sitä kortti näyttää laskurin (ja teaserin vastaiskun pelanneille).
+- Vain puhelimessa: **Sweepy-lemmikki** (avain `sweepy-pocket-lemmikki`). Virta, kylläisyys ja ilo laskevat oikeassa ajassa,
+  ja temppuja voi opettaa yhden päivässä. Jos kolme päivää kuluu ilman käyntiä, Sweepy on sotkenut ja pölypallot siivotaan.
+- Uudet pokaalit ovat bonuksia, joten vastaiskuun tarvitaan edelleen samat 21.
+
+Testaus: `node lahde/testit/pelaa-sx.js pc|phone osa3|bile|kortit|passi|oma|peli|pet|juhla:0-3 [ISO-päivä]`
+(palvelin repon juuressa portissa 8765) ja seikkailun läpäistävyys: `node lahde/testit/seikkailu-ratkaisu.js`.

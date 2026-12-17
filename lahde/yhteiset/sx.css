@@ -1,0 +1,94 @@
+/* Sweepy X (shared with Sweepy Pocket): lahde/yhteiset/sx.css */
+#sx{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;overflow-y:auto;background:radial-gradient(120% 90% at 70% 10%,#3a1a7a,#0a0618 75%);color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-user-select:none;user-select:none}
+#sx h2,#sx h3,#sx button,#sx .sxbig2{font-family:"Pixelify Sans",system-ui,sans-serif}
+#sx .sxh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:#0a0618e8;border-bottom:1px solid #ffffff26}
+#sx .sxh b{font-family:"Pixelify Sans",sans-serif;font-size:18px;font-weight:400}
+#sx button{font-size:16px;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:#111;cursor:pointer;min-height:44px;touch-action:manipulation}
+#sx button:disabled{opacity:.4;cursor:default}
+#sx .sxc{background:#ffffff26;color:#fff}
+#sx .sxb{flex:1;width:100%;max-width:640px;margin:0 auto;padding:14px 16px 26px}
+#sx .sxc1{text-align:center}#sx .sxc1>p{margin:8px 0}
+#sx h2{font-size:clamp(24px,6vw,32px);margin:8px 0;line-height:1.15}#sx h3{margin:16px 0 6px;font-size:17px}
+#sx .sxbig{display:block;width:100%;margin:14px 0 8px;background:linear-gradient(180deg,#ff4fa3,#ff8a3d);color:#1a0010;font-size:20px;box-shadow:0 5px 0 #0006}
+#sx .sxbig2{font-size:clamp(20px,5.5vw,26px);line-height:1.25;margin:10px 0}
+#sx .sxsmall{font-size:13px;opacity:.75}#sx .sxnote{min-height:1.4em;color:#ffd23f;font-weight:700}
+#sx .sxrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sx .sxrow>*{flex:1}
+#sx input,#sx select,#sx textarea{width:100%;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid #ffffff40;background:#0007;color:#fff;font-family:inherit;-webkit-user-select:text;user-select:text}
+#sx textarea{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:6px 0}
+#sx label{display:block;text-align:left;margin:10px 0;font-size:14px}#sx label input,#sx label select{margin-top:4px}
+#sx .sxopts{display:grid;gap:8px;margin:14px 0}#sx .sxopts button{width:100%}
+#sx .sxchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+#sx .sxchips button{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;position:relative}
+#sx .sxchips button.on{background:#ffd23f;color:#1a1000;border-color:#ffd23f}
+#sx #sxs button.on::after{content:attr(data-o);position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:#ff4fa3;color:#fff;font-size:12px;line-height:20px}
+#sx .sxrank{text-align:left;max-width:360px;margin:10px auto;padding-left:24px}#sx .sxrank li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff22}
+#sx .sxlist{text-align:left;max-width:420px;margin:8px auto;padding-left:22px}
+#sx .sxart svg,#sx .sxart img{width:min(130px,34vw);height:auto;display:block;margin:6px auto}
+#sx .sxko{border-radius:12px;transform:rotate(90deg);filter:grayscale(1)}
+#sx .sxcert{background:#fffdf5;color:#1a1a1a;border:4px double #7a12b0;border-radius:10px;padding:14px;text-align:left;position:relative}
+#sx .sxcert h3{margin:0 0 6px;color:#7a12b0}#sx .sxcert ol{margin:0;padding-left:20px}#sx .sxcert li{margin:6px 0;font-size:15px}
+#sx .sxseal{margin:12px auto 0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#ffd23f;border:5px solid #ff8a3d;font:700 13px/1.1 "Pixelify Sans",sans-serif;transform:rotate(-10deg)}
+#sx .sxfld{position:relative;height:min(46vh,340px);border-radius:18px;overflow:hidden;margin:10px 0;background:linear-gradient(#3a2a6e,#8a6ad8)}
+#sx .sxfld.pink{background:linear-gradient(#ffd6e4,#ff9ab8)}
+#sx .sxtg{position:absolute;width:56px;height:56px;padding:0;min-height:0;background:none;border-radius:0;animation:sxpop .25s ease-out}
+#sx .sxtg svg{width:100%;height:100%}
+@keyframes sxpop{from{transform:scale(.3);opacity:0}}
+#sx .sxst{display:flex;justify-content:space-between;font-size:14px;opacity:.9}
+#sx .sxbar{height:22px;border-radius:11px;background:#0006;overflow:hidden;margin:12px 0}#sx .sxbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a3d,#ff4fa3);transition:width .2s}
+#sx .sxball{width:120px;height:140px;margin:6px auto;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#ff9aa8,#e63946 60%,#9a1020);transform:scale(.3);transition:transform .2s}
+#sx .sxegg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px;margin:12px auto}
+#sx .sxegg button{aspect-ratio:1;padding:0;min-height:0;background:linear-gradient(#5ac04a,#2f8a2a);border-radius:10px}
+#sx .sxegg button.egg{background:radial-gradient(ellipse 40% 50% at 50% 55%,#ffd23f 95%,#0000),#2f5a2a}#sx .sxegg button.no{background:#2a3a2a}
+#sx .sxjgrid,#sx .sxlv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+#sx .sxjgrid button{display:grid;justify-items:center;gap:4px;background:#0004;color:#fff;border:2px dashed #ffffff50}
+#sx .sxjgrid button.open{border:2px solid #ffd23f;box-shadow:0 0 12px #ffd23f80}#sx .sxjgrid svg{width:56px;height:56px}#sx .sxjgrid span{font-size:12px;opacity:.85;font-family:system-ui,sans-serif}
+#sx .sxlv button{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;text-align:left}
+#sx .sxcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:14px 0}
+#sx .sxcard{position:relative;display:grid;align-content:start;gap:3px;aspect-ratio:5/7;padding:8px 6px;border-radius:10px;color:#111;text-align:left;font-family:system-ui,sans-serif;border:3px solid #fff;min-height:0;box-shadow:0 3px 8px #0006}
+#sx .sxcard small{font-size:10px;opacity:.75;line-height:1.1}#sx .sxcard b{font:400 14px/1.1 "Pixelify Sans",sans-serif}
+#sx .sxcard i{position:absolute;right:6px;bottom:22px;font:400 30px/1 "Pixelify Sans",sans-serif;font-style:normal}
+#sx .sxcard span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700}
+#sx .sxcard.el-meri{background:linear-gradient(160deg,#bfe6ff,#3d8bfd)}#sx .sxcard.el-tuli{background:linear-gradient(160deg,#ffe0b0,#ff7a00)}#sx .sxcard.el-ilma{background:linear-gradient(160deg,#ffffff,#b8c4d6)}
+#sx .sxcard.lock{background:#ffffff14;border:2px dashed #ffffff40;color:#fff;place-content:center;text-align:center}#sx .sxcard.lock b{font-size:30px}
+#sx .sxcard.anton{border-color:#ff2bd6;box-shadow:0 0 12px #ff2bd6}
+#sx .sxcards.hand .sxcard{cursor:pointer}#sx .sxcards.hand .sxcard:hover{transform:translateY(-4px)}
+#sx .sxvs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;max-width:320px;margin:10px auto}#sx .sxvs>b{font:400 22px "Pixelify Sans",sans-serif}
+#sx .sxgame{display:grid;gap:8px;justify-items:center}
+#sx canvas{width:min(100%,800px);aspect-ratio:2/1;image-rendering:pixelated;border-radius:10px;border:3px solid #ffffff40;background:#000}
+#sx .sxhud{font:14px "Pixelify Sans",sans-serif;min-height:1.4em}
+#sx .sxpad{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;width:min(100%,520px)}
+#sx .sxpad button{font-size:22px;min-height:64px;background:#ffffff26;color:#fff;border:2px solid #ffffff50;-webkit-user-select:none;user-select:none;touch-action:none}
+#sx .sxpad .j{background:#ff4fa3;color:#1a0010}
+@media(hover:hover) and (pointer:fine){#sx .sxpad{opacity:.75}}
+@media(prefers-reduced-motion:reduce){#sx *{animation:none!important;transition:none!important}}
+.trt{z-index:1000!important}
+/* Jäynäsota, osa 3 */
+#sx.o3{background:radial-gradient(120% 90% at 30% 0%,#3a2a08,#07060a 70%)}
+#sx.o3 .sxbig{background:linear-gradient(180deg,#ffd23f,#ff9a1f);color:#1a1000}
+#sx .o3t{padding-top:16vh}#sx .o3t h2{font-size:clamp(40px,11vw,72px);letter-spacing:.06em;color:#ffd23f;text-shadow:0 4px 0 #0008}
+#sx .sxchat{display:flex;flex-direction:column;gap:6px;max-height:min(52vh,420px);overflow-y:auto;padding:10px;margin:10px 0;border-radius:14px;background:#ffffff12;text-align:left}
+#sx .sxmsg{max-width:82%;padding:7px 11px;border-radius:14px 14px 14px 4px;background:#ffffff26;font-size:15px}
+#sx .sxmsg small{display:block;font-size:11px;opacity:.7;font-weight:700}
+#sx .sxmsg.me{align-self:flex-end;background:#ffd23f;color:#1a1000;border-radius:14px 14px 4px 14px}
+#sx .sxmsg.unk{background:#2a2a2a;border:1px dashed #ffffff70;font-family:ui-monospace,Menlo,Consolas,monospace}
+#sx .sxmsg.del span{font-style:italic;opacity:.6}
+#sx .o3cake svg,#sx .sxcake>svg{width:min(260px,70vw)}
+#sx .sxcake{display:grid;justify-items:center;margin:14px 0 4px}
+#sx .sxcand{display:flex;gap:4px;justify-content:center;margin-bottom:-12px;position:relative;z-index:1}
+#sx .sxcand button{width:26px;min-height:0;height:76px;padding:0;background:none;border:0;box-shadow:none;outline-offset:2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#sx .sxcand button i{display:block;width:10px;height:40px;border-radius:3px;background:repeating-linear-gradient(160deg,#fff 0 6px,#ff4fa3 6px 12px)}
+#sx .sxcand .fl{width:18px;height:27px;visibility:hidden;transform-origin:50% 100%}
+#sx .sxcand .lit .fl{visibility:visible;animation:sxfl 1.2s ease-in-out infinite alternate}
+@keyframes sxfl{to{transform:scale(.88,1.08) rotate(3deg)}}
+#sx .sxsus{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+#sx .sxsus button{display:flex;align-items:center;gap:8px;background:#ffffff1f;color:#fff;text-align:left}
+#sx .sxsus .av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;flex:none}
+#sx .sxsus .unk{background:#ffd23f;color:#1a1000;border:2px dashed #1a1000}#sx .sxsus .unk .av{background:#1a1000}
+#sx .sxsus .no{text-decoration:line-through}
+#sx .o3party{position:relative;overflow:hidden}
+#sx .o3y{font-size:clamp(44px,13vw,84px);color:#ffd23f}
+#sx .o3conf{position:absolute;inset:0;pointer-events:none}
+#sx .o3conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:sxconf 3.2s linear infinite}
+@keyframes sxconf{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){#sx .sxcand .lit .fl,#sx .o3conf i{animation:none}#sx .o3conf{display:none}}
+#sx .sxfld.o3f{background:linear-gradient(#6a4a22,#2a1a08)}
