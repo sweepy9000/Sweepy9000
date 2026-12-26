@@ -26,6 +26,10 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
 - Stage code waits with `wait()`, which rejects once the run has ended. Don't use `pause()` or `tapOr()` alone at the end of a
   stage: after Ctrl+Shift+X the stage would otherwise carry on behind the ending screen.
 - Before releasing, run `node lahde/testit/pelaa.js` for the editions you changed.
+- `lahde/app/resources/en.html` is the English page, generated from index.html by `node lahde/kieli/rakenna.js`; never edit it by hand.
+  When Finnish text changes, run `node lahde/kieli/poimi.js` and add the missing runs to `lahde/kieli/en.json` (Thai subtitles: `lahde/kieli/th.json`).
+  release.sh rebuilds it and stops if a translation is missing. The language choice is stored under `turboclean-kieli` (`fi`|`en`|`enth`); keep it.
+  Test the English page with `PAGE=en node lahde/testit/pelaa.js ...`.
 - Shared extras (party game, adventure, cards, Jäynäpassi, holidays, own-prank editor, Jäynäsota osa 3) live in
   `lahde/yhteiset/sx.js` and `sx.css`. Edit those, then run `node lahde/yhdista.js` to copy them into both apps between
   the SX markers; never edit the copies. Each app's `SX.init({...})` after `/*SX-JS-END*/` connects its own storage and trophies.

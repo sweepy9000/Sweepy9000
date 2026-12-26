@@ -11,6 +11,7 @@ jonka asennetut ohjelmat hakevat avautuessaan.
 - `pkg/macapp/` – Mac-sovelluksen runko (Info.plist, kuvake)
 - `release.sh` – rakentaa Windows-, Mac- ja Linux-versiot ja zipit; `--push` julkaisee päivityksen
 - `testit/pelaa.js` – automaattinen läpipeluutesti
+- `kieli/` – englanninkielinen versio: `en.json` (käännökset), `th.json` (thaitekstitys), `rakenna.js` tekee `app/resources/en.html`:n
 
 ## Uuden version julkaisu
 1. Tee muutos `app/resources/index.html`-tiedostoon.
@@ -136,3 +137,17 @@ tallennuksensa ja pokaalinsa `SX.init({...})`-kutsussa heti `/*SX-JS-END*/`-merk
 
 Testaus: `node lahde/testit/pelaa-sx.js pc|phone osa3|bile|kortit|passi|oma|peli|pet|juhla:0-3 [ISO-päivä]`
 (palvelin repon juuressa portissa 8765) ja seikkailun läpäistävyys: `node lahde/testit/seikkailu-ratkaisu.js`.
+
+## Versio 9.0: englanti ja thai
+Kirjautumisruudun yläreunassa valitaan kieli: Suomi, English tai English + ไทย. Valinta tallentuu avaimeen
+`turboclean-kieli` (`fi`, `en` tai `enth`), ja ohjelma avaa oikean sivun. Edistyminen ja pokaalit ovat samat kaikilla kielillä.
+
+- Suomenkielinen `index.html` on alkuperäinen. **`en.html` tehdään siitä, eikä sitä muokata käsin.**
+- Kun suomenkielistä tekstiä muuttuu tai tulee lisää: `node kieli/poimi.js` näyttää kääntämättömät palat.
+  Lisää ne `kieli/en.json`:iin (`"="` = pidetään sellaisenaan) ja aja `node kieli/rakenna.js`. `release.sh` ajaa sen itse ja pysähtyy, jos käännöksiä puuttuu.
+- `{0}`, `{1}` ovat koodin kohtia; käännöksessä samat numerot. `{0:n}` poistaa nimestä genetiivin ’s.
+- Taivutukset ja muut koodin sisällä olevat suomen sanat vaihdetaan `rakenna.js`:n `CODE`-listassa.
+- Thaitekstitys: `kieli/th.json` (englanninkielinen lause → thai). Lauseet puuttuvista saa listana:
+  `node kieli/rakenna.js --th-list /tmp/th.json`. Tekstitys näkyy otsikoiden ja kappaleiden alla, napit pysyvät englanniksi.
+- Testi englanniksi: `PAGE=en node testit/pelaa.js /tmp/t nat std Joel` (thai: lisäksi `KIELI=enth`).
+- Puhelinversio on edelleen vain suomeksi.

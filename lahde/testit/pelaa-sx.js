@@ -1,6 +1,6 @@
 // Plays one shared extra (lahde/yhteiset/sx.js) through on the desktop app or Sweepy Pocket and prints trophies, progress and page errors.
 // Usage: node lahde/testit/pelaa-sx.js pc|phone FEATURE [ISO date]   FEATURE: osa3|bile|kortit|duel|passi|oma|peli|pet|juhla:0..3
-// Serves the repo itself. SHOTS=dir for screenshots, TRO='{...}' pre-fills trophies, PET='{...}' the phone pet, HASH='#oma=...' opens a link.
+// PAGE=en plays the desktop app's English page. Serves the repo itself. SHOTS=dir for screenshots, TRO='{...}' pre-fills trophies, PET='{...}' the phone pet, HASH='#oma=...' opens a link.
 const {chromium,devices}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const [,,HOST,FEAT,NOWD]=process.argv;const OUT=process.env.SHOTS||require('os').tmpdir()+'/sx-shots';fs.mkdirSync(OUT,{recursive:true});
 const root=path.join(__dirname,'..','..');
@@ -9,7 +9,8 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
 const ctx=HOST==='phone'?await b.newContext({...devices['iPhone 13']}):await b.newContext({viewport:{width:1280,height:800}});
 const p=await ctx.newPage();p.setDefaultTimeout(4000);const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
 await p.addInitScript(([now,tro,pet])=>{if(pet&&!sessionStorage.getItem('pp')){sessionStorage.setItem('pp',1);localStorage.setItem('sweepy-pocket-lemmikki',pet)}window.__fast=1;if(now)window.__now=now;if(tro){localStorage.setItem('turboclean-pokaalit',tro);localStorage.setItem('sweepy-pocket-pokaalit',tro)}},[NOWD||'',process.env.TRO||'',process.env.PET||'']);
-const port=srv.address().port;const url=HOST==='phone'?`http://localhost:${port}/puhelin/`:`http://localhost:${port}/lahde/app/resources/`;
+const port=srv.address().port;const url=HOST==='phone'?`http://localhost:${port}/puhelin/`:`http://localhost:${port}/lahde/app/resources/`+(process.env.PAGE==='en'?'en.html':'');
+if(process.env.PAGE==='en')await p.addInitScript(()=>localStorage.setItem('turboclean-kieli','en'));
 await p.goto(url+(process.env.HASH||''));await p.waitForTimeout(900);
 if(HOST==='phone'){const v=await p.$('#veil');if(v&&await v.isVisible())await v.click().catch(()=>{});await p.waitForTimeout(300)}
 const tile={bile:'#sx-bile',kortit:'#sx-kortit',duel:'#sx-kortit',passi:'#sx-passi',oma:'#sx-oma',peli:'#sx-peli',osa3:'#obt',pet:'#pet'}[FEAT.split(':')[0]]||'#sx-juhla';

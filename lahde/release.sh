@@ -18,6 +18,8 @@ BASE="${URL%/manifest.json}"
 SHOWN=$(echo "$VER" | cut -d. -f2-3)
 grep -q "const VERS='$SHOWN'" "$APP/resources/index.html" || { echo "Set const VERS='$SHOWN' in index.html (the version shown on screen)"; exit 1; }
 echo "Version $VER  ->  $BASE"
+# en.html (English + Thai subtitles) is generated from index.html; stop if any Finnish text lacks a translation
+node "$APP/../kieli/rakenna.js" || { echo "Translations missing: run node lahde/kieli/poimi.js and add them to lahde/kieli/en.json"; exit 1; }
 
 cd "$APP"; rm -rf dist; "$NEU" build --release >/dev/null
 D="$APP/dist/TurboClean9000"

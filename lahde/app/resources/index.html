@@ -161,6 +161,10 @@ html.hm #reveal h1{text-shadow:0 3px 0 #083a70}
 #login .in{max-width:880px}
 .lgc{font-family:"Pixelify Sans",sans-serif;font-size:clamp(56px,10vw,96px);line-height:1;text-shadow:0 3px 0 #0003}
 .lgd{font-size:18px;opacity:.9;margin:4px 0 26px}
+.lang{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.lang button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;cursor:pointer}
+.lang button.on{background:#fff;color:#1d2257;border-color:#fff;font-weight:700}
+.thsub{display:block;font-family:"Leelawadee UI","Thonburi","Noto Sans Thai",sans-serif;font-size:.78em;font-weight:400;line-height:1.45;opacity:.82;margin-top:2px;letter-spacing:0;text-transform:none}
 #login h1{font-size:clamp(30px,5vw,44px);margin:0 0 4px}
 .ppl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:860px){.ppl{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -698,6 +702,14 @@ const pct=v=>`${v} %`;
 
 /* ---------- desktop (Neutralino) layer ---------- */
 const NAT=typeof NL_OS!=='undefined'&&typeof Neutralino!=='undefined';
+/* language: index.html is Finnish; en.html is built from it by lahde/kieli/rakenna.js (English, optional Thai subtitles).
+   The choice is saved under turboclean-kieli ('fi' | 'en' | 'enth') and each page moves to the right one at start. */
+const LANG='fi',LKEY='turboclean-kieli',LANGS=[['fi','Suomi'],['en','English'],['enth','English + ไทย']];
+let lang=LANG;
+async function loadLang(){let s=null;try{s=localStorage.getItem(LKEY)}catch(e){}if(NAT){try{const v=await Neutralino.storage.getData(LKEY);if(v)s=v}catch(e){}}if(LANGS.some(([k])=>k===s))lang=s;document.documentElement.classList.toggle('th',lang==='enth'&&LANG!=='fi')}
+async function saveLang(v){try{localStorage.setItem(LKEY,v)}catch(e){}if(NAT){try{await Promise.race([Neutralino.storage.setData(LKEY,v),new Promise(r=>setTimeout(r,3000))])}catch(e){}}}
+const langMoves=v=>(v==='fi')!==(LANG==='fi');
+const langGo=v=>location.replace(v==='fi'?'index.html':'en.html');
 if(NAT){try{Neutralino.init()}catch(e){}}
 const NW=NAT?Neutralino.window:null;
 const OSK=NAT?NL_OS:(/Mac|iPhone|iPad|iPod/.test(navigator.platform||'')||/Mac OS X/.test(navigator.userAgent)?'Darwin':/Win/.test(navigator.platform||navigator.userAgent)?'Windows':'Linux');
@@ -712,7 +724,7 @@ const notify=(t,c)=>nat(()=>Neutralino.os.showNotification(t,c,'WARNING'));
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)};
 
 /* ---------- run control ---------- */
-const VERS='8.1'; /* shown on screen; release.sh checks it matches neutralino.config.json */
+const VERS='9.0'; /* shown on screen; release.sh checks it matches neutralino.config.json */
 let runId=0,running=false,stats={},cleans=[];
 /* stage timer: rejects once the run has ended (also when it is called after Ctrl+Shift+X), so an aborted stage never carries on */
 const wait=ms=>{const id=runId;return new Promise((r,j)=>{if(!running)return j(new Error('abort'));setTimeout(()=>id===runId&&running?r():j(new Error('abort')),ms*SP)})};
@@ -3147,7 +3159,7 @@ const fiTime=()=>new Date().toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2
 function login(){
   runId++;running=false;clean();hideAll();setEd('std');mode();
   WIN.style.display='none';$('#task').textContent='';
-  $('#lgin').innerHTML=`<div class="lgc" id="lgc">${fiTime()}</div><div class="lgd">${fiDate()}</div>
+  $('#lgin').innerHTML=`<div class="lang" role="group" aria-label="Kieli · Language">${LANGS.map(([k,n])=>`<button data-lang="${k}" class="${k===lang?'on':''}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div><div class="lgc" id="lgc">${fiTime()}</div><div class="lgd">${fiDate()}</div>
   <h1>Kuka olet?</h1><p>Valitse käyttäjä jatkaaksesi.</p>
   <div class="ppl">${GROUP.filter(n=>n!=='Anton').map(n=>`<button data-n="${n}"><span class="av" style="background:${LGC[n]||'#555'}">${n[0]}</span>${n}</button>`).join('')}
   </div><div class="sec"><h2>Salaiset erikoisversiot</h2><p>Omistajan nimeä ei kerrota. Kyllä sinä omasi tunnistat.</p>
@@ -3161,6 +3173,7 @@ function login(){
   $('#jbt').onclick=()=>{fs();blip();jouluGate()};$('#tbt').onclick=()=>{blip();cabinet()};$('#vbt').onclick=()=>{fs();blip();vastaGate()};
   $('#ubt').onclick=()=>{fs();blip();uusiGate()};$('#wbt').onclick=()=>{blip();wardrobe()};$('#mbt').onclick=mokaGate;$('#obt').onclick=()=>{fs();blip();osa3Gate()};
   loadBoard();
+  $$('#lgin [data-lang]').forEach(b=>b.onclick=async()=>{const v=b.dataset.lang;if(v===lang)return;blip();lang=v;await saveLang(v);if(langMoves(v)){langGo(v);return}document.documentElement.classList.toggle('th',v==='enth');login()});
   $('#login').style.display='grid';
   $$('#lgin [data-n]').forEach(b=>b.onclick=()=>{fs();who=b.dataset.n;from='Anton';joke='';const e='std';setEd(e);masks[e]=maskOf(e,presetIds(e,EDS[e].login||'all'));runPrank()});
   $$('#lgin [data-s]').forEach(b=>b.onclick=()=>{fs();blip();const s=SECRET[b.dataset.s];s.e==='hm'?planeGate():secretGate(s)});
@@ -3813,7 +3826,7 @@ const KB='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwg
 setVol();
 $('#wx').onclick=()=>{if(!running){if(NAT)quit();else toast('Tämä ikkuna ei ole oikea ikkuna. Pelottavaa.');return}if(escTries>=3){if(NAT)quit();else abort();return}errSnd();escTry();toast(nopeTxt())};
 const h=location.hash.slice(1).toLowerCase().replace(/[^a-z0-9-]/g,'');
-const ready=Promise.race([Promise.all([loadPlayed(),loadTroph()]),pause(2500)]);
+const ready=Promise.race([Promise.all([loadPlayed(),loadTroph(),loadLang()]),pause(2500)]);
 if(h==='paneeli')ready.then(()=>setup());
 else if(h&&!NAT){
   const [n,c,f,j]=h.split('--');
@@ -3823,7 +3836,7 @@ else if(h&&!NAT){
   if(f){from=pretty(f);const gf=GROUP.find(x=>x.toLowerCase()===from.toLowerCase());if(gf)from=gf}
   joke=j?j.replace(/-/g,' '):'';
   runPrank();
-}else ready.then(()=>{login();autoUpdate()});
+}else ready.then(()=>{if(langMoves(lang)){langGo(lang);return}login();autoUpdate()});
 }
 </script>
 </body>
