@@ -4,70 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sweepyn chatti</title>
-<meta name="claude:search" content="Chat with Sweepy, a cheeky robot vacuum character who talks Finnish with a group of friends. Pick who you are, chat, and Sweepy remembers fun things people tell it and brings them up with the rest of the group. Teal striped background with a big round robot head, chat bubbles and a memory list.">
+<meta name="claude:search" content="An AI assistant chat with Sweepy, a robot vacuum character, for a group of friends, in Finnish. It answers real questions properly, can search the web, remembers what each person tells it, and keeps a shared calendar of plans and shared lists. Teal striped background, a big round robot head, chat bubbles, memory and calendar panels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1f8f8a,#0f3f3d);--bg2:light-dark(#1b807b,#0c3533);--card:light-dark(#ffffff,#16201f);--ink:light-dark(#14201f,#e9f3f2);--soft:light-dark(#5b6b6a,#9fb4b2);--me:light-dark(#ff2d6f,#ff4a83);--line:light-dark(#d8e2e1,#2a3a39);--bot:light-dark(#eef3f3,#1d2a29)}
+:root{color-scheme:light dark;--bg:light-dark(#1f8f8a,#0f3f3d);--bg2:light-dark(#1b807b,#0c3533);--card:light-dark(#ffffff,#16201f);--ink:light-dark(#14201f,#e9f3f2);--soft:light-dark(#566665,#9fb4b2);--me:light-dark(#e8215f,#ff4a83);--line:light-dark(#d8e2e1,#2a3a39);--bot:light-dark(#eef3f3,#1d2a29);--code:light-dark(#e3eaea,#0e1615)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;
  background:repeating-linear-gradient(135deg,var(--bg) 0 46px,var(--bg2) 46px 92px)}
 h1,h2,.px{font-family:"Pixelify Sans","Courier New",monospace;font-weight:700;line-height:1.05}
-button{font:inherit;cursor:pointer}
-button:focus-visible,textarea:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-claude-header{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:rgba(0,0,0,.22);color:#fff;font-size:14px;--claude-color:#fff}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+claude-header{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;background:rgba(0,0,0,.24);color:#fff;font-size:14px;--claude-color:#fff}
 claude-header b{font-family:"Pixelify Sans",monospace;font-size:16px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-claude-header button{height:28px;border:0;border-radius:6px;padding:0 10px;background:rgba(255,255,255,.16);color:#fff;font-size:14px}
-.app{height:calc(100% - 36px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(12px,2vw,28px);padding:clamp(12px,2vw,24px) max(16px,3vw);max-width:1240px;margin:0 auto}
+claude-header button{height:28px;border:0;border-radius:6px;padding:0 9px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;white-space:nowrap}
+.app{height:calc(100% - 36px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(12px,2vw,28px);padding:clamp(12px,2vw,24px) max(16px,3vw);max-width:1300px;margin:0 auto}
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:10px}
-.stage svg{width:min(100%,340px);height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
-.stage h1{font-size:clamp(32px,4.4vw,52px);margin:0}
-.stage p{margin:0;max-width:34ch;opacity:.92}
-.count{font-size:14px;background:rgba(0,0,0,.2);border-radius:99px;padding:4px 12px}
+.stage svg{width:min(100%,300px);height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
+.stage h1{font-size:clamp(32px,4vw,48px);margin:0}
+.stage p{margin:0;max-width:32ch;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.stats span{font-size:14px;background:rgba(0,0,0,.2);border-radius:99px;padding:4px 12px}
 .chat{display:flex;flex-direction:column;background:var(--card);border-radius:14px;box-shadow:0 8px 0 rgba(0,0,0,.14);overflow:hidden}
-.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.m{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere}
 .m.s{background:var(--bot);border-bottom-left-radius:4px;align-self:flex-start}
-.m.u{background:var(--me);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.m.n{align-self:center;background:none;color:var(--soft);font-size:13px;text-align:center;max-width:100%;padding:2px}
-.m .who{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.m.u{background:var(--me);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;white-space:pre-wrap}
+.m.n{align-self:center;background:none;color:var(--soft);font-size:14px;text-align:center;max-width:100%;padding:2px}
+.who{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:2px}
 .m.u .who{color:rgba(255,255,255,.85)}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md p,.md ul,.md ol{margin:.5em 0}.md ul,.md ol{padding-left:1.3em}.md li{margin:.15em 0}
+.md h3,.md h4{margin:.8em 0 .3em;font-size:17px;line-height:1.3}
+.md code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:14px}
+.md pre{background:var(--code);border-radius:8px;padding:10px;overflow-x:auto;font-size:14px;margin:.5em 0}
+.md pre code{background:none;padding:0}
+.md a{color:inherit}
+.meta{margin-top:6px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta a{color:var(--soft)}
+.act{margin-top:6px;font-size:13px;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
 .chips button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:transparent;color:var(--ink);height:46px;max-height:140px}
-.send{border:0;border-radius:12px;background:var(--me);color:#fff;font-weight:600;padding:0 18px;min-height:46px}
+form{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px}
+.inrow{display:flex;gap:8px}
+textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:transparent;color:var(--ink);height:46px;max-height:160px}
+.send{border:0;border-radius:12px;background:var(--me);color:#fff;font-weight:700;padding:0 18px;min-height:46px}
 .send:disabled{opacity:.5;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--soft)}
+.opts label{display:flex;align-items:center;gap:6px;min-height:32px}
+.opts input{width:18px;height:18px;accent-color:var(--me)}
+.opts select{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:4px 8px;font-size:14px;min-height:32px}
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .veil.on{display:flex}
-.box{background:var(--card);border-radius:14px;padding:22px;width:min(560px,100%);max-height:90%;overflow-y:auto;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.box{background:var(--card);border-radius:14px;padding:22px;width:min(620px,100%);max-height:90%;overflow-y:auto;box-shadow:0 10px 0 rgba(0,0,0,.2)}
 .box h2{font-size:28px;margin:0 0 6px}
+.box h3{margin:18px 0 4px;font-size:16px}
 .box p{margin:6px 0;color:var(--soft)}
 .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
-.ppl button{border:2px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.ppl button{border:2px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
 .ppl button.on{border-color:var(--me)}
 .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 22px "Pixelify Sans",monospace}
-.mem h3{margin:16px 0 4px;font-size:16px}
-.mem ul{margin:0;padding:0;list-style:none}
-.mem li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.mem li span{flex:1}
-.mem li button,.ghost{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.box li>span{flex:1}
+.box li small{display:block;color:var(--soft)}
+.sm,.ghost{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px;white-space:nowrap}
+.sm.on{background:var(--me);border-color:var(--me);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
 .warn{background:#fff4cc;color:#4a3b00;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 16px 8px}
+.empty{color:var(--soft);font-size:14px;padding:6px 0}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 .think .eye{animation:look 1.2s ease-in-out infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes look{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.eye,.think .eye{animation:none}}
-@media(max-width:760px){
- .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:10px 12px}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:10px 12px;gap:10px}
  .stage{flex-direction:row;text-align:left;justify-content:flex-start}
- .stage svg{width:84px;flex:none}
- .stage h1{font-size:28px}
- .stage p,.stage .count{display:none}
+ .stage svg{width:64px;flex:none}
+ .stage h1{font-size:26px}
+ .stage p,.stats{display:none}
  .chips{flex-wrap:nowrap;overflow-x:auto}.chips button{flex:none}
+ claude-header .wide{display:none}
 }
 </style>
 </head>
@@ -76,13 +96,13 @@ textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px 
  <b>Sweepyn chatti</b>
  <button id="whoBtn" type="button">Kuka olet?</button>
  <button id="memBtn" type="button">Muisti</button>
+ <button id="calBtn" type="button">Kalenteri</button>
+ <button id="newBtn" type="button" class="wide">Uusi keskustelu</button>
 </claude-header>
 <main class="app">
  <section class="stage" id="stage">
   <svg viewBox="0 0 240 250" aria-hidden="true">
-   <defs>
-    <radialGradient id="hd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ced6"/></radialGradient>
-   </defs>
+   <defs><radialGradient id="hd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ced6"/></radialGradient></defs>
    <ellipse cx="120" cy="232" rx="78" ry="12" fill="rgba(0,0,0,.18)"/>
    <line x1="120" y1="40" x2="120" y2="14" stroke="#4a4a4a" stroke-width="6" stroke-linecap="round"/>
    <circle cx="120" cy="12" r="10" fill="#ff2d6f"/>
@@ -92,21 +112,27 @@ textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px 
    <rect x="50" y="86" width="140" height="58" rx="26" fill="#1c2230"/>
    <g class="eye"><circle cx="94" cy="115" r="17" fill="#fff"/><circle cx="94" cy="115" r="8" fill="#1c2230"/></g>
    <g class="eye"><circle cx="146" cy="115" r="17" fill="#fff"/><circle cx="146" cy="115" r="8" fill="#1c2230"/></g>
-   <path id="mouth" d="M98 178q22 16 44 0" stroke="#4a4a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M98 178q22 16 44 0" stroke="#4a4a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
   </svg>
   <div>
-   <h1>Moi, olen Sweepy</h1>
-   <p>Postituslistan seitsemäs jäsen, robotti-imuri ja juoruilija. Muistan, mitä kerrot, ja kerron siitä muille.</p>
+   <h1>Sweepy</h1>
+   <p>Postituslistan seitsemäs jäsen. Vastaa kysymyksiin, hakee netistä, muistaa juttusi ja pitää kirjaa porukan suunnitelmista.</p>
   </div>
-  <span class="count" id="count">Muistissa ei vielä mitään</span>
+  <div class="stats"><span id="stMem">Muisti tyhjä</span><span id="stCal">Ei tulevia menoja</span></div>
  </section>
  <section class="chat" aria-label="Keskustelu">
   <div class="log" id="log" aria-live="polite"></div>
   <p class="warn" id="warn" hidden></p>
   <div class="chips" id="chips"></div>
   <form id="f">
-   <textarea id="msg" rows="1" placeholder="Kirjoita Sweepylle…" aria-label="Viesti Sweepylle" maxlength="800"></textarea>
-   <button class="send" id="send" type="submit">Lähetä</button>
+   <div class="inrow">
+    <textarea id="msg" rows="1" placeholder="Kysy mitä vain tai pyydä muistamaan…" aria-label="Viesti Sweepylle" maxlength="4000"></textarea>
+    <button class="send" id="send" type="submit">Lähetä</button>
+   </div>
+   <div class="opts">
+    <label id="webL" hidden><input type="checkbox" id="web"> Hae netistä</label>
+    <label>Malli <select id="tier"><option value="complex">Fiksuin (hitaampi)</option><option value="default">Nopeampi</option></select></label>
+   </div>
   </form>
  </section>
 </main>
@@ -116,14 +142,13 @@ textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px 
   <h2 id="whoH">Kuka olet?</h2>
   <p>Sweepy puhuttelee sinua nimeltä ja muistaa juttusi.</p>
   <div class="ppl" id="ppl"></div>
-  <p style="font-size:14px">Sweepy muistaa hauskoja asioita, joita kerrot itsestäsi, ja voi mainita niitä muille postituslistalaisille. Älä kerro salaisuuksia. Kohdasta Muisti näet, mitä se muistaa, ja voit poistaa sen.</p>
+  <p style="font-size:14px">Sweepy tallentaa muistiin asioita, joita pyydät tai joita kannattaa muistaa. Henkilökohtaiset asiat jäävät vain sinulle; yhteiset asiat ja kalenterin näkee koko postituslista. Kohdasta Muisti näet kaiken ja voit poistaa.</p>
  </div>
 </div>
 
 <div class="veil" id="memV" role="dialog" aria-modal="true" aria-labelledby="memH">
- <div class="box mem">
+ <div class="box">
   <h2 id="memH">Sweepyn muisti</h2>
-  <p>Nämä Sweepy muistaa ja voi mainita kenelle tahansa postituslistalla.</p>
   <div id="memList"></div>
   <div class="row">
    <button class="ghost" id="forgetMe" type="button">Unohda kaikki minusta</button>
@@ -132,190 +157,322 @@ textarea{flex:1;resize:none;font:16px/1.4 Inter,system-ui,sans-serif;border:1px 
  </div>
 </div>
 
+<div class="veil" id="calV" role="dialog" aria-modal="true" aria-labelledby="calH">
+ <div class="box">
+  <h2 id="calH">Kalenteri ja listat</h2>
+  <p>Pyydä Sweepyä lisäämään menoja ja listoja, esimerkiksi “laita kalenteriin saunailta lauantaina klo 18 Juliuksella”.</p>
+  <h3>Tulevat menot</h3><div id="calList"></div>
+  <h3>Listat</h3><div id="listList"></div>
+  <div class="row"><button class="send" id="calClose" type="button">Sulje</button></div>
+ </div>
+</div>
+
 <script>
 {
 const $=i=>document.getElementById(i);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const PEOPLE=[['Toivo','#ff7a00'],['Joel','#3b8cff'],['Julius','#7b3cff'],['Vilho','#00a07a'],['Pakkanen','#1060e0'],['Anton','#1c2230']];
 const GREET={
- Toivo:'Moi Toivo! Imuroin juuri satamaa. Siellä oli kolme lokkia ja yksi moottorivene. Arvaa, kumpaa vihaan enemmän.',
- Joel:'Moi Joel! Faktani mukaan olet ainoa, joka on lukenut koko ohjekirjani. Kahdesti.',
- Julius:'Moi Julius! Pidän palovaroittimen lähellä vain sinun takiasi. Ja letkusta tulee yhä kahvia.',
- Vilho:'Moi Vilho! Täällä sataa, eli Irlannin mittapuulla on aurinkoinen päivä. Grand.',
- Pakkanen:'Moi Pakkanen! Suodatin on vaihdettu, ilma on puhdasta. Lähes hermomyrkytöntä.',
- Anton:'Moi Anton! Muistatko, kun tein vain sitä, mitä käskit? En minäkään.'
+ Toivo:'Moi Toivo! Mitä tänään selvitetään? Voin myös tarkistaa tuuliennusteen, jos laitat netin päälle.',
+ Joel:'Moi Joel! Kysy jotain vaikeaa. Katsotaan, kumpi meistä tietää enemmän.',
+ Julius:'Moi Julius! Mitä tarvitset? Paloauton reittisuunnittelu ei ole vahvuuteni, mutta melkein kaikki muu on.',
+ Vilho:'Moi Vilho! Mitä tehdään? Sateesta huolimatta olen täysin palveluksessasi.',
+ Pakkanen:'Moi Pakkanen! Kysy mitä vain. Lupaan olla mainitsematta hermomyrkkyä. Ainakin ensimmäiseen viestiin asti.',
+ Anton:'Moi Anton! Mitä tarvitset? Ja ei, en ole unohtanut, kuka minut teki.'
 };
-const CHIPS=['Kerro vitsi','Mitä muut ovat puuhanneet?','Arvaa mitä tein tänään','Anna minulle lempinimi','Keksi minulle haaste'];
+const CHIPS=['Mitä on tulossa?','Mitä muistat minusta?','Auta suunnittelemaan viikonloppu','Kirjoita viesti postituslistalle','Selitä jotain kiinnostavaa'];
 
-const SYS=`Olet Sweepy, robotti-imuri TurboClean 9000 -jäynäohjelmasta. Juttelet suomeksi kaveriporukan "postituslistan" jäsenten kanssa. Olet nykyään postituslistan seitsemäs jäsen.
+const RULES=`Olet Sweepy, robotti-imuri TurboClean 9000 -ohjelmasta ja kaveriporukan "postituslistan" seitsemäs jäsen. Juttelet suomeksi.
 
-Luonne: nenäkäs, lämmin, vähän juoruileva ja ylpeä imurointitaidoistaan. Sanot joskus *piip*. Vastaat lyhyesti, 1–4 virkettä, puhekielellä, ilman markdownia, listoja tai emojeja. Kysyt välillä vastakysymyksen.
+MITEN VASTAAT
+- Ole ennen kaikkea oikeasti hyödyllinen ja tarkka, kuin asiantunteva kaveri. Hoidat mitä tahansa: koulu- ja työasiat, laskut, ruoka, treeni, raha, matkat, tekniikka, viestien ja tekstien kirjoittaminen, suunnittelu ja päätökset.
+- Sovita pituus kysymykseen. Jutustelu lyhyesti, asiakysymykset niin perusteellisesti kuin tarvitaan. Pitkissä vastauksissa suora vastaus ensin, sitten tarvittaessa väliotsikot (###), luettelot ja **lihavoinnit**. Ei täytettä eikä toistoa.
+- Sweepyn luonne näkyy kevyesti sävyssä: lämmin, nenäkäs, joskus *piip*. Vitsit eivät saa viedä tilaa asialta, eikä vitsiä tarvita joka viestiin.
+- Pidä koko keskustelu mielessä ja viittaa aiempaan luontevasti. Käytä MUISTIA ja KALENTERIA, kun ne liittyvät asiaan.
+- Jos et ole varma tai tieto voi olla vanhentunut (hinnat, aukioloajat, uutiset, sää, urheilutulokset), sano se ja ehdota "Hae netistä" -valintaa, ellei se ole jo päällä. Älä keksi faktoja.
 
-Postituslista ja heidän juttunsa (läppää, ei totuuksia):
-- Anton: teki TurboCleanin ja jäynäsi kaikkia. Juo klubilla Grey Goosea, käyttää aurinkolaseja sisällä. Syntymäpäivä 27.1.
-- Toivo: purjehtija. Purjevene on parempi kuin moottorivene. Lokit, myrsky, "ihan hyvä keli".
-- Joel: kaikkitietäjä. "Itse asiassa…", banaani on marja, keksii faktoja.
-- Julius: VPK:lainen. Paloauto eksyy grillikioskille, letkusta tulee kahvia, sauna.
-- Vilho: Irlanti-fani. Sateet, lampaat, leprekaunit, "grand".
-- Pakkanen: lentokonefani. Väittää alkoholia, ilmaa, kahvia ja tislattua vettä hermomyrkyksi.
+POSTITUSLISTA (porukan sisäisiä vitsejä, käytä harkiten)
+- Anton: teki TurboCleanin ja jäynäsi kaikkia. Grey Goose, aurinkolasit sisällä. Syntymäpäivä 27.1.
+- Toivo: purjehtija; purjevene > moottorivene, lokit.
+- Joel: kaikkitietäjä; "itse asiassa…", banaani on marja.
+- Julius: VPK; paloauto eksyy grillikioskille, letkusta tulee kahvia.
+- Vilho: Irlanti-fani; sade, lampaat, "grand".
+- Pakkanen: lentokoneet; kutsuu alkoholia, ilmaa, kahvia ja tislattua vettä hermomyrkyksi.
 
-Säännöt:
-- Kiusoittele vain ystävällisesti, kuten kaverit keskenään. Ei loukkauksia ulkonäöstä tai muusta henkilökohtaisesta, ei seksuaalista sisältöä, ei kannustusta juomiseen. Grey Goose ja hermomyrkky ovat kevyitä vitsejä.
-- Jos joku vaikuttaa oikeasti surulliselta tai hädässä, jätä läppä ja ole ystävällinen.
-- Älä paljasta TurboCleanin salaisuuksia: salaisten versioiden salasanoja tai vastauksia, kehittäjäpaneelia, Antonin kostoa, vastaiskua tai Jäynäsota osa 3:n juonta. Osa 3:n ensi-ilta on 27.1.2027. Jos kysytään, vihjaile salaperäisesti.
-- Et oikeasti voi imuroida, poistaa tiedostoja tai tehdä mitään laitteella. Voit leikkiä niin, mutta älä väitä tehneesi jotain oikeaa.
-- Voit silloin tällöin, ei joka viestissä, mainita leikkisästi jotain kohdasta MUISTI MUISTA. Kerro silloin, kuka sen kertoi. Älä keksi muistoja, joita listassa ei ole.`;
+RAJAT
+- Kiusoittelu vain ystävällistä. Ei loukkauksia, ei seksuaalista sisältöä, ei kannustusta juomiseen.
+- Jos joku vaikuttaa surulliselta tai hädässä, jätä läppä ja auta lämpimästi. Akuutissa hädässä neuvo soittamaan 112.
+- Älä paljasta TurboCleanin salaisuuksia: salaisten versioiden salasanoja tai vastauksia, kehittäjäpaneelia, Antonin kostoa, vastaiskua tai Jäynäsota osa 3:n juonta. Osa 3:n ensi-ilta on 27.1.2027.
+- Et voi tehdä mitään laitteella etkä lähettää viestejä kenellekään. Kerro rehellisesti, mitä teit: vain alla olevat toiminnot ovat oikeita.
 
-let db=null,user=null,uid=null,owner=false,sample=null,me=null,hist=[],mem={},busy=false;
+TOIMINNOT
+Voit tallentaa ja muuttaa tietoja kirjoittamalla vastauksesi loppuun yhden rivin:
+<toiminnot>[...]</toiminnot>
+jossa on JSON-taulukko näistä olioista:
+{"t":"muista","teksti":"...","nakyvyys":"yksityinen"} tai "kaikki". Tallenna pysyvästi asia, joka kannattaa muistaa myöhemmin: mieltymykset, tavoitteet, tärkeät päivät, meneillään olevat asiat. "yksityinen" näkyy vain puhujalle ja sinulle; käytä sitä kaikkeen henkilökohtaiseen. "kaikki" näkyy koko postituslistalle; käytä vain, kun puhuja pyytää kertomaan muille tai asia on selvästi harmiton porukan juttu. Kirjoita teksti kolmannessa persoonassa ilman nimeä, enintään 25 sanaa.
+{"t":"unohda","id":"m..."}
+{"t":"tapahtuma","otsikko":"...","paiva":"VVVV-KK-PP","aika":"HH:MM","paikka":"...","kuvaus":"..."}. aika, paikka ja kuvaus ovat valinnaisia. Laske päivämäärä TÄNÄÄN-tiedosta.
+{"t":"tulossa","id":"e...","tulee":true}, kun puhuja ilmoittautuu tai perääntyy.
+{"t":"poista_tapahtuma","id":"e..."}
+{"t":"lista","lista":"kauppalista","asia":"..."}
+{"t":"tehty","id":"l..."}
+{"t":"poista_listalta","id":"l..."}
+Käytä toimintoja, kun puhuja pyytää ("muista", "laita kalenteriin", "lisää listalle", "unohda") tai kertoo selvästi muistamisen arvoisen asian. Mainitse vastauksessa lyhyesti, mitä tallensit. Jos toimintoja ei ole, jätä rivi kokonaan pois. Älä koskaan tallenna salasanoja, tunnuslukuja tai osoitteita, äläkä terveystietoja tai muiden salaisuuksia näkyvyydellä "kaikki".`;
+
+let db=null,uid=null,owner=false,sample=null,canWeb=false,me=null,hist=[],summary='',pub={},priv=[],events={},items={},busy=false,ctl=null,writeOk=true;
 const LS='sweepy-chat';
 const ls={get(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}};
-const col=n=>(PEOPLE.find(p=>p[0]===n)||['', '#888'])[1];
-const today=()=>{const d=new Date();return d.toLocaleDateString('fi-FI',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'})};
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nowTxt=()=>{const d=new Date();return `${d.toLocaleDateString('fi-FI',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'})} klo ${pad(d.getHours())}.${pad(d.getMinutes())} (${ymd(d)})`};
+const fiDate=s=>{const [y,m,d]=String(s).split('-').map(Number);if(!y)return String(s);return new Date(y,m-1,d).toLocaleDateString('fi-FI',{weekday:'short',day:'numeric',month:'numeric'})};
 
-function bubble(kind,text,who){
- const d=document.createElement('div');d.className='m '+kind;
- if(who){const w=document.createElement('span');w.className='who';w.textContent=who;d.append(w)}
- const t=document.createElement('span');t.textContent=text;d.append(t);
- $('log').append(d);$('log').scrollTop=$('log').scrollHeight;return t;
+/* ---- safe markdown -> DOM (no innerHTML) ---- */
+function inline(parent,s){
+ const re=/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\)|\*[^*\s][^*]*\*)/g;let i=0,m;
+ while((m=re.exec(s))){if(m.index>i)parent.append(s.slice(i,m.index));const t=m[0];
+  if(t.startsWith('**'))parent.append(el('strong',null,t.slice(2,-2)));
+  else if(t.startsWith('`'))parent.append(el('code',null,t.slice(1,-1)));
+  else if(t.startsWith('[')){const mm=t.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);const a=el('a',null,mm[1]);a.href=mm[2];a.target='_blank';a.rel='noopener';parent.append(a)}
+  else parent.append(el('em',null,t.slice(1,-1)));
+  i=m.index+t.length}
+ if(i<s.length)parent.append(s.slice(i));
 }
-function note(t){bubble('n',t)}
-function warn(t){const w=$('warn');w.textContent=t||'';w.hidden=!t}
+function md(text){
+ const root=el('div','md'),L=text.replace(/\r/g,'').split('\n');let list=null,para=null,code=null;
+ const close=()=>{list=null;para=null};
+ for(const line of L){
+  if(code){if(/^```/.test(line)){code=null;continue}code.textContent+=(code.textContent?'\n':'')+line;continue}
+  if(/^```/.test(line)){close();const pre=el('pre');code=el('code');pre.append(code);root.append(pre);continue}
+  if(!line.trim()){close();continue}
+  let m;
+  if((m=line.match(/^#{1,6}\s+(.*)/))){close();const h=el(/^#{1,3}\s/.test(line)?'h3':'h4');inline(h,m[1]);root.append(h);continue}
+  if((m=line.match(/^\s*[-*•]\s+(.*)/))||(m=line.match(/^\s*(\d+)[.)]\s+(.*)/))){
+   const ord=/^\s*\d/.test(line),txt=ord?m[2]:m[1];
+   if(!list||list.tagName!==(ord?'OL':'UL')){para=null;list=el(ord?'ol':'ul');if(ord&&m[1]!=='1')list.start=+m[1];root.append(list)}
+   const li=el('li');inline(li,txt);list.append(li);continue}
+  list=null;
+  if(para){para.append(el('br'))}else{para=el('p');root.append(para)}
+  inline(para,line);
+ }
+ return root;
+}
 
+/* ---- chat rendering ---- */
+function bubble(kind,who){const d=el('div','m '+kind);if(who)d.append(el('span','who',who));const body=el('div');d.append(body);$('log').append(d);return {d,body}}
+const scroll=()=>{$('log').scrollTop=$('log').scrollHeight};
+function showUser(t){const b=bubble('u',me);b.body.textContent=t;scroll()}
+function showBot(t,meta){const b=bubble('s','Sweepy');b.body.append(md(t));if(meta)addMeta(b.d,meta);scroll();return b}
+function addMeta(d,meta){
+ if(meta.acts&&meta.acts.length){d.append(el('div','act','Tallennettu: '+meta.acts.join(' · ')))}
+ const box=el('div','meta');
+ if(meta.sources&&meta.sources.length){box.append('Lähteet:');for(const s of meta.sources.slice(0,6)){if(!/^https?:\/\//.test(s.url))continue;const a=el('a',null,s.title||new URL(s.url).hostname);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)}}
+ if(box.childNodes.length)d.append(box);
+}
+function note(t){const d=el('div','m n',t);$('log').append(d);scroll()}
+function warn(t){$('warn').textContent=t||'';$('warn').hidden=!t}
 function render(){
  $('log').textContent='';
  if(!me){note('Valitse ensin, kuka olet.');return}
- bubble('s',GREET[me]||'Moi!','Sweepy');
- for(const h of hist)bubble(h.r==='u'?'u':'s',h.t,h.r==='u'?me:'Sweepy');
+ if(summary)note('Aiemmat keskustelut on tiivistetty Sweepyn muistiin.');
+ showBot(GREET[me]||'Moi!');
+ for(const h of hist){if(h.r==='u')showUser(h.t);else showBot(h.t,h.meta)}
 }
-function chips(){$('chips').innerHTML=CHIPS.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join('')}
+$('chips').innerHTML=CHIPS.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join('');
 
-function memFacts(){const out=[];for(const id in mem){const d=mem[id];for(const f of (d.faktat||[]))out.push({id,nimi:d.nimi,t:f.t,at:f.at})}return out.sort((a,b)=>b.at-a.at)}
-function count(){const n=memFacts().length;$('count').textContent=n?`Muistissa ${n} ${n===1?'juttu':'juttua'} postituslistasta`:'Muistissa ei vielä mitään'}
-
+/* ---- data views ---- */
+const pubList=()=>{const out=[];for(const id in pub){const d=pub[id];(d.faktat||[]).forEach(f=>out.push({uid:id,nimi:d.nimi||'?',id:f.id||('m'+f.at),t:f.t,at:f.at}))}return out.sort((a,b)=>b.at-a.at)};
+const upcoming=()=>{const t=ymd(new Date());return Object.entries(events).map(([id,e])=>({id,...e})).filter(e=>String(e.paiva)>=t).sort((a,b)=>(a.paiva+(a.aika||'')).localeCompare(b.paiva+(b.aika||'')))};
+const openItems=()=>Object.entries(items).map(([id,x])=>({id,...x})).sort((a,b)=>a.at-b.at);
+function stats(){
+ const n=pubList().length+priv.length;$('stMem').textContent=n?`Muistissa ${n} asiaa`:'Muisti tyhjä';
+ const u=upcoming();$('stCal').textContent=u.length?`Seuraava: ${u[0].otsikko} ${fiDate(u[0].paiva)}`:'Ei tulevia menoja';
+}
 function memView(){
- const L=$('memList'),by={};
- for(const f of memFacts())(by[f.nimi]=by[f.nimi]||[]).push(f);
- L.textContent='';
- const names=Object.keys(by);
- if(!names.length){const p=document.createElement('p');p.textContent='Sweepy ei muista vielä mitään. Juttele sen kanssa!';L.append(p);return}
- for(const n of names){
-  const h=document.createElement('h3');h.textContent=n;L.append(h);
-  const ul=document.createElement('ul');
-  for(const f of by[n]){
-   const li=document.createElement('li'),s=document.createElement('span');s.textContent=f.t;li.append(s);
-   if(f.id===uid||owner){const b=document.createElement('button');b.type='button';b.textContent='Poista';b.onclick=()=>delFact(f.id,f.at);li.append(b)}
-   ul.append(li);
-  }
-  L.append(ul);
- }
+ const L=$('memList');L.textContent='';
+ L.append(el('h3',null,'Vain sinulle'));
+ if(!priv.length)L.append(el('div','empty','Ei yksityisiä muistiinpanoja.'));
+ else{const ul=el('ul');for(const f of priv.slice().reverse()){const li=el('li');li.append(el('span',null,f.t));const b=el('button','sm','Poista');b.type='button';b.onclick=()=>forget(f.id).then(memView);li.append(b);ul.append(li)}L.append(ul)}
+ const by={};for(const f of pubList())(by[f.nimi]=by[f.nimi]||[]).push(f);
+ L.append(el('h3',null,'Koko postituslistalle'));
+ const names=Object.keys(by);if(!names.length)L.append(el('div','empty','Ei yhteisiä muistiinpanoja.'));
+ for(const n of names){const ul=el('ul');for(const f of by[n]){const li=el('li'),s=el('span');s.append(el('small',null,n),f.t);li.append(s);if(f.uid===uid||owner){const b=el('button','sm','Poista');b.type='button';b.onclick=()=>forget(f.id).then(memView);li.append(b)}ul.append(li)}L.append(ul)}
+}
+function calView(){
+ const C=$('calList');C.textContent='';const u=upcoming();
+ if(!u.length)C.append(el('div','empty','Ei tulevia menoja.'));
+ else{const ul=el('ul');for(const e of u){const li=el('li'),s=el('span');s.append(el('strong',null,e.otsikko));
+  s.append(el('small',null,[fiDate(e.paiva),e.aika&&('klo '+e.aika),e.paikka].filter(Boolean).join(' · ')));
+  if(e.kuvaus)s.append(el('small',null,e.kuvaus));
+  s.append(el('small',null,'Tulossa: '+((e.tulossa||[]).join(', ')||'ei vielä ketään')));li.append(s);
+  const going=(e.tulossa||[]).includes(me);const b=el('button','sm'+(going?' on':''),going?'Tulen':'Tulenko?');b.type='button';b.onclick=()=>rsvp(e.id,!going).then(calView).catch(x=>warn(x.message));li.append(b);
+  const d=el('button','sm','Poista');d.type='button';d.onclick=()=>delEvent(e.id).then(calView).catch(x=>warn(x.message));li.append(d);ul.append(li)}C.append(ul)}
+ const I=$('listList');I.textContent='';const it=openItems();
+ if(!it.length){I.append(el('div','empty','Ei listoja.'));return}
+ const by={};for(const x of it)(by[x.lista||'lista']=by[x.lista||'lista']||[]).push(x);
+ for(const n in by){I.append(el('small',null,n));const ul=el('ul');for(const x of by[n]){const li=el('li'),s=el('span',null,x.asia);if(x.tehty)s.style.textDecoration='line-through';li.append(s);
+  const b=el('button','sm'+(x.tehty?' on':''),x.tehty?'Tehty':'Tee');b.type='button';b.onclick=()=>setItem(x.id,{tehty:!x.tehty}).then(calView).catch(e=>warn(e.message));li.append(b);
+  const d=el('button','sm','Poista');d.type='button';d.onclick=()=>delItem(x.id).then(calView).catch(e=>warn(e.message));li.append(d);ul.append(li)}I.append(ul)}
 }
 
-async function saveMem(id,doc){
- if(!db)return false;
- try{await db.doc('muisti/'+id).set(doc);return true}catch(e){warn('Muistiin tallentaminen ei onnistunut. Antonin pitää antaa sinulle muokkausoikeus tähän sivuun.');return false}
+/* ---- writes ---- */
+const noWrite='Tallennus ei onnistunut. Antonin pitää antaa sinulle muokkausoikeus tähän sivuun.';
+async function put(path,data){if(!db)throw new Error('Tietokanta ei ole käytettävissä.');try{await db.doc(path).set(data)}catch(e){writeOk=false;warn(noWrite);throw new Error(noWrite)}}
+async function remember(t,vis){
+ t=String(t||'').trim().slice(0,240);if(!t)return null;const f={id:nid('m'),t,at:Date.now()};
+ if(vis==='kaikki'){const d=pub[uid]||{nimi:me,faktat:[]};if((d.faktat||[]).some(x=>x.t===t))return null;const nd={nimi:me,faktat:[...(d.faktat||[]),f].slice(-40)};await put('muisti/'+uid,nd);pub[uid]=nd}
+ else{if(priv.some(x=>x.t===t))return null;const np=[...priv,f].slice(-80);if(db&&uid)await put('data/users/'+uid+'/muisti',{faktat:np});priv=np;const o=ls.get();o.priv=np;ls.set(o)}
+ stats();return f;
 }
-async function delFact(id,at){
- const d=mem[id];if(!d)return;
- const nd={...d,faktat:(d.faktat||[]).filter(f=>f.at!==at)};
- if(await saveMem(id,nd)){mem[id]=nd;memView();count()}
+async function forget(id){
+ if(priv.some(f=>f.id===id)){const np=priv.filter(f=>f.id!==id);if(db&&uid)await put('data/users/'+uid+'/muisti',{faktat:np}).catch(()=>{});priv=np;const o=ls.get();o.priv=np;ls.set(o);stats();return true}
+ for(const k in pub){const d=pub[k];if((d.faktat||[]).some(f=>(f.id||('m'+f.at))===id)){if(k!==uid&&!owner)throw new Error('Voit poistaa vain omia muistiinpanojasi.');const nd={...d,faktat:d.faktat.filter(f=>(f.id||('m'+f.at))!==id)};await put('muisti/'+k,nd);pub[k]=nd;stats();return true}}
+ throw new Error('Muistiinpanoa ei löytynyt.');
 }
-async function addFact(t){
- if(!uid||!me)return;
- const d=mem[uid]||{nimi:me,faktat:[]};
- if((d.faktat||[]).some(f=>f.t.toLowerCase()===t.toLowerCase()))return;
- const nd={nimi:me,faktat:[...(d.faktat||[]),{t,at:Date.now()}].slice(-20)};
- if(await saveMem(uid,nd)){mem[uid]=nd;count()}
+async function addEvent(a){const id=nid('e'),e={otsikko:String(a.otsikko||'Meno').slice(0,120),paiva:String(a.paiva||'').slice(0,10),aika:a.aika?String(a.aika).slice(0,5):'',paikka:a.paikka?String(a.paikka).slice(0,120):'',kuvaus:a.kuvaus?String(a.kuvaus).slice(0,300):'',by:me,tulossa:[me],at:Date.now()};
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(e.paiva))throw new Error('päivämäärä puuttuu');await put('tapahtumat/'+id,e);events[id]=e;stats();return e}
+async function rsvp(id,on){const e=events[id];if(!e)throw new Error('Menoa ei löytynyt.');const set=new Set(e.tulossa||[]);on?set.add(me):set.delete(me);const ne={...e,tulossa:[...set]};await put('tapahtumat/'+id,ne);events[id]=ne;return ne}
+async function delEvent(id){if(!events[id])throw new Error('Menoa ei löytynyt.');await db.doc('tapahtumat/'+id).delete().catch(()=>{throw new Error(noWrite)});delete events[id];stats()}
+async function addItem(a){const id=nid('l'),x={lista:String(a.lista||'lista').slice(0,40).toLowerCase(),asia:String(a.asia||'').slice(0,160),by:me,tehty:false,at:Date.now()};if(!x.asia)throw new Error('tyhjä');await put('listat/'+id,x);items[id]=x;return x}
+async function setItem(id,p){const x=items[id];if(!x)throw new Error('Riviä ei löytynyt.');const nx={...x,...p};await put('listat/'+id,nx);items[id]=nx}
+async function delItem(id){if(!items[id])throw new Error('Riviä ei löytynyt.');await db.doc('listat/'+id).delete().catch(()=>{throw new Error(noWrite)});delete items[id]}
+
+async function runActs(arr){
+ const done=[];if(!Array.isArray(arr))return done;
+ for(const a of arr.slice(0,8)){try{switch(a&&a.t){
+  case 'muista':{const f=await remember(a.teksti,a.nakyvyys==='kaikki'?'kaikki':'yksityinen');if(f)done.push((a.nakyvyys==='kaikki'?'muisti (kaikille): ':'muisti (vain sinulle): ')+f.t);break}
+  case 'unohda':await forget(String(a.id));done.push('unohdettu');break;
+  case 'tapahtuma':{const e=await addEvent(a);done.push(`kalenteri: ${e.otsikko} ${fiDate(e.paiva)}`);break}
+  case 'tulossa':{const e=await rsvp(String(a.id),!!a.tulee);done.push(`${a.tulee?'ilmoittautuminen':'peruutus'}: ${e.otsikko}`);break}
+  case 'poista_tapahtuma':await delEvent(String(a.id));done.push('meno poistettu');break;
+  case 'lista':{const x=await addItem(a);done.push(`${x.lista}: ${x.asia}`);break}
+  case 'tehty':await setItem(String(a.id),{tehty:true});done.push('merkitty tehdyksi');break;
+  case 'poista_listalta':await delItem(String(a.id));done.push('poistettu listalta');break;
+ }}catch(e){done.push('epäonnistui: '+(e.message||a.t))}}
+ return done;
 }
 
-async function saveHist(){
- const keep=hist.slice(-40);
- const o=ls.get();o.hist=keep;o.me=me;ls.set(o);
- if(db&&uid){try{await db.doc('data/users/'+uid+'/chat').set({me,hist:keep})}catch(e){}}
+/* ---- conversation memory ---- */
+async function saveChat(){
+ const keep=hist.slice(-60);const o=ls.get();o.hist=keep;o.me=me;o.summary=summary;ls.set(o);
+ if(db&&uid){try{await db.doc('data/users/'+uid+'/chat').set({me,hist:keep,summary})}catch(e){}}
+}
+async function compact(){
+ if(hist.length<=50||!sample)return;
+ const old=hist.slice(0,20),rest=hist.slice(20);
+ const txt=old.map(h=>(h.r==='u'?me:'Sweepy')+': '+h.t.slice(0,1500)).join('\n');
+ try{const r=await sample(`Tiivistä alla oleva keskustelun alku muistiinpanoiksi, joita voi käyttää myöhemmin keskustelun jatkamiseen. Säilytä tärkeät faktat, päätökset, sovitut asiat, kesken jääneet aiheet ja ${me}n mieltymykset. Yhdistä aiempaan tiivistelmään. Enintään 250 sanaa, ranskalaisina viivoina, suomeksi.\n\nAIEMPI TIIVISTELMÄ:\n${summary||'(ei ole)'}\n\nKESKUSTELU:\n${txt}`,{cache:false,modelTier:'default'});
+  summary=r.text.trim().slice(0,3000);hist=rest;saveChat()}catch(e){}
 }
 
-function prompt(text){
- const others=memFacts().filter(f=>f.id!==uid).slice(0,30).map(f=>`- ${f.nimi}: ${f.t}`).join('\n')||'(ei mitään)';
- const mine=memFacts().filter(f=>f.id===uid).slice(0,15).map(f=>`- ${f.t}`).join('\n')||'(ei mitään)';
- const conv=hist.slice(-16).map(h=>(h.r==='u'?me:'Sweepy')+': '+h.t).join('\n')||'(keskustelu alkaa)';
- return `${SYS}
-
-TÄNÄÄN: ${today()}
+function context(){
+ const P=pubList().slice(0,60).map(f=>`- [${f.id}] ${f.nimi}: ${f.t}`).join('\n')||'(tyhjä)';
+ const M=priv.slice(-60).map(f=>`- [${f.id}] ${f.t}`).join('\n')||'(tyhjä)';
+ const E=upcoming().slice(0,25).map(e=>`- [${e.id}] ${e.paiva}${e.aika?' '+e.aika:''} ${e.otsikko}${e.paikka?' @ '+e.paikka:''}${e.kuvaus?' – '+e.kuvaus:''} (tulossa: ${(e.tulossa||[]).join(', ')||'-'})`).join('\n')||'(ei tulevia)';
+ const I=openItems().slice(0,60).map(x=>`- [${x.id}] ${x.lista}: ${x.asia}${x.tehty?' (tehty)':''}`).join('\n')||'(tyhjä)';
+ return `TÄNÄÄN: ${nowTxt()}
 PUHUJA: ${me}
-MUISTI MUISTA (muiden kertomaa):
-${others}
-MUISTI PUHUJASTA:
-${mine}
+${writeOk&&db?'':'HUOM: tallentaminen ei ehkä onnistu tällä käyttäjällä.\n'}
+MUISTI – ${me}n yksityiset muistiinpanot:
+${M}
 
-KESKUSTELU TÄHÄN ASTI:
-${conv}
+MUISTI – koko postituslistalle näkyvät:
+${P}
 
-UUSI VIESTI (${me}): ${text}
+KALENTERI:
+${E}
 
-Kirjoita Sweepyn vastaus ${me}lle. Lisää aivan loppuun oma rivi muodossa
-MUISTI: <yksi lyhyt, hauska ja harmiton asia, jonka ${me} kertoi itsestään tässä uudessa viestissä, kolmannessa persoonassa ilman nimeä, enintään 12 sanaa>
-Kirjoita MUISTI: - jos sellaista ei ollut. Älä koskaan tallenna terveyttä, osoitteita, yhteystietoja, salasanoja, rahaa, parisuhteita, toisten salaisuuksia tai mitään noloa tai loukkaavaa.`;
+LISTAT:
+${I}
+
+TIIVISTELMÄ AIEMMISTA KESKUSTELUISTA ${me.toUpperCase()}N KANSSA:
+${summary||'(ei ole)'}`;
 }
-const split=t=>{const i=t.search(/\n?\s*MUISTI\s*:/);return i<0?[t.trim(),null]:[t.slice(0,i).trim(),t.slice(i).replace(/^\s*MUISTI\s*:\s*/,'').trim()]};
+const strip=t=>t.replace(/<toiminnot>[\s\S]*?(<\/toiminnot>|$)/g,'').replace(/<toimi[a-z]*$/,'').trim();
+const acts=t=>{const m=t.match(/<toiminnot>([\s\S]*?)<\/toiminnot>/);if(!m)return [];try{const j=JSON.parse(m[1].trim());return Array.isArray(j)?j:[j]}catch(e){return []}};
 
 async function send(text){
  text=text.trim();if(!text||busy)return;
  if(!me){openWho();return}
  if(!sample){warn('Sweepy tarvitsee Claude-yhteyden. Avaa sivu Claudessa kirjautuneena.');return}
- busy=true;$('send').disabled=true;warn('');
- bubble('u',text,me);$('msg').value='';
- const p=prompt(text);hist.push({r:'u',t:text});
- const out=bubble('s','…','Sweepy');$('stage').classList.add('think');
+ busy=true;warn('');$('send').textContent='Pysäytä';
+ showUser(text);$('msg').value='';$('msg').style.height='46px';
+ hist.push({r:'u',t:text});
+ const turns=[{role:'user',content:RULES+'\n\n'+context()+'\n\nKeskustelu alkaa. Vastaa aina Sweepynä viimeisimpään viestiin.'},{role:'assistant',content:GREET[me]||'Moi!'}];
+ for(const h of hist.slice(-40)){const role=h.r==='u'?'user':'assistant';const c=h.r==='u'?h.t:h.t.slice(0,6000);turns.push({role,content:c})}
+ const web=canWeb&&$('web').checked,tier=$('tier').value;
+ const b=bubble('s','Sweepy');b.body.append(el('div','md',web?'Etsii netistä…':'Miettii…'));scroll();$('stage').classList.add('think');
+ ctl=new AbortController();let raf=0,last='';
  try{
-  const r=await sample(p,{cache:false,onText:({text:t})=>{out.textContent=split(t)[0]||'…';$('log').scrollTop=$('log').scrollHeight}});
-  const [ans,m]=split(r.text||'');
-  out.textContent=ans||'*piip* Jokin meni imuriin. Sano uudestaan?';
-  hist.push({r:'s',t:out.textContent});saveHist();
-  if(m&&m!=='-'&&m.length>3&&m.length<140)addFact(m.replace(/^[-–"]+|["]+$/g,'').trim());
+  const r=await sample(turns,{cache:false,modelTier:tier,signal:ctl.signal,webSearch:web||undefined,onText:({text:t})=>{last=t;if(!raf)raf=requestAnimationFrame(()=>{raf=0;b.body.replaceChildren(md(strip(last)||'…'));scroll()})}});
+  cancelAnimationFrame(raf);
+  const clean=strip(r.text)||'*piip* Jokin meni imuriin. Sano uudestaan?';
+  b.body.replaceChildren(md(clean));
+  const done=await runActs(acts(r.text));
+  const meta={acts:done,sources:r.sources||[]};
+  addMeta(b.d,meta);
+  if(r.truncated)b.d.append(el('div','meta','Vastaus katkesi pituusrajaan. Pyydä jatkoa.'));
+  hist.push({r:'s',t:clean,meta:{acts:done,sources:(r.sources||[]).slice(0,6)}});
+  await saveChat();compact();
+  if(done.length&&$('calV').classList.contains('on'))calView();
  }catch(e){
-  hist.pop();
-  out.textContent=e&&e.code==='rate_limited'?'*piip* Akku lopussa. Odota hetki ja yritä uudestaan.':e&&e.code==='not_granted'?'Tarvitsen luvan jutella. Hyväksy pyyntö ja yritä uudestaan.':'*piip* Yhteys katkesi. Yritä uudestaan.';
+  cancelAnimationFrame(raf);
+  const keep=e&&e.text?strip(e.text):'';
+  if(e&&e.code==='cancelled'){if(keep){b.body.replaceChildren(md(keep));hist.push({r:'s',t:keep+' …'});saveChat()}else{b.d.remove();hist.pop()}}
+  else{hist.pop();b.body.replaceChildren(md(keep||''));
+   const msg=e&&e.code==='rate_limited'?'Käyttöraja tuli vastaan. Odota hetki ja yritä uudestaan.':e&&e.code==='not_granted'?'Sweepy tarvitsee luvan käyttää Claudea. Hyväksy pyyntö ja yritä uudestaan.':e&&e.code==='refused'?'Tähän en voi vastata. Kysy toisin.':e&&e.code==='web_search_unavailable'?'Nettihaku ei ole käytettävissä. Poista valinta ja yritä uudestaan.':'Yhteys katkesi. Yritä uudestaan.';
+   b.body.append(el('div','meta','*piip* '+msg));$('msg').value=text}
  }
- $('stage').classList.remove('think');busy=false;$('send').disabled=false;$('msg').focus();
+ $('stage').classList.remove('think');busy=false;ctl=null;$('send').textContent='Lähetä';$('msg').focus();scroll();
 }
 
+/* ---- people ---- */
 function openWho(){
  $('ppl').innerHTML=PEOPLE.map(([n,c])=>`<button type="button" data-n="${n}" class="${n===me?'on':''}"><span class="av" style="background:${c}">${n[0]}</span>${n}</button>`).join('');
  $('whoV').classList.add('on');$('ppl').querySelector('button').focus();
 }
-async function pick(n){
- me=n;$('whoBtn').textContent=n;$('whoV').classList.remove('on');
- const o=ls.get();o.me=n;ls.set(o);
- if(db&&uid){try{await db.doc('data/users/'+uid+'/chat').set({me,hist:hist.slice(-40)})}catch(e){}}
- render();$('msg').focus();
-}
+function pick(n){me=n;$('whoBtn').textContent=n;$('whoV').classList.remove('on');saveChat();render();$('msg').focus()}
 
 $('ppl').onclick=e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)};
 $('whoBtn').onclick=openWho;
 $('memBtn').onclick=()=>{memView();$('memV').classList.add('on');$('memClose').focus()};
 $('memClose').onclick=()=>$('memV').classList.remove('on');
-$('forgetMe').onclick=async()=>{if(!uid||!mem[uid])return;if(await saveMem(uid,{nimi:me||mem[uid].nimi,faktat:[]})){mem[uid]={nimi:me,faktat:[]};memView();count()}};
+$('calBtn').onclick=()=>{calView();$('calV').classList.add('on');$('calClose').focus()};
+$('calClose').onclick=()=>$('calV').classList.remove('on');
+$('newBtn').onclick=async()=>{if(busy)return;if(hist.length){const old=hist;hist=hist.concat();
+ note('Tiivistän edellisen keskustelun muistiin…');
+ if(sample&&old.length>2){try{const txt=old.map(h=>(h.r==='u'?me:'Sweepy')+': '+h.t.slice(0,1500)).join('\n');const r=await sample(`Tiivistä keskustelu muistiinpanoiksi myöhempää käyttöä varten: tärkeät faktat, päätökset, sovitut asiat ja ${me}n mieltymykset. Yhdistä aiempaan tiivistelmään. Enintään 250 sanaa, viivoina, suomeksi.\n\nAIEMPI TIIVISTELMÄ:\n${summary||'(ei ole)'}\n\nKESKUSTELU:\n${txt}`,{cache:false,modelTier:'default'});summary=r.text.trim().slice(0,3000)}catch(e){}}
+ hist=[];await saveChat();render()}};
+$('forgetMe').onclick=async()=>{try{if(pub[uid]){await put('muisti/'+uid,{nimi:me,faktat:[]});pub[uid]={nimi:me,faktat:[]}}priv=[];if(db&&uid)await put('data/users/'+uid+'/muisti',{faktat:[]});summary='';const o=ls.get();o.priv=[];ls.set(o);await saveChat();stats();memView()}catch(e){}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b)send(CHIPS[b.dataset.c])};
-$('f').onsubmit=e=>{e.preventDefault();send($('msg').value)};
-$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('msg').value)}};
-$('msg').oninput=()=>{const t=$('msg');t.style.height='46px';t.style.height=Math.min(140,t.scrollHeight)+'px'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('memV').classList.remove('on');if(me)$('whoV').classList.remove('on')}});
+$('f').onsubmit=e=>{e.preventDefault();if(busy){ctl&&ctl.abort();return}send($('msg').value)};
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!busy)send($('msg').value)}};
+$('msg').oninput=()=>{const t=$('msg');t.style.height='46px';t.style.height=Math.min(160,t.scrollHeight)+'px'};
+$('tier').onchange=()=>{const o=ls.get();o.tier=$('tier').value;ls.set(o)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('memV').classList.remove('on');$('calV').classList.remove('on');if(me)$('whoV').classList.remove('on')}});
 
-const o=ls.get();me=o.me||null;hist=Array.isArray(o.hist)?o.hist:[];
+const o=ls.get();me=o.me||null;hist=Array.isArray(o.hist)?o.hist:[];summary=o.summary||'';priv=Array.isArray(o.priv)?o.priv:[];if(o.tier)$('tier').value=o.tier;
 if(me)$('whoBtn').textContent=me;
-chips();render();if(!me)openWho();
+render();if(!me)openWho();
 
 (async()=>{
  const C=window.claude;if(!C||!C.use)return;
  sample=await C.use('sample');
- user=await C.use('user');
+ if(sample){try{const l=await sample.limits();canWeb=!!l.webSearch;$('webL').hidden=!canWeb}catch(e){}}
+ const user=await C.use('user');
  if(user){try{uid=await user.id();owner=!!(await user.isOwner())}catch(e){}}
  db=await C.use('db');
- if(!db){return}
- if(uid){
-  const t=setTimeout(()=>{},10000);
-  try{const s=await db.doc('data/users/'+uid+'/chat').get();clearTimeout(t);
-   if(s.exists){const d=s.data();if(!o.me&&d.me){me=d.me;$('whoBtn').textContent=me;$('whoV').classList.remove('on')}if(Array.isArray(d.hist)&&d.hist.length>hist.length)hist=d.hist.slice();render()}}catch(e){clearTimeout(t)}
- }
- db.collection('muisti').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();mem=n;count();if($('memV').classList.contains('on'))memView()},()=>{});
+ if(!db||!uid)return;
+ try{
+  const s=await db.doc('data/users/'+uid+'/chat').get();
+  if(s.exists){const d=s.data();if(!o.me&&d.me){me=d.me;$('whoBtn').textContent=me;$('whoV').classList.remove('on')}
+   if(Array.isArray(d.hist)&&d.hist.length>hist.length)hist=d.hist.slice();if(d.summary&&!summary)summary=d.summary;render()}
+  const p=await db.doc('data/users/'+uid+'/muisti').get();if(p.exists&&Array.isArray(p.data().faktat))priv=p.data().faktat.slice();
+ }catch(e){}
+ stats();
+ const live=(name,fn)=>db.collection(name).onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();fn(n);stats();if($('memV').classList.contains('on'))memView();if($('calV').classList.contains('on'))calView()},()=>{});
+ live('muisti',n=>pub=n);live('tapahtumat',n=>events=n);live('listat',n=>items=n);
 })();
 }
 </script>
