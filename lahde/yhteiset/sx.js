@@ -515,6 +515,15 @@ function osa3(){
   });
 }
 
+/* ---------- Sweepyn chatti: a link to the AI Sweepy page on Claude (the friends sign in with their own Claude account) ---------- */
+const CHAT_URL='https://claude.ai/artifact/DYzbFHNr34Jnzu24RNR7D7';
+function chat(){
+  open('Sweepyn chatti');
+  body(`<div class="sxc1"><h2>Sweepyn chatti</h2><div class="sxart">${H.bot()}</div><p>Tekoäly-Sweepy vastaa kysymyksiin, hakee tietoa netistä, muistaa juttusi ja pitää postituslistan yhteistä kalenteria ja listoja.</p><p>Chatti aukeaa selaimessa Claudessa. Kirjaudu omalla Claude-tililläsi. Jos sivu ei aukea, pyydä Antonia jakamaan se sinulle.</p><button class="sxbig" id="sxgo">Avaa Sweepyn chatti</button><h3>Linkki</h3><textarea id="sxurl" readonly rows="2">${CHAT_URL}</textarea><button id="sxcp">Kopioi linkki</button><p class="sxnote" id="sxm"></p></div>`);
+  q('#sxgo').onclick=async()=>{blip();const ok=H.openUrl?await H.openUrl(CHAT_URL):false;q('#sxm').textContent=ok?'Chatti aukeaa selaimessa.':'Selain ei auennut. Kopioi linkki ja avaa se itse.'};
+  q('#sxcp').onclick=async()=>{const a=q('#sxurl');a.select();try{await navigator.clipboard.writeText(CHAT_URL);q('#sxm').textContent='Linkki kopioitu.'}catch(x){try{document.execCommand('copy');q('#sxm').textContent='Linkki kopioitu.'}catch(y){q('#sxm').textContent='Valitse linkki ja kopioi se itse.'}}blip()};
+}
+
 /* ---------- tiles for the hosts' login screens ---------- */
 const ICON={
  bile:'<svg viewBox="0 0 60 60"><path d="M10 50L22 14l24 24z" fill="#ffd23f" stroke="#7a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M16 34l10 10M19 25l15 15" stroke="#ff4fa3" stroke-width="3"/><circle cx="44" cy="12" r="3" fill="#3dd6ff"/><circle cx="52" cy="24" r="3" fill="#7dff6a"/><circle cx="36" cy="6" r="2" fill="#ff4fa3"/></svg>',
@@ -522,8 +531,9 @@ const ICON={
  kortit:'<svg viewBox="0 0 60 60"><rect x="8" y="12" width="26" height="38" rx="4" fill="#fff" stroke="#123" stroke-width="3" transform="rotate(-12 21 31)"/><rect x="26" y="10" width="26" height="38" rx="4" fill="#ffd23f" stroke="#123" stroke-width="3" transform="rotate(10 39 29)"/><text x="34" y="36" font-size="16" font-family="Pixelify Sans,sans-serif" fill="#123">9</text></svg>',
  juhla:'<svg viewBox="0 0 60 60"><rect x="8" y="12" width="44" height="40" rx="5" fill="#fff" stroke="#123" stroke-width="3"/><rect x="8" y="12" width="44" height="11" fill="#e63946"/><path d="M18 8v8M42 8v8" stroke="#123" stroke-width="4"/><path d="M30 44l-7-7q-3-4 1-6t6 2q2-4 6-2t1 6z" fill="#ff4f7a"/></svg>',
  passi:'<svg viewBox="0 0 60 60"><rect x="12" y="6" width="36" height="48" rx="4" fill="#0b5a2a" stroke="#06331a" stroke-width="3"/><circle cx="30" cy="26" r="9" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M21 26h18M30 17q-5 9 0 18q5-9 0-18" stroke="#ffd23f" stroke-width="2" fill="none"/><path d="M20 44h20" stroke="#ffd23f" stroke-width="3"/></svg>',
+ chat:'<svg viewBox="0 0 60 60"><path d="M6 14q0-6 6-6h36q6 0 6 6v20q0 6-6 6H26l-12 10v-10h-2q-6 0-6-6z" fill="#fff" stroke="#123" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="16" width="32" height="14" rx="7" fill="#1c2230"/><circle cx="24" cy="23" r="4" fill="#fff"/><circle cx="36" cy="23" r="4" fill="#fff"/></svg>',
  oma:'<svg viewBox="0 0 60 60"><path d="M10 48l4-12L40 10l8 8-26 26z" fill="#ffd23f" stroke="#7a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M10 48l12-4" stroke="#7a5a00" stroke-width="3"/><path d="M36 14l8 8" stroke="#7a5a00" stroke-width="3"/></svg>'};
-const TILES=[['bile','Bilepeli','Postituslistan ilta, yksi laite kiertää',party],['peli','Sweepyn seikkailu','Viisi maailmaa ja Anton 9000',adventure],['kortit','Keräilykortit','Kortti jokaisesta pokaalista',cards],['juhla','Vuoden juhlat','Ystävänpäivä, pääsiäinen, vappu, juhannus',juhlat],['passi','Jäynäpassi','Siirrä edistyminen koneen ja puhelimen välillä',passport],['oma','Tee oma jäynä','Tee kaverille linkki omaan jäynään',editor]];
+const TILES=[['chat','Sweepyn chatti','Tekoäly-Sweepy: kysy mitä vain',chat],['bile','Bilepeli','Postituslistan ilta, yksi laite kiertää',party],['peli','Sweepyn seikkailu','Viisi maailmaa ja Anton 9000',adventure],['kortit','Keräilykortit','Kortti jokaisesta pokaalista',cards],['juhla','Vuoden juhlat','Ystävänpäivä, pääsiäinen, vappu, juhannus',juhlat],['passi','Jäynäpassi','Siirrä edistyminen koneen ja puhelimen välillä',passport],['oma','Tee oma jäynä','Tee kaverille linkki omaan jäynään',editor]];
 const tiles=fmt=>TILES.map(([k,n,s])=>fmt('sx-'+k,ICON[k],n,s)).join('');
 const wire=()=>TILES.forEach(([k,,,f])=>{const b=document.getElementById('sx-'+k);if(b)b.onclick=()=>{blip();f()}});
 /* a plain page in the #sx layer for a host's own screens (Sweepy Pocket's pet) */

@@ -37,6 +37,8 @@ his mailing-list friends. The source is in `lahde/` (see `lahde/OHJE.md`). The r
   The adventure's progress is under `sweepy-seikkailu` and the phone pet's under `sweepy-pocket-lemmikki`; keep both keys and formats.
   Run `node lahde/testit/seikkailu-ratkaisu.js` after changing a map or the jump: every world must stay beatable.
   Own-prank links (`#oma=`) carry text typed by friends: it is always shown as plain text, and the ending says the editor made it.
+  The arcade's "Sweepyn chatti" tile links to the AI Sweepy page (a Claude artifact, source in `lahde/sweepy-chat/`). The desktop app opens it
+  with `os.open`, which is in `nativeAllowList` only for that link.
 - `puhelin/` is the phone spin-off Sweepy Pocket: a single-file web app served by GitHub Pages, no service worker,
   so a push is live at once. It uses no real camera, contacts or messages; everything there is fake. Its saved
   progress is in localStorage under `sweepy-pocket-progress`. Its trophies (and `_puku`) are under `sweepy-pocket-pokaalit`; keep both keys

@@ -3156,4 +3156,13 @@
 "…Anton has been quiet.":"…Anton เงียบไป",
 "…except those 2,417 photos that just turned up.":"…ยกเว้นรูป 2,417 รูปที่เพิ่งโผล่มา",
 "…no wait, on time":"…เดี๋ยวนะ ตรงเวลา",
-"▼ Christmas tree, trophies and more below":"▼ ต้นคริสต์มาส ถ้วยรางวัล และอื่นๆ อยู่ด้านล่าง"}
+"▼ Christmas tree, trophies and more below":"▼ ต้นคริสต์มาส ถ้วยรางวัล และอื่นๆ อยู่ด้านล่าง",
+"Sweepy chat":"แชตกับ Sweepy",
+"AI Sweepy answers questions, looks things up online, remembers what you tell it and keeps the mailing list’s shared calendar and lists.":"Sweepy AI ตอบคำถาม ค้นหาข้อมูลในเน็ต จำสิ่งที่คุณเล่า และดูแลปฏิทินกับรายการร่วมของกลุ่มเมล",
+"It answers in the language you write in.":"มันตอบเป็นภาษาเดียวกับที่คุณพิมพ์",
+"The chat opens in your browser on Claude.":"แชตจะเปิดในเบราว์เซอร์บน Claude",
+"Sign in with your own Claude account.":"ลงชื่อเข้าใช้ด้วยบัญชี Claude ของคุณเอง",
+"If the page won’t open, ask Anton to share it with you.":"ถ้าหน้าเว็บไม่เปิด ให้ขอ Anton แชร์ให้คุณ",
+"The chat is opening in your browser.":"แชตกำลังเปิดในเบราว์เซอร์",
+"The browser didn’t open.":"เบราว์เซอร์ไม่เปิด",
+"Copy the link and open it yourself.":"คัดลอกลิงก์แล้วเปิดเอง"}
