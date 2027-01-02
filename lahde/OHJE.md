@@ -151,3 +151,10 @@ Kirjautumisruudun yläreunassa valitaan kieli: Suomi, English tai English + ไ�
   `node kieli/rakenna.js --th-list /tmp/th.json`. Tekstitys näkyy otsikoiden ja kappaleiden alla, napit pysyvät englanniksi.
 - Testi englanniksi: `PAGE=en node testit/pelaa.js /tmp/t nat std Joel` (thai: lisäksi `KIELI=enth`).
 - Puhelinversio on edelleen vain suomeksi.
+
+## Versio 10.0: talviversio ja neljä uutta vaihetta
+- **Talviversio** (`talvi`, koodi `w`) on bonus, joka on auki 1.1.–28.2.2027 ja sen jälkeen niillä koneilla, joilla se on pelattu.
+  Vaiheet: pakkanen, lumityöt, auto ei käynnisty, pörssisähkö, avanto ja todistus. Kolme bonuspokaalia (`lapio`, `lammitin`, `avanto`)
+  ja Sweepyn pipo vaatekaappiin. Testi: `node testit/pelaa.js /tmp/t nat talvi talvi:Vilho` (päivä siirretään 15.1.2027).
+- **Tavallisen version uudet vaiheet:** `captcha` (Oletko robotti?), `pass` (salasanavaatimukset), `ai` (SweepyGPT) ja `printer` (tulostin).
+  Ne eivät anna pokaaleja, joten vastaiskuun tarvitaan edelleen samat 21 pokaalia.

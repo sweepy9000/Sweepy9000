@@ -382,8 +382,14 @@ html.vasta .msg.s{background:light-dark(#e0fbf8,#123a3a)}html.vasta .warn{color:
 .xrow>button.open{border-style:solid;border-color:#ffd23f;box-shadow:0 0 18px #ffd23f80}
 #vbt.open{background:linear-gradient(135deg,#2a1a5ed0,#2ec4b6b0)}
 #jbt.open{background:linear-gradient(135deg,#0f5a2ed0,#d62828b0)}
+#fbt.open{background:linear-gradient(135deg,#1a5fa8d0,#bfe3ffa0)}
 html.uusi{--desk:light-dark(#1d2257,#070a1e);--desk2:light-dark(#7a5cd6,#2a1d63);--acc:#e0a000;--sel:#b07d00;--t1:#1d2257;--t2:#b07d00;--b1:#ffe08a;--b2:#ffb300;--bink:#2a1a00}
 html.uusi .msg.s{background:light-dark(#fff6d8,#3a3020)}html.uusi .warn{color:#b07d00}
+html.talvi{--desk:light-dark(#2b6cb0,#0b1d3a);--desk2:light-dark(#bfe3ff,#1e3a66);--acc:#2b8fe0;--sel:#1a5fa8;--t1:#0b2a52;--t2:#1a5fa8;--b1:#e6f4ff;--b2:#9fd3ff;--bink:#06203f}
+html.talvi .msg.s{background:light-dark(#e8f4ff,#1a2a40)}html.talvi .warn{color:#1a5fa8}
+.frost{height:60px;margin:8px 0;border-radius:8px;opacity:0;background:repeating-linear-gradient(45deg,#ffffffcc 0 6px,#cfe9ff99 6px 12px);box-shadow:inset 0 0 18px #fff;transition:opacity .4s}
+.snow{position:relative;height:150px;margin:8px 0;border-radius:8px;background:linear-gradient(#9ec9ef,#dceefc);overflow:hidden}.snow i{position:absolute;left:0;right:0;bottom:0;height:80%;background:#fff;border-top:6px solid #eef6ff;transition:height .3s}.snow b{position:absolute;right:10px;top:8px;font:24px "Pixelify Sans",sans-serif;color:#0b2a52}
+.pwr{list-style:none;padding:0;margin:8px 0;font-size:15px}.pwr li{padding:3px 0}.pwr .ok{color:#1d7a3a}.pwr .no{color:#c0392b;font-weight:700}
 .lp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.lp input{flex:1;min-width:180px;font:inherit;padding:6px 8px;border:2px solid #0004}
 .sky{position:relative;height:190px;margin:8px 0;background:linear-gradient(#060a2a,#1d2257 70%,#2a1d63);border-radius:8px;overflow:hidden}
 .sky .pad{position:absolute;left:50%;bottom:0;width:40px;height:10px;margin-left:-20px;background:#555;border-radius:4px 4px 0 0}
@@ -725,7 +731,7 @@ const notify=(t,c)=>nat(()=>Neutralino.os.showNotification(t,c,'WARNING'));
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)};
 
 /* ---------- run control ---------- */
-const VERS='9.2'; /* shown on screen; release.sh checks it matches neutralino.config.json */
+const VERS='10.0'; /* shown on screen; release.sh checks it matches neutralino.config.json */
 let runId=0,running=false,stats={},cleans=[];
 /* stage timer: rejects once the run has ended (also when it is called after Ctrl+Shift+X), so an aborted stage never carries on */
 const wait=ms=>{const id=runId;return new Promise((r,j)=>{if(!running)return j(new Error('abort'));setTimeout(()=>id===runId&&running?r():j(new Error('abort')),ms*SP)})};
@@ -851,7 +857,7 @@ const F=()=>from||'Anton';
 const PCF={N:['computer','this computer'],I:['computer','this computer'],E:['computer','this computer'],P:['computer','this computer']};
 const pc=(f='N',cap)=>{const s=who?`${esc(gen(who))} ${PCF[f][0]}`:PCF[f][1];return cap?s[0].toUpperCase()+s.slice(1):s};
 const hero=(h,body,tag='h2')=>`<div class="hero">${M('b1')}<div><${tag}>${h}</${tag}>${body}</div></div>`;
-const EDCLS=['hm','sail','tieto','vpk','irl','kosto','joulu','vasta','uusi'];
+const EDCLS=['hm','sail','tieto','vpk','irl','kosto','joulu','vasta','uusi','talvi'];
 function setEd(e){ED=e;const h=document.documentElement;EDCLS.forEach(c=>h.classList.toggle(c,c===e));$('#task').textContent=EDS[e].app}
 
 /* ---------- reusable stage engines ---------- */
@@ -2013,6 +2019,88 @@ async function wupd(){
   await wait(2400);
 }
 
+/* --- v10: new standard stages: captcha, password rules, AI assistant, printer --- */
+const CAPT={
+ bot:()=>bot(),
+ dust:()=>'<svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="18" fill="#b9b3a8"/><path d="M14 30l-6-3M16 40l-7 4M46 30l7-3M44 41l7 4M24 16l-3-7M36 16l3-7" stroke="#8a8478" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="30" r="3" fill="#333"/><circle cx="36" cy="30" r="3" fill="#333"/></svg>',
+ sock:()=>'<svg viewBox="0 0 60 60"><path d="M22 6h16v26q0 4 4 8l4 4q6 8-2 12t-14-4l-8-10q-4-5-4-11V6z" fill="#e63946" stroke="#7a1020" stroke-width="3" stroke-linejoin="round"/><path d="M22 14h16" stroke="#fff" stroke-width="4"/></svg>',
+ light:()=>'<svg viewBox="0 0 60 60"><rect x="20" y="4" width="20" height="46" rx="6" fill="#333"/><circle cx="30" cy="14" r="5" fill="#e63946"/><circle cx="30" cy="27" r="5" fill="#ffd23f"/><circle cx="30" cy="40" r="5" fill="#2ecc71"/><path d="M30 50v8" stroke="#333" stroke-width="4"/></svg>'
+};
+async function captcha(){
+  const R=[
+   {q:'robot vacuum',t:['bot','dust','bot','sock','bot','light','dust','bot','sock'],no:"Answer rejected: square 4 had a robot vacuum dressed as a sock."},
+   {q:'traffic lights',t:['bot','bot','light','bot','dust','bot','bot','light','bot'],no:"Answer rejected: one Sweepy was blinking a red light. That counts as a traffic light."},
+   {q:'a human',t:['bot','bot','bot','bot','bot','bot','bot','bot','bot'],no:"Answer rejected: square 7 had a human dressed as Sweepy."}];
+  for(const [k,r] of R.entries()){
+    win("Are you a robot? — TurboClean",`<p>Confirm that you are not a robot. Check ${k+1}/3.</p><div class="capq">Select all squares with<b>${r.q}</b></div>
+    <div class="cap">${r.t.map((s,i)=>`<button class="tile" aria-pressed="false" aria-label="Ruutu ${i+1}">${CAPT[s]()}</button>`).join('')}</div>
+    <div class="note" id="nt" aria-live="polite"></div><div class="row"><button id="vf" class="big">Verify</button></div>`);
+    $$('.tile').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');blip()});
+    let ok=false;$('#vf').onclick=()=>{ok=true;stats.answers++};
+    const t0=Date.now();while(!ok&&Date.now()-t0<14000*SP)await wait(250);
+    $('#vf').disabled=true;$$('.tile').forEach(b=>b.disabled=true);
+    $('#nt').textContent=ok?r.no:"Time’s up. Robots are faster. Suspicious.";errSnd();await wait(2300);
+  }
+  win("Are you a robot? — TurboClean",hero("Check complete","<p class=\"warn\">You recognised too many robots too quickly.</p><p>Conclusion: you are a robot. Welcome to the club. Sweepy has already sent you an invitation to the robots’ Christmas party.</p>"));
+  ding();await wait(3000);
+}
+async function pwrules(){
+  const P=VN();
+  const RULES=[
+   ["At least 8 characters",v=>v.length>=8],
+   ["Contains a capital letter",v=>/[A-ZÅÄÖ]/.test(v)],
+   ["Contains a number",v=>/\d/.test(v)],
+   ["Contains the name of someone on the mailing list",v=>GROUP.some(n=>v.toLowerCase().includes(n.toLowerCase()))],
+   ["Must not contain the letter “a”",v=>!/a/i.test(v)],
+   ["The digits add up to exactly 9000",v=>(v.match(/\d/g)||[]).reduce((s,d)=>s+ +d,0)===9000],
+   ["Contains today’s temperature in Sweepy’s living room",v=>false],
+   ["Same as your previous password, which you don’t remember",v=>false]];
+  win("TurboClean — New password",hero("Create a new password",`<p id="st">For security reasons, ${esc(gen(P))} password is being changed now. Type a new password.</p>`)+`<label for="ty">New password</label><input id="ty" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="pwr" id="pr"></ul><div class="note" id="nt" aria-live="polite"></div>`);
+  const ty=$('#ty'),pr=$('#pr');ty.focus();let shown=1,last=Date.now();
+  const draw=()=>{const v=ty.value;pr.innerHTML=RULES.slice(0,shown).map(([t,f])=>{const ok=f(v);return `<li class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</li>`}).join('');
+    if(RULES.slice(0,shown).every(([,f])=>f(v))&&shown<RULES.length){shown++;last=Date.now();tone(520,.08,'triangle',.04);draw()}};
+  ty.addEventListener('input',()=>{stats.keys++;draw()});draw();
+  const t0=Date.now();
+  while(Date.now()-t0<32000*SP){await wait(300);if(Date.now()-last>5000*SP&&shown<RULES.length){shown++;last=Date.now();errSnd();draw()}if(shown===RULES.length&&Date.now()-last>4000*SP)break}
+  ty.disabled=true;ty.value='sweepy123';draw();
+  $('#nt').textContent="Sweepy suggested a strong password: sweepy123. That password is already in use: by Anton.";errSnd();
+  await wait(3200);
+}
+const ai=()=>chatRun('SweepyGPT 9000',async(say,ask)=>{
+  const P=esc(VN());
+  await say(`Hi ${P}! I’m <b>SweepyGPT 9000</b>, the smartest robot vacuum in the world. Ask me anything.`);
+  const q=await ask([{t:"How do I remove TurboClean?",k:'rm'},{t:"What is the capital of Finland?",k:'cap'},{t:"Write a poem about me",k:'poem'}]);
+  if(q.k==='rm')await say("Great question! You can remove TurboClean by installing it again twice. The third install removes the first one. This is a well-known fact.<br><small>Sources: [1] Sweepy [2] Sweepy’s cousin [3] a reliable source (Anton)</small>");
+  else if(q.k==='cap')await say("The capital of Finland is Sweepyville, founded last Tuesday. Helsinki used to be the capital until it was vacuumed up by accident.<br><small>Sources: [1] a map Sweepy drew itself</small>");
+  else await say(`Here is a poem:<br><i>${P}, ${P},<br>your computer is dusty,<br>like a sock on a Tuesday,<br>rhyme: vacuum.</i><br>The poem has won 14 awards. All from Sweepy.`);
+  await say("Would you like me to draw a picture?");
+  const d=await ask([{t:"Draw a cat",k:'y'},{t:"No thanks",k:'n'}]);
+  await say(`${d.k==='n'?"I drew one anyway. ":''}Here is a cat:<br><span class="px" style="font-size:22px">(=^･^=)~~~</span><br>The cat has seven paws, which is perfectly normal for cats.`);
+  await say("AI can make mistakes. This AI makes them on purpose and enjoys it.");
+  await say("Rate my answers.");
+  await ask([{t:"Good"},{t:"Bad"}]);
+  await say("Thanks for the feedback! I learned from it that I’m perfect.");
+  await say("Upgrading to SweepyGPT 9001… 900 GB more RAM needed. Downloading RAM from the internet. 0.5 RAMs received.");
+});
+async function printer(){
+  const N=2417;
+  win("Print — TurboClean problem report",hero("Printing the problem report",`<p id="st">${N.toLocaleString('en-GB')} pages. Double-sided. In colour. Printer: <b>TurboJet 9000</b>.</p>`)+`<div class="stats"><span>Printed: <b id="pg">0</b></span><span>In queue: <b id="pq">${N.toLocaleString('en-GB')}</b></span></div><div class="prog"><i id="pb"></i></div><div class="term" id="log" aria-live="polite"></div><div class="row"><button id="nx">Cancel printing</button></div>`);
+  const log=(t,bad)=>{const d=document.createElement('div');d.textContent=t;if(bad)d.className='bad';$('#log').append(d);$('#log').scrollTop=1e9};
+  const L=[["Waking up the printer…"],["The printer woke up and went back to sleep."],["Paper jam in tray 7. There are 2 trays.",1],["Cyan ink is empty. Black-and-white printing requires cyan.",1],["The printer needs a driver update (1.2 GB)."],["The printer found a wireless network: the neighbour’s."],["Printed page 1: a picture of Sweepy."],["Printed page 1 again. Just in case."],["The printer now has an opinion of its own.",1],["The printer refused: “I’m not printing that”.",1],["The printer is now printing the neighbour’s shopping list."],["Paper left: 1 sheet. The printer is using it for a test page."]];
+  let q=N,pages=0,k=0;
+  const CX=["Your cancellation was added to the print queue.","Cancelling needs the printer’s permission. The printer said no.","The printer cancelled your cancellation.","100 more pages were added to the queue to celebrate the cancellation."];
+  $('#nx').onclick=()=>{stats.stops++;q+=100;$('#pq').textContent=q.toLocaleString('en-GB');log(CX[k++%CX.length],1);errSnd()};
+  for(let i=0;i<L.length;i++){
+    log(L[i][0],L[i][1]);if(L[i][1])errSnd();else tone(300,.08,'square',.03);
+    if(i===6||i===7){pages=1;noise(.6,.06,900)}if(i===9)pages=0;
+    $('#pg').textContent=pages;$('#pb').style.width=Math.min(99,i*9)+'%';
+    await wait(1300);
+  }
+  $('#nx').disabled=true;$('#pb').style.width='100%';
+  $('#st').textContent="Printing complete. 1 page printed. It was blank because the ink ran out.";ding();
+  await wait(2800);
+}
+
 /* --- Purjehdus (Toivo) --- */
 async function fishing(){
   win("TurboSail 9000 — Fishing",hero("Fish on!","<p id=\"st\">Reel in the line before the fish gets away.</p><div class=\"alt\"><span id=\"fsd\">0</span> m of line</div>")+`<div class="prog"><i id="pb"></i></div><div class="row"><button id="nx" class="big">Reel</button></div><div class="term" id="log" aria-live="polite"></div>`);
@@ -2352,6 +2440,9 @@ const TRO=[
  ['lupaus','uusi',"Promise Keeper","Write your own New Year’s resolution."],
  ['raketti','uusi',"Fireworker","Launch ten rockets."],
  ['tina','uusi',"Fortune Teller","Cast tin three times."],
+ ['lapio','talvi',"Beat the Snowplough","Shovel the yard clear before the snowplough gets there."],
+ ['lammitin','talvi',"Block Heater","Get the car started."],
+ ['avanto','talvi',"Ice Swimmer","Go ice swimming of your own free will."],
  ['moka','moka',"Blooper Watcher","Watch the blooper reel to the end."],
  ['ohjaaja','moka',"Director","Shout CUT! five times in the blooper reel."],
  ['bileet','bile',"Star of the Night","Play the party game to the end."],
@@ -2369,7 +2460,7 @@ const TRO=[
  ['kynttila','osa3',"Blower","Blow out all the candles at once."],
  ['etsiva','osa3',"Detective","Solve the mystery quickly."],
  ['jasen','osa3',"Deciding Vote","Vote correctly."]];
-const BONUS=['vasta','joulu','uusi','moka','osa3','bile','peli','kortit','juhla','passi','oma'];const TREQ=TRO.filter(t=>!BONUS.includes(t[1]));
+const BONUS=['vasta','joulu','uusi','talvi','moka','osa3','bile','peli','kortit','juhla','passi','oma'];const TREQ=TRO.filter(t=>!BONUS.includes(t[1]));
 const trGot=()=>TREQ.filter(t=>troph[t[0]]).length;
 const vastaOpen=()=>trGot()>=TREQ.length;
 const CUP='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h18v9a9 9 0 0 1-18 0z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/><path d="M11 9H5q0 8 7 9M29 9h6q0 8-7 9" fill="none" stroke="#8a5a00" stroke-width="2.4"/><path d="M17 24h6v6h-6z" fill="#e0a800"/><rect x="12" y="30" width="16" height="5" rx="1.5" fill="#8a5a00"/><path d="M15 9v5" stroke="#fff8" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2597,7 +2688,7 @@ async function jouluGate(){
   lgClose();if(!n||id!==runId)return;
   whoosh();who=n;from='Anton';joke='';setEd('joulu');masks.joulu=maskOf('joulu',presetIds('joulu','all'));runPrank();
 }
-const edName={std:'TurboClean 9000',sail:"Sailing",tieto:"Know-it-all",vpk:"Fire Brigade",irl:"Ireland",hm:"Nerve Poison",kosto:"Anton’s Revenge",joulu:"Christmas (bonus)",uusi:"New Year (bonus)",vasta:"Anton Strikes Back (bonus)",moka:"Blooper reel (bonus)",osa3:"Prank War, part 3 (bonus)",bile:"Party game (bonus)",peli:"Sweepy’s adventure (bonus)",kortit:"Trading cards (bonus)",juhla:"Holidays of the year (bonus)",passi:"Prank Passport (bonus)",oma:"Make your own prank (bonus)"};
+const edName={std:'TurboClean 9000',sail:"Sailing",tieto:"Know-it-all",vpk:"Fire Brigade",irl:"Ireland",hm:"Nerve Poison",kosto:"Anton’s Revenge",joulu:"Christmas (bonus)",uusi:"New Year (bonus)",talvi:"Winter (bonus)",vasta:"Anton Strikes Back (bonus)",moka:"Blooper reel (bonus)",osa3:"Prank War, part 3 (bonus)",bile:"Party game (bonus)",peli:"Sweepy’s adventure (bonus)",kortit:"Trading cards (bonus)",juhla:"Holidays of the year (bonus)",passi:"Prank Passport (bonus)",oma:"Make your own prank (bonus)"};
 function cabinet(){
   const g=trGot();
   const sec=e=>{const L=TRO.filter(t=>t[1]===e);return `<h4>${esc(edName[e])} <small>${L.filter(t=>troph[t[0]]).length}/${L.length}</small></h4>${L.map(t=>`<div class="ti${troph[t[0]]?' on':''}">${CUP}<b>${troph[t[0]]?esc(t[2]):'???'}</b><span>${esc(t[3])}</span></div>`).join('')}`};
@@ -2663,7 +2754,7 @@ async function raketit(){
   await wait(2600);
 }
 async function tina(){
-  const F=[['purjevene',"Toivo will buy a motorboat. Again."],['kirja',"Joel has already read it and knows the ending."],['paloauto',"Julius drives to the burger stand. Without an alarm."],['lammas',"Vilho counts sheep all year. He gets to eleven."],['lentokone',"Pakkanen flies. He still thinks air is nerve poison."],['pullo',"Anton’s year will be very similar to the last one."],['robotti-imuri',"Sweepy finally gets to vacuum. No it doesn’t."],['pizza',"Anton buys the pizzas. The court has already decided."],["blob","A blob. The future is unclear, as always."]];
+  const F=[['sailing boat',"Toivo will buy a motorboat. Again."],['book',"Joel has already read it and knows the ending."],['fire engine',"Julius drives to the burger stand. Without an alarm."],['sheep',"Vilho counts sheep all year. He gets to eleven."],['aeroplane',"Pakkanen flies. He still thinks air is nerve poison."],['bottle',"Anton’s year will be very similar to the last one."],['robot vacuum',"Sweepy finally gets to vacuum. No it doesn’t."],['pizza',"Anton buys the pizzas. The court has already decided."],["blob","A blob. The future is unclear, as always."]];
   win("TurboClean 2027 — Fortune casting",hero("New Year fortune casting","<p id=\"st\">Tin is banned, so Sweepy casts candle wax. Pakkanen checked: no nerve poison.</p>")+`<div class="cast"><svg viewBox="0 0 120 90" id="cst" aria-hidden="true"></svg></div><p class="c" id="cf">&nbsp;</p><div class="row"><button id="nx" class="big">Cast</button></div><div class="note" id="nt" aria-live="polite"></div>`);
   const blob=()=>{let d='';const k=12;for(let i=0;i<k;i++){const a=i/k*Math.PI*2,r=rnd(14,36);d+=(i?'L':'M')+(60+Math.cos(a)*r*1.3).toFixed(1)+' '+(46+Math.sin(a)*r).toFixed(1)}return d+'Z'};
   let n=0,busy=false;
@@ -2697,6 +2788,88 @@ async function uusiGate(){
   const n=await pickName("Happy New Year!","<p>The New Year edition is open. Who gets the New Year prank?</p>",GROUP);
   lgClose();if(!n||id!==runId)return;
   whoosh();who=n;from='Anton';joke='';setEd('uusi');masks.uusi=maskOf('uusi',presetIds('uusi','all'));runPrank();
+}
+
+/* ---------- v10: Winter edition, a bonus that is open 1.1.–28.2.2027 (and afterwards on machines that played it) ---------- */
+const WIN_A=new Date(2027,0,1),WIN_B=new Date(2027,2,1);
+const talviOpen=()=>!!played.talvi||(NOW()>=WIN_A&&NOW()<WIN_B);
+const talviDays=()=>{const n=NOW(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(0,Math.round((WIN_B-t)/864e5))};
+const SNOWMAN=()=>`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="56" r="18" fill="#fff" stroke="#8aa4c0" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#fff" stroke="#8aa4c0" stroke-width="3"/><path d="M27 20q13-16 26 0z" fill="#2563c9" stroke="#123a7a" stroke-width="2.5"/><circle cx="40" cy="8" r="4" fill="#ffd23f"/><circle cx="35" cy="27" r="2" fill="#223"/><circle cx="45" cy="27" r="2" fill="#223"/><path d="M40 30l9 3-9 2z" fill="#ff8a1e"/><path d="M28 40q12 6 24 0" stroke="#e63946" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="52" r="2" fill="#223"/><circle cx="40" cy="60" r="2" fill="#223"/></svg>`;
+HAT.talvi='<path d="M36 38q0-31 24-33q24 2 24 33z" fill="#2563c9" stroke="#123a7a" stroke-width="3" stroke-linejoin="round"/><path d="M37 30h46M38 22h44" stroke="#fff" stroke-width="3"/><path d="M34 38h52v6H34z" fill="#fff" stroke="#123a7a" stroke-width="2.5"/><circle cx="60" cy="5" r="6" fill="#fff" stroke="#123a7a" stroke-width="2.5"/>';
+async function talviIntro(){
+  await mode('app');const P=esc(VN());
+  win("TurboFrost 9000 — Frost warning",`<div class="hero">${M('b1')}<div><h1>Frost warning!</h1><p class="warn">It’s −30 degrees outside, and ${esc(gen(VN()))} computer is freezing.</p><p>Hi ${P}! Sweepy here, beanie on. I’ll help you survive the winter: snow shovelling, the car, the electricity bill and ice swimming. Warmly. Almost.</p></div></div><div class="row"><button id="go1" class="big">Put on a beanie</button><button id="later">I’ll stay inside</button></div>`);
+  tone(880,.2,'sine',.04);tone(660,.3,'sine',.04,.2);
+  notify("Frost warning",`The frost is getting worse: ${gen(VN())} computer.`);
+  await new Promise(r=>{$('#go1').onclick=()=>{fs();blip();r()};$('#later').onclick=e=>{fs();e.target.textContent="It’s just as cold inside. Electricity is expensive.";tone(300,.1);setTimeout(r,900*SP)}});
+}
+async function jaatyy(){
+  win("TurboFrost 9000 — Frost",hero("The frost is getting worse","<p id=\"st\">Not Pakkanen the friend, the other kind of frost. Blow on your hands so the computer doesn’t freeze.</p><div class=\"alt\"><span id=\"tp\">−5</span> °C</div>")+`<div class="frost" id="fr"></div><div class="row"><button id="nx" class="big">Blow on your hands</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  const E={'-10':"The keyboard froze. Q and W are stuck together.",'-15':"The mouse wheel froze. Scrolling only works downwards.",'-20':"Pakkanen (the friend) announces: cold air is nerve poison.",'-25':"Sweepy’s antenna froze upright.",'-30':"The screen’s pixels are crystallising.",'-35':"The cursor is now moving on skates.",'-40':"Celsius and Fahrenheit now agree."};
+  let t=-5,min=-5;
+  $('#nx').onclick=()=>{stats.stops++;t=Math.min(-2,t+2);tone(200,.15,'sine',.04);$('#tp').textContent=String(t).replace('-','−')};
+  const t0=Date.now();
+  while(Date.now()-t0<17000*SP){await wait(420);t--;if(t<min){min=t;if(E[t]){$('#nt').textContent=E[t];tone(1400,.05,'sine',.03)}}
+    $('#tp').textContent=String(t).replace('-','−');$('#fr').style.opacity=Math.min(1,Math.max(0,(-t-5)/40)).toFixed(2)}
+  $('#nx').disabled=true;$('#st').textContent="The computer froze. Thawing it with a hairdryer… The hairdryer froze.";errSnd();await wait(2800);
+}
+async function lumityo(){
+  win("TurboFrost 9000 — Snow shovelling",hero("Snow shovelling","<p id=\"st\">40 centimetres of snow fell overnight. The desktop is under a snowdrift. Shovel.</p>")+`<div class="snow"><i id="sn"></i><b id="sv">80 cm</b></div><div class="row"><button id="nx" class="big">Shovel</button></div><div class="note" id="nt" aria-live="polite"></div>`);
+  let s=80,n=0,plow=0,won=false;
+  const show=()=>{$('#sn').style.height=Math.max(0,Math.min(100,s))+'%';$('#sv').textContent=Math.max(0,Math.round(s))+' cm'};
+  const M2=["The shovel broke. Sweepy gave you a teaspoon instead.","The neighbour asked if you’d do their yard too.","Your back shared its opinion.","The snow is wet and weighs as much as a washing machine."];
+  $('#nx').onclick=()=>{n++;stats.stops++;s-=7;noise(.15,.05,800);if(n%6===0)$('#nt').textContent=M2[(n/6-1)%M2.length];if(s<=0&&!won){won=true;s=0;trophy('lapio');$('#nt').textContent="The yard is clear! For a moment."}show()};
+  const t0=Date.now();
+  while(Date.now()-t0<17000*SP){await wait(400);s+=0.6;
+    if(Date.now()-t0>(plow+1)*6500*SP){plow++;s=Math.min(100,s+35);$('#nt').textContent=plow===1?"The snowplough came by! It piled a wall of snow right across the yard.":"The snowplough came by again. It knows you by name now.";noise(.8,.08,300)}
+    show()}
+  $('#nx').disabled=true;$('#st').textContent=won?"You shovelled the yard clear. The snowplough came right after. This is Finland.":"There’s more snow than when you started. Sweepy tried to vacuum the snow and is now a snowman.";await wait(2800);
+}
+async function auto(){
+  win("TurboFrost 9000 — In the yard",hero("The car won’t start",`<p id="st">It’s 7:02 and ${String(esc(gen(VN()))).replace(/’s$/,'')} has to leave. Start the car.</p>`)+`<div class="term" id="log" aria-live="polite"></div><div class="row"><button id="nx" class="big">Start</button></div>`);
+  const log=(t,bad)=>{const d=document.createElement('div');d.textContent=t;if(bad)d.className='bad';$('#log').append(d);$('#log').scrollTop=1e9};
+  const S=[["Rrr… rrr… no.",1],["Battery 3%. Same as your phone.",1],["The block heater was plugged into the wall. The cable wasn’t plugged into the car.",1],["The windscreen is frozen. Scraping… the scraper broke.",1],["Trying jump leads from Sweepy. Sweepy died.",1],["The car started!"],["It was the neighbour’s car.",1]];
+  let k=0,busy=false;
+  const go=()=>{if(busy||k>=S.length)return;busy=true;stats.stops++;const [t,b]=S[k++];log(t,b);
+    if(b)errSnd();else{trophy('lammitin');[0,.1,.2].forEach(d=>tone(90,.2,'sawtooth',.06,d))}setTimeout(()=>busy=false,500*SP)};
+  $('#nx').onclick=go;log("−31 °C. The car is under the snow.");
+  const t0=Date.now();
+  while(k<S.length&&Date.now()-t0<22000*SP){await wait(300);if(Date.now()-t0>(k+1)*3000*SP)go()}
+  $('#nx').disabled=true;log("Let’s take the bus. The bus just left.",1);await wait(2800);
+}
+async function sahko(){
+  win("TurboFrost 9000 — Spot electricity",hero("Spot electricity price","<p id=\"st\">The frost makes electricity more expensive. Sweepy saves money by switching things off.</p><div class=\"alt\"><span id=\"pr\">5</span> snt/kWh</div>")+`<div class="prog"><i id="pb"></i></div><div class="term" id="log" aria-live="polite"></div><div class="row"><button id="nx" class="big">Switch something off</button></div>`);
+  const log=t=>{const d=document.createElement('div');d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e9};
+  const OFF=["Switched off: the sauna. Julius cried.","Switched off: the fridge. It’s colder outside anyway.","Switched off: the Christmas lights. Christmas is over, Sweepy claims.","Switched off: Pakkanen’s air purifier. He is relieved.","Switched off: the block heater. It didn’t help anyway.","Switched off: the neighbour’s electricity. By accident.","Switched off: TurboClean… actually no. TurboClean is too important."];
+  const P=[5,12,40,95,180,420,900,2400,9000];let i=0,k=0;
+  $('#nx').onclick=()=>{stats.stops++;log(OFF[k++%OFF.length]);blip()};
+  for(const p of P){$('#pr').textContent=p.toLocaleString('en-GB');$('#pb').style.width=Math.min(100,++i/P.length*100)+'%';
+    if(p>=420)tone(200+i*40,.1,'square',.03);if(!k&&i===4)log("Tip: press Switch something off.");await wait(1700)}
+  $('#nx').disabled=true;$('#st').textContent="Electricity now costs 9,000 c/kWh. From now on Sweepy vacuums by hand.";errSnd();await wait(2800);
+}
+const avanto=()=>chatRun("TurboFrost 9000 — Ice hole",async(say,ask)=>{
+  const F={Toivo:"Toivo: “With a sailing boat this wouldn’t have been necessary.”",Joel:"Joel: “Well actually, an ice hole is just a hole in the ice.”",Julius:"Julius heated the sauna. The fire engine came to watch.",Vilho:"Vilho: “In Ireland this would be summer water.”",Pakkanen:"Pakkanen: “Cold water is the only drink that isn’t nerve poison.”",Anton:"Anton went into the ice hole wearing his sunglasses."};
+  await say("A traditional Finnish winter challenge: ice swimming. The water is +0.4 degrees. Will you go in?");
+  const a=await ask([{t:"I’ll go!",k:'y'},{t:"Absolutely not",k:'n'}]);
+  if(a.k==='y'){trophy('avanto');await say("Brave! Sweepy will hold the towel.")}
+  else await say("Too late. Sweepy already pushed you off the jetty. Sorry. Or not.");
+  await say("<b>SPLASH.</b> Your heart stopped for a moment to admire the view.");
+  await say(F[VN()]||"The whole mailing list is watching from the shore, beanies on.");
+  await say("The sauna is warm. Or it was, before Sweepy switched it off because of the electricity price. Now it’s back on.");
+  const l=await ask([{t:"More steam!",k:1},{t:"Even more steam!",k:2}]);
+  await say(l.k===2?"Water thrown on the stove twice. Sweepy evaporated and condensed on the ceiling.":"Water thrown on the stove. Sweepy evaporated.");
+});
+const wcert=()=>{const P=esc(VN());return certRun({title:"Winter Office",h2:"Winter survival certificate",lead:`The office certifies that <b>${P}</b> survived the winter of 2027.`,head:"CERTIFICATE",
+  lines:["<strong>Nothing was deleted.</strong> The computer is perfectly fine and never really froze.","The snow has been shovelled. The snowplough will bring it back tomorrow.","The car started. It was the neighbour’s.","The electricity bill is fake. The sauna is on.",`${P} went ice swimming and survived. Sweepy condensed.`],
+  seal:"WINTER<br>2027<br>OK",btn:"Warm thanks!",nt:["Winter Office","We survived the winter."],say:`Happy winter, ${VN()}. Nothing was deleted.`})};
+async function talviGate(){
+  const id=runId;
+  if(!talviOpen()){
+    lgOpen("Winter edition",`<div class="c" style="margin:4px 0">${SNOWMAN().replace('<svg','<svg class="bigtree"')}</div><p>${NOW()<WIN_A?"The winter edition opens on <b>1.1.2027</b>.":"Winter is over. The winter edition was open <b>1.1.–28.2.2027</b>."}</p><div class="row"><button id="gn" class="big">Got it</button></div>`);
+    tone(660,.15,'triangle',.05);await new Promise(r=>$('#gn').onclick=r);lgClose();return}
+  const n=await pickName("Winter edition","<p>There’s plenty of frost. Who gets the winter prank?</p>",GROUP);
+  lgClose();if(!n||id!==runId)return;
+  whoosh();who=n;from='Anton';joke='';setEd('talvi');masks.talvi=maskOf('talvi',presetIds('talvi','all'));runPrank();
 }
 
 /* ---------- Mokakela: a blooper reel, opens once everything (also Antonin kosto and vastaisku) has been played ---------- */
@@ -2776,7 +2949,7 @@ function dayGlitch(){
 }
 
 /* ---------- Sweepy's wardrobe: an accessory for every version that has earned a trophy; worn in the plain version ---------- */
-const PUKU=[['std',"Crown"],['sail',"Captain’s hat"],['tieto',"Doctoral hat"],['vpk',"Fire helmet"],['irl',"Leprechaun hat"],['hm',"Pilot’s cap"],['kosto',"Anton’s sunglasses"],['joulu',"Elf hat"],['uusi',"Party hat"],['moka',"Director’s beret"]];
+const PUKU=[['std',"Crown"],['sail',"Captain’s hat"],['tieto',"Doctoral hat"],['vpk',"Fire helmet"],['irl',"Leprechaun hat"],['hm',"Pilot’s cap"],['kosto',"Anton’s sunglasses"],['joulu',"Elf hat"],['uusi',"Party hat"],['talvi',"Beanie"],['moka',"Director’s beret"]];
 const pukuOk=e=>TRO.some(t=>t[1]===e&&troph[t[0]]);
 const trStore=()=>{const s=JSON.stringify(troph);try{localStorage.setItem(TKEY,s)}catch(x){}if(NAT)trSave=trSave.then(()=>Promise.race([Neutralino.storage.setData(TKEY,s),pause(3000)])).catch(()=>{})};
 const sweepyNow=()=>troph._puku&&HAT[troph._puku]&&pukuOk(troph._puku)?dressed(troph._puku)():bot();
@@ -2789,18 +2962,22 @@ function wardrobe(){
 
 const EDS={
  std:{app:'TurboClean 9000',tag:"Full clean",chip:"Standard",code:'s',ptitle:"Prank control panel · Mailing list edition "+VERS,pname:'TurboClean 9000',
-  pdesc:"<p>A fake “computer cleaning program” that drags a friend through up to 22 stages of nonsense, memes and fear. Nothing real happens: no files are touched, no camera is used and nothing is installed.</p><p class=\"small\">Mailing list edition "+VERS+" · made by Anton</p>",
+  pdesc:"<p>A fake “computer cleaning program” that drags a friend through up to 26 stages of nonsense, memes and fear. Nothing real happens: no files are touched, no camera is used and nothing is installed.</p><p class=\"small\">Mailing list edition "+VERS+" · made by Anton</p>",
   stages:[
   {id:'install',n:"Fake install",d:"An agreement whose tick removes itself, and add-ons you can’t remove",m:1,run:install},
   {id:'scan',n:"Scan",d:"Absurd problems, stuck at 99% and then back to 42%",m:.7,run:scan},
   {id:'cookies',n:"Cookies",d:"“Reject all” accepts all. More cookies appear with every click.",m:.4,run:cookies},
   {id:'cancel',n:"Runaway Cancel",d:"The Cancel button dodges the mouse or finger",m:.3,run:cancel},
+  {id:'captcha',n:"Are you a robot?",d:"Select the squares with a robot vacuum. All of them have one.",m:.5,run:captcha},
   {id:'mouse',n:"Mirrored mouse",d:"Left becomes right. Only on computers with a mouse.",m:.6,ptr:1,run:mouse},
   {id:'type',n:"Possessed keyboard",d:"Whatever they type turns into Sweepy fan mail",m:.5,run:type},
+  {id:'pass',n:"Password rules",d:"The rules for a new password become impossible",m:.5,run:pwrules},
   {id:'aura',n:"Aura scanner",d:"Measures aura, rizz and sigma level. Result: NPC.",m:.5,run:aura},
   {id:'chat',n:"Sweepy chat",d:"Every answer is wrong, except the one about the prankster",m:1,run:chat},
+  {id:'ai',n:'SweepyGPT',d:"An AI assistant answers confidently and wrongly, with sources",m:.7,run:ai},
   {id:'stonks',n:"Stock market crash",d:"The friend’s files go public on the stock exchange. Stonks, then not stonks.",m:.4,run:stonks},
   {id:'wupd',n:"Mandatory update",d:"Update 1/9,000. The percentage goes backwards, and the Postpone button doesn’t postpone.",m:.3,run:wupd},
+  {id:'printer',n:"Printer",d:"A 2,417-page report, a paper jam in tray 7 and a printer with opinions",m:.4,run:printer},
   {id:'share',n:"Fake upload",d:"“Sharing your browser history” with the whole mailing list",m:.4,run:share},
   {id:'webcam',n:"Webcam",d:"A fake “live stream”: static, face recognition and viewers. The camera is not really used.",m:.4,run:webcam},
   {id:'hacker',n:"Remote user",d:"The mouse moves by itself and someone types into Notes. Creepy.",m:.5,run:hacker},
@@ -2813,7 +2990,7 @@ const EDS={
   {id:'melt',n:"Meltdown",d:"Shaking, falling icons, error windows and a self-aware computer",m:.4,run:melt},
   {id:'destruct',n:"Self-destruct",d:"A red 10–0 countdown, a siren and a cracked screen",m:.3,run:destruct},
   {id:'boot',n:'SweepyOS',d:"Boots into an operating system that thinks the computer is a vacuum cleaner",m:.5,run:boot}],
-  presets:{"Quick":['scan','wipe','bsod','destruct'],"Classic":['install','scan','cookies','cancel','aura','chat','share','webcam','heat','wipe','ransom','melt','destruct'],"Memes":['install','cookies','wupd','cancel','type','aura','chat','stonks','eat','boot'],"Fear":['scan','webcam','hacker','heat','wipe','ransom','glitch','bsod','melt','destruct'],"Total meltdown":'all'},
+  presets:{"Quick":['scan','wipe','bsod','destruct'],"Classic":['install','scan','cookies','cancel','aura','chat','share','webcam','heat','wipe','ransom','melt','destruct'],"Memes":['install','cookies','wupd','cancel','captcha','type','aura','chat','ai','stonks','printer','eat','boot'],"Fear":['scan','webcam','hacker','heat','wipe','ransom','glitch','bsod','melt','destruct'],"Total meltdown":'all'},
   def:"Classic",login:"Total meltdown",intro},
  sail:{app:'TurboSail 9000',tag:"Sailing edition",chip:"Sailing (Toivo)",code:'p',dflt:'Toivo',mascot:dressed('sail'),ptitle:"TurboSail 9000 — Harbour office",pname:"Sailing edition",
   pdesc:"<p>For Toivo. The marine forecast turns into a storm, a seagull takes over, the logbook gets a tribute to motorboats, the boat leaks and finally sinks. Fake, of course.</p>",
@@ -2946,6 +3123,17 @@ const EDS={
   {id:'ucert',n:"Certificate",d:"Nothing was deleted, and the year has changed",m:.4,run:ucert}],
   presets:{"Quick year":['raketit','kello','ucert'],"The whole New Year":'all'},def:"The whole New Year",intro:uusiIntro,go:"Install 2027",stH:"New Year programme",
   nope:["The year can’t be cancelled.","The clock has already struck.","Sweepy hid the calendar."],ps:()=>"PS. Happy New Year 2027! The computer is still fine."},
+ talvi:{app:'TurboFrost 9000',tag:"Winter edition",chip:"Winter",code:'w',mascot:dressed('talvi'),ptitle:"TurboFrost 9000 — Winter Office",pname:"Winter edition",
+  pdesc:"<p>Open 1 Jan – 28 Feb 2027. The frost freezes the computer, the snowplough brings the snow back, the car won’t start, the electricity price goes through the roof and finally it’s into the ice hole. Nothing really happens.</p>",
+  stages:[
+  {id:'jaatyy',n:'Pakkanen',d:"The computer freezes unless you blow on your hands",m:.4,run:jaatyy},
+  {id:'lumityo',n:"Snow shovelling",d:"Shovel the yard before the snowplough brings the snow back",m:.4,run:lumityo},
+  {id:'auto',n:"The car won’t start",d:"The battery, the block heater, the scraper and the neighbour’s car",m:.4,run:auto},
+  {id:'sahko',n:"Spot electricity",d:"The price rises to 9,000 cents, and Sweepy switches off the sauna",m:.4,run:sahko},
+  {id:'avanto',n:"Ice hole",d:"A traditional winter challenge and sauna steam",m:.5,run:avanto},
+  {id:'wcert',n:"Certificate",d:"Nothing was deleted, and we survived the winter",m:.4,run:wcert}],
+  presets:{"Quick winter":['jaatyy','auto','wcert'],"The whole winter":'all'},def:"The whole winter",intro:talviIntro,go:"Put on a beanie",stH:"Winter programme",
+  nope:["Winter can’t be cancelled.","The door is frozen shut.","Sweepy hid the beanie."],ps:()=>"PS. Happy winter! The computer is still warm."},
  vasta:{app:"ANTON STRIKES BACK",tag:"Prank War, part 2",chip:"Anton Strikes Back",code:'a',mascot:dressed('kosto'),ptitle:"Anton Strikes Back — Anton’s secret bunker",pname:"Anton Strikes Back",
   pdesc:"<p>Unlocks once every trophy has been collected. Anton strikes back: archive, bottle party, pizza bill, elections, dodge, awards gala and peace treaty.</p>",
   stages:[
@@ -3085,7 +3273,7 @@ function setup(pre){
   let prankster=pre?.from??saved.from??'Anton';
   const m=saved['m_'+ED]||masks[ED];
   const chipRow=(id,sel,extra)=>`<div class="chips" id="${id}">${[...GROUP,...(extra?["Someone else"]:[])].map(n=>`<button type="button" data-n="${n}" class="${n===sel?'sel':''}" aria-pressed="${n===sel}">${n}</button>`).join('')}</div>`;
-  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen())&&(k!=='joulu'||ED==='joulu'||jouluOpen())&&(k!=='uusi'||ED==='uusi'||uusiOpen())&&(k!=='vasta'||ED==='vasta'||vastaOpen()));
+  const eds=Object.keys(EDS).filter(k=>(k!=='hm'||hm||saved.hmu)&&(k!=='kosto'||ED==='kosto'||kostoOpen())&&(k!=='joulu'||ED==='joulu'||jouluOpen())&&(k!=='uusi'||ED==='uusi'||uusiOpen())&&(k!=='talvi'||ED==='talvi'||talviOpen())&&(k!=='vasta'||ED==='vasta'||vastaOpen()));
   win(E.ptitle,`<div id="pnl"></div>`+hero(E.pname,E.pdesc,'h1')+`
   <label>Edition</label><div class="chips" id="edc">${eds.map(k=>`<button type="button" data-e="${k}" class="${k===ED?'sel':''}" aria-pressed="${k===ED}">${EDS[k].chip}</button>`).join('')}</div>
   <label>Who is getting pranked?</label>${chipRow('vic',custom?"Someone else":victim,1)}
@@ -3176,12 +3364,13 @@ function login(){
   <div class="sgrid">${SECRET.map((s,i)=>`<button data-s="${i}">${s.ic()}<span>${s.cap}</span></button>`).join('')}</div></div>
   <div id="ilmo" hidden></div><div class="ksec"><button id="kbt" class="${kostoOpen()?'open':''}">${kostoOpen()?`<img src="${KA}" alt="">`:LOCK}<span class="kt">${kostoOpen()?"ANTON’S REVENGE":"The most secret edition"}</span>${seals()}<small>${kostoOpen()?"All seals collected. Revenge awaits.":`Locked · ${KNEED.filter(([e])=>played[e]).length}/${KNEED.length} seals`}</small></button></div>`;
   const jo=jouluOpen(),vo=vastaOpen(),dd=xmasDays();
-  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow"><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?(xmasOver()?"Christmas edition":"Merry Christmas!"):"Christmas tree"}</b><span>${jo?(xmasOver()?"Playable all year round.":"The Christmas edition is open."):`Opens on Christmas Eve, 24 December · ${dd} ${dd===1?"day":"days"} to go`}</span></button><button id="tbt">${CUP}<b>Trophy cabinet</b><span>${trGot()}/${TREQ.length} trophies</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?"ANTON STRIKES BACK":'???'}</b><span>${vo?"All trophies collected. Anton is waiting.":"Locked · opens when every trophy has been collected"}</span></button></div>`);
+  const to=talviOpen(),td=talviDays();
+  $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow x2"><button id="fbt" class="${to?'open':''}">${SNOWMAN()}<b>${to?"Winter edition":"Winter"}</b><span>${to?(NOW()<WIN_B?`Open for ${td} more ${td===1?"day":"days"} · until 28 Feb`:"Playable, because you played it in the winter."):(NOW()<WIN_A?"Opens 1 Jan 2027":"Winter is over · it was open 1 Jan – 28 Feb")}</span></button><button id="jbt" class="${jo?'open':''}">${TREE()}<b>${jo?(xmasOver()?"Christmas edition":"Merry Christmas!"):"Christmas tree"}</b><span>${jo?(xmasOver()?"Playable all year round.":"The Christmas edition is open."):`Opens on Christmas Eve, 24 December · ${dd} ${dd===1?"day":"days"} to go`}</span></button><button id="tbt">${CUP}<b>Trophy cabinet</b><span>${trGot()}/${TREQ.length} trophies</span></button><button id="vbt" class="${vo?'open':''}">${vo?`<img src="${KA}" alt="">`:LOCK}<b>${vo?"ANTON STRIKES BACK":'???'}</b><span>${vo?"All trophies collected. Anton is waiting.":"Locked · opens when every trophy has been collected"}</span></button></div>`);
   const uo=uusiOpen(),ud=newyDays(),mo=mokaOpen(),CLAP=FILMIC.replace(/<text[\s\S]*<\/text>/,'');
   $('#lgin').insertAdjacentHTML('beforeend',`<div class="xrow x2"><button id="ubt" class="${uo?'open':''}">${ROCKET(uo)}<b>${uo?"Happy New Year!":"New Year"}</b><span>${uo?"The New Year edition is open.":`Opens on New Year’s Eve, 31 December · ${ud} ${ud===1?"day":"days"} to go`}</span></button><button id="wbt">${sweepyNow()}<b>Sweepy’s wardrobe</b><span>${PUKU.filter(([e])=>pukuOk(e)).length}/${PUKU.length} accessories</span></button><button id="mbt" class="${mo?'open':''}">${mo?CLAP:LOCK}<b>${mo?"Blooper reel":'???'}</b><span>${mo?"Everything has been played. See what went wrong.":"Locked · opens once everything has been played"}</span></button><button id="obt" class="${o3Open()?'open':''}">${FILMIC}<b>PRANK WAR, PART 3</b><span id="o3s">${esc(o3Txt())}</span></button></div>`);
   $('#lgin').insertAdjacentHTML('beforeend',`<h2 class="xhd">Mailing list arcade</h2><div class="xrow x2 x3">${SX.tiles((id,ic,n,t)=>`<button id="${id}">${ic}<b>${n}</b><span>${t}</span></button>`)}</div>`);SX.wire();
   $('#jbt').onclick=()=>{fs();blip();jouluGate()};$('#tbt').onclick=()=>{blip();cabinet()};$('#vbt').onclick=()=>{fs();blip();vastaGate()};
-  $('#ubt').onclick=()=>{fs();blip();uusiGate()};$('#wbt').onclick=()=>{blip();wardrobe()};$('#mbt').onclick=mokaGate;$('#obt').onclick=()=>{fs();blip();osa3Gate()};
+  $('#ubt').onclick=()=>{fs();blip();uusiGate()};$('#fbt').onclick=()=>{fs();blip();talviGate()};$('#wbt').onclick=()=>{blip();wardrobe()};$('#mbt').onclick=mokaGate;$('#obt').onclick=()=>{fs();blip();osa3Gate()};
   loadBoard();
   $$('#lgin [data-lang]').forEach(b=>b.onclick=async()=>{const v=b.dataset.lang;if(v===lang)return;blip();lang=v;await saveLang(v);if(langMoves(v)){langGo(v);return}document.documentElement.classList.toggle('th',v==='enth');login()});
   $('#login').style.display='grid';
@@ -3355,7 +3544,7 @@ function party(){
 }
 
 /* ===================== 2. Collectible cards: every trophy is a card; duel Anton ===================== */
-const EL={meri:['sail','irl','moka','juhla'],tuli:['vpk','joulu','kosto','osa3','bile'],ilma:['hm','tieto','std','uusi','vasta','peli','kortit','passi','oma','lemmikki']};
+const EL={meri:['sail','irl','moka','juhla','talvi'],tuli:['vpk','joulu','kosto','osa3','bile'],ilma:['hm','tieto','std','uusi','vasta','peli','kortit','passi','oma','lemmikki']};
 const elOf=ed=>Object.keys(EL).find(k=>EL[k].includes(ed))||'ilma';
 const BEATS={meri:'tuli',tuli:'ilma',ilma:'meri'},ELN={meri:"Sea",tuli:"Fire",ilma:"Air"};
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};

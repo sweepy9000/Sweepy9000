@@ -35,6 +35,9 @@ const CODE=[
   ["[doc,'salasanat.txt']","[doc,'passwords.txt']"],["s+'salasanat.txt'","s+'passwords.txt'"],
   ["<b>kaikki</b>:","<b>all of these</b>:"],["<b>Anton</b> ja <b>${P}</b>","<b>Anton</b> and <b>${P}</b>"],
   ["ilman</b> ja <b>ilma","ilman</b> and <b>ilma"],
+  ["['purjevene','","['sailing boat','"],["['kirja','","['book','"],["['paloauto','","['fire engine','"],["['lammas','Vilho laskee","['sheep','Vilho laskee"],
+  ["['lentokone','","['aeroplane','"],["['pullo','Antonin vuodesta","['bottle','Antonin vuodesta"],["['robotti-imuri','","['robot vacuum','"],["['pizza','","['pizza','"],
+  ["{q:'robotti-imuri',","{q:'robot vacuum',"],["{q:'liikennevalot',","{q:'traffic lights',"],["{q:'ihminen',","{q:'a human',"],
 ];
 const warn=[];
 for(const [a,b,all] of CODE){const n=html.split(a).length-1;if(!n){warn.push(`code not found: ${a.slice(0,70)}`);continue}if(n>1&&!all){warn.push(`code found ${n} times: ${a.slice(0,70)}`);continue}html=html.split(a).join(b)}

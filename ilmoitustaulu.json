@@ -1,6 +1,10 @@
 {
   "viestit": [
     {
+      "pvm": "2.1.2027",
+      "teksti": "Talvi tuli TurboCleaniin! Kirjautumisruudulla on uusi kortti, joka on auki vain helmikuun loppuun. Myös tavalliseen versioon on ilmestynyt jotain uutta."
+    },
+    {
       "pvm": "26.12.2026",
       "teksti": "TurboClean puhuu nyt myös englantia – ja thaita tekstityksenä. Kielen voi vaihtaa kirjautumisruudun yläreunasta."
     },
