@@ -1600,7 +1600,7 @@ function party(){
 }
 
 /* ===================== 2. Collectible cards: every trophy is a card; duel Anton ===================== */
-const EL={meri:['sail','irl','moka','juhla'],tuli:['vpk','joulu','kosto','osa3','bile'],ilma:['hm','tieto','std','uusi','vasta','peli','kortit','passi','oma','lemmikki']};
+const EL={meri:['sail','irl','moka','juhla','talvi'],tuli:['vpk','joulu','kosto','osa3','bile'],ilma:['hm','tieto','std','uusi','vasta','peli','kortit','passi','oma','lemmikki']};
 const elOf=ed=>Object.keys(EL).find(k=>EL[k].includes(ed))||'ilma';
 const BEATS={meri:'tuli',tuli:'ilma',ilma:'meri'},ELN={meri:'Meri',tuli:'Tuli',ilma:'Ilma'};
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
